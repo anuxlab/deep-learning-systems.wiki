@@ -1,7 +1,6 @@
 # Module 02: Calculus, Multivariable Calculus and Matrix Differentiation
 
 **Level:** Foundation  
-**Scope:** Essential Foundation  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

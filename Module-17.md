@@ -1,11 +1,23 @@
 # Module 17: Self-Supervised, Contrastive and Metric Learning
 
 **Level:** Advanced  
-**Scope:** Advanced Extension  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Self-supervised learning creates supervisory signals from the data itself, reducing dependence on manual labels. Contrastive objectives shape an embedding space by bringing related views together and separating unrelated examples. Sampling strategy and augmentation strongly affect what is learned.
+
+### How the ideas develop
+
+Define positive and negative pairs, similarity functions and temperature-scaled objectives. Compare contrastive and triplet losses, inspect batch composition, and discuss false negatives and representation collapse. Evaluate embeddings with retrieval or linear-probe tasks.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain self-generated supervision.

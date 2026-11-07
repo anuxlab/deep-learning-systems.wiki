@@ -1,7 +1,6 @@
 # Module 22: Transfer Learning, Domain Adaptation and Foundation Models
 
 **Level:** Advanced  
-**Scope:** Advanced Extension  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

@@ -1,11 +1,23 @@
 # Module 19: Generative Adversarial Networks and Variants
 
 **Level:** Advanced  
-**Scope:** Course Core  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+A GAN trains a generator and discriminator in a coupled game. The generator attempts to produce realistic samples while the discriminator distinguishes generated samples from real data. This adversarial objective can produce sharp outputs but may be unstable and prone to mode collapse.
+
+### How the ideas develop
+
+Understand the minimax objective and non-saturating generator loss. Trace alternating updates and the role of discriminator capacity. Compare DCGAN design choices, conditional GANs and Wasserstein objectives, while tracking diversity and training stability.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Interpret minimax objective.

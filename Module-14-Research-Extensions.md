@@ -3,7 +3,7 @@
 # Module 14 — Research Extensions
 
 ## Suggested extensions
-- Add relevant research extensions as the module develops.
+- Compare at least two established approaches in this area and explain the assumptions behind each.
 
 ## Paper-reading template
 For each selected paper, record:
@@ -19,3 +19,7 @@ For each selected paper, record:
 
 ## Research discipline
 Do not describe an extension as part of the supplied lecture PDFs unless the source explicitly supports that claim. Distinguish published evidence, your own experiment and your interpretation.
+
+## Initial research directions
+
+A useful first research exercise is to choose one assumption in the module and test its effect under a controlled setting. Possible directions include comparing alternative formulations, measuring sensitivity to data or hyperparameters, studying computational cost, and examining failure cases. For **Transformer Architecture and Attention Mechanisms**, a sensible starting path is: Start with token embeddings and query, key and value projections. Derive scaled dot-product attention, masking and multi-head concatenation. Trace tensor shapes through an encoder block and decoder block, including residual and feedforward paths. Record the research question, hypothesis, dataset or synthetic setup, baselines, metrics, results, limitations and reproducibility details. Do not present a proposed experiment as a completed result.

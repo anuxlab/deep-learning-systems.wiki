@@ -1,7 +1,6 @@
 # Module 04: Biological Neurons, MP Neurons and Perceptrons
 
 **Level:** Beginner  
-**Scope:** Course Core  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

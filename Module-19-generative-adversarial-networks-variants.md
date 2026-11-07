@@ -1,7 +1,6 @@
 # Module 19: Generative Adversarial Networks and Variants
 
 **Level:** Advanced  
-**Scope:** Course Core  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

@@ -1,11 +1,23 @@
 # Module 04: Biological Neurons, MP Neurons and Perceptrons
 
 **Level:** Beginner  
-**Scope:** Course Core  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Artificial neural networks take inspiration from biological information processing but use simplified mathematical units. The McCulloch–Pitts neuron models thresholded Boolean computation; the perceptron introduces adjustable weights and a learnable linear decision boundary.
+
+### How the ideas develop
+
+Understand inputs, weights, thresholds and activation first. Then represent AND, OR and related Boolean functions geometrically. Study the perceptron update and linear separability, using XOR to understand the limitation of a single linear unit.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain threshold units.
@@ -22,10 +34,10 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
 
-- [[Module-04A-Biological-and-MP-Neuron-Models|04A — Biological Neuron Analogy and McCulloch–Pitts Threshold Neuron]] — [COURSE CORE] [THEORETICAL FOUNDATION]
-- [[Module-04B-Perceptron-Geometry-and-Learning|04B — Perceptron, Linear Separability, Decision Geometry and XOR]] — [COURSE CORE] [MATHEMATICAL]
+- [[Module-04A-Biological-and-MP-Neuron-Models|04A — Biological Neuron Analogy and McCulloch–Pitts Threshold Neuron]] —  
+- [[Module-04B-Perceptron-Geometry-and-Learning|04B — Perceptron, Linear Separability, Decision Geometry and XOR]] —  
 
 ## Topic-wise lessons
 1. [[Module-04-Lesson-01|Biological neuron: dendrites, soma, axon and synapse]]

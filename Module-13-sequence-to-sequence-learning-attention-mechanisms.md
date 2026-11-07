@@ -1,7 +1,6 @@
 # Module 13: Sequence-to-Sequence Learning and Attention Mechanisms
 
 **Level:** Intermediate–Advanced  
-**Scope:** Course Core  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

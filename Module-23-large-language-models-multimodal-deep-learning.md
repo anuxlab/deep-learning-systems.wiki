@@ -1,7 +1,6 @@
 # Module 23: Large Language Models and Multimodal Deep Learning
 
 **Level:** Advanced  
-**Scope:** Advanced Extension  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

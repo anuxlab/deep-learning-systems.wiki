@@ -1,7 +1,6 @@
 # Module 16: Autoencoders and Representation Learning
 
 **Level:** Intermediate  
-**Scope:** Course Core  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

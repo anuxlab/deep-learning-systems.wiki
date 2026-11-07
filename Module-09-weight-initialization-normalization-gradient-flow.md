@@ -1,7 +1,6 @@
 # Module 09: Weight Initialization, Normalization and Gradient Flow
 
 **Level:** Intermediate  
-**Scope:** Essential Foundation + Course Core  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

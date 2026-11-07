@@ -1,11 +1,23 @@
 # Module 23: Large Language Models and Multimodal Deep Learning
 
 **Level:** Advanced  
-**Scope:** Advanced Extension  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Large language models learn statistical structure in token sequences, commonly through next-token prediction at scale. Their behaviour depends on tokenization, architecture, data, optimization and inference choices. Multimodal systems extend representation and generation across text, images, audio or video.
+
+### How the ideas develop
+
+Trace the pipeline from tokenization and embeddings through pretraining, instruction tuning and inference. Study decoding, context windows, evaluation and parameter-efficient adaptation. For multimodal systems, identify how modalities are encoded, aligned and fused.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain next-token prediction and causal masking.

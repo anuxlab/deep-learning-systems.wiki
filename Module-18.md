@@ -1,11 +1,23 @@
 # Module 18: Variational Autoencoders and Probabilistic Generative Models
 
 **Level:** Advanced  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+A variational autoencoder learns a probability distribution over latent variables rather than only a deterministic code. The encoder approximates a posterior, the decoder models observations conditioned on latent samples, and the objective balances reconstruction with regularization toward a prior.
+
+### How the ideas develop
+
+Review latent-variable models and marginal likelihood. Derive the evidence lower bound, identify reconstruction and KL terms, and explain the reparameterization trick. Inspect prior sampling, posterior collapse and the reconstruction-diversity trade-off.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain intractable marginal likelihood.

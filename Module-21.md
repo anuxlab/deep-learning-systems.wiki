@@ -1,11 +1,23 @@
 # Module 21: Graph Neural Networks and Graph Convolutional Networks
 
 **Level:** Advanced  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Graphs represent entities and relationships without requiring a regular grid. A graph neural network updates node representations by collecting and aggregating information from neighbours. Graph convolution is one important family, with normalization choices that control how messages are combined.
+
+### How the ideas develop
+
+Review adjacency matrices, degree and node features. Define message, aggregation and update functions, then derive a simple GCN layer. Explore node, edge and graph-level tasks, permutation equivariance and oversmoothing.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain graph permutation equivariance.

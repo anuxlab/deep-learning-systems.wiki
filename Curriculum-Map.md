@@ -49,7 +49,7 @@ flowchart TD
  J --> K[Transformers]
  K --> L[LLMs and Multimodal Models]
  F --> M[VAE, GAN and Diffusion]
- A --> N[GNN]
+ A --> N
  H --> O[Evaluation and Reliability]
 ```
 

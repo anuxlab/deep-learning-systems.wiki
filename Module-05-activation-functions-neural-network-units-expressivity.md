@@ -1,7 +1,6 @@
 # Module 05: Activation Functions, Neural Network Units and Expressivity
 
 **Level:** Beginner–Intermediate  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

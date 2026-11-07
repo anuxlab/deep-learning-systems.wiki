@@ -1,11 +1,23 @@
 # Module 22: Transfer Learning, Domain Adaptation and Foundation Models
 
 **Level:** Advanced  
-**Scope:** Advanced Extension  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Transfer learning reuses representations or parameters learned on one task or dataset. It can reduce data and compute requirements, but source and target distributions may differ. Fine-tuning strategy determines which parameters adapt and how much prior knowledge is retained.
+
+### How the ideas develop
+
+Compare feature extraction and full fine-tuning. Study freezing, learning-rate choices, domain shift and catastrophic forgetting. Evaluate transfer against a target-domain baseline and document data and model provenance.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain why pretrained representations can reduce label needs.

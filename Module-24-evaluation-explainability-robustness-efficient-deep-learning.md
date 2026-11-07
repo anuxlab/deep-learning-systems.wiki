@@ -1,7 +1,6 @@
 # Module 24: Evaluation, Explainability, Robustness and Efficient Deep Learning
 
 **Level:** Cross-cutting  
-**Scope:** Essential Foundation + Advanced Extension  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

@@ -37,3 +37,14 @@
 - [ ] Gradient/numerical verification
 - [ ] Experiment completed
 - [ ] Independently validated
+
+## Initial implementation sequence
+
+1. **Build a minimal reference example.** Use a tiny synthetic input whose expected output can be calculated by hand.
+2. **Implement the core operation.** Prefer a transparent NumPy version before using a high-level framework.
+3. **Add shape and value checks.** Assert dimensions, data types, valid ranges and edge-case behaviour.
+4. **Reproduce with PyTorch.** Compare outputs with numerical tolerances and inspect gradients when training is involved.
+5. **Run a controlled experiment.** Change one design choice at a time and record configuration, random seed, runtime and results.
+6. **Document limitations.** State what the implementation does not cover and what would be needed for a production-quality version.
+
+For this module, the implementation should make the following ideas observable: Unroll a vanilla RNN over a short sequence and calculate its hidden states. Study many-to-one and many-to-many layouts, BPTT and gradient clipping. Then examine LSTM cell state and gates, followed by the GRU simplification.

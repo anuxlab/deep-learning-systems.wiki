@@ -1,7 +1,6 @@
 # Module 08: Deep Network Optimization and Loss Landscapes
 
 **Level:** Intermediate–Advanced  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

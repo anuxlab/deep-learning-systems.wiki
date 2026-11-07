@@ -1,11 +1,23 @@
 # Module 16: Autoencoders and Representation Learning
 
 **Level:** Intermediate  
-**Scope:** Course Core  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+An autoencoder learns to compress an input into a latent representation and reconstruct the original. The encoder, latent code and decoder define a constrained information path. Reconstruction quality alone does not guarantee that the latent space is useful for every downstream task.
+
+### How the ideas develop
+
+Study undercomplete and overcomplete designs, reconstruction losses and bottlenecks. Then examine denoising and sparse autoencoders, tied weights and latent representations. Evaluate reconstructions as well as downstream usefulness.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain unsupervised representation learning.

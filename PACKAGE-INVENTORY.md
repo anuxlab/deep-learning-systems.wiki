@@ -11,3 +11,8 @@
 
 - 26 additional focused submodule pages for Modules 01–10
 - `Foundations-Submodule-Index.md` and `Learning-Optimization-Submodule-Index.md` provide early-entry navigation
+
+
+## Content-filled edition
+
+This edition removes editorial scope tags from page titles and prose. It adds introductory explanations and study guidance to module landing pages, lesson pages, focused submodules, implementation roadmaps, research-extension pages and exercise pages. Markdown completion checklists remain because they track learning progress rather than classify topics.

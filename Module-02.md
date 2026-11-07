@@ -1,11 +1,23 @@
 # Module 02: Calculus, Multivariable Calculus and Matrix Differentiation
 
 **Level:** Foundation  
-**Scope:** Essential Foundation  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Training a neural network requires understanding how a small parameter change affects a loss. Calculus supplies derivatives; multivariable calculus extends this idea to gradients, Jacobians and Hessians. The chain rule is the mathematical basis of backpropagation and automatic differentiation.
+
+### How the ideas develop
+
+Study limits and single-variable derivatives before partial derivatives and vector-valued functions. Learn gradient and Jacobian shapes, then Hessian curvature and computational graphs. Verify derivatives numerically with finite differences.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Distinguish derivative, gradient, Jacobian and Hessian.
@@ -22,11 +34,11 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
 
-- [[Module-02A-Differential-Calculus-and-Chain-Rule|02A — Limits, Derivatives and the Chain Rule]] — [FOUNDATION] [MATHEMATICAL]
-- [[Module-02B-Multivariable-Calculus-Gradient-Jacobian-Hessian|02B — Partial Derivatives, Gradients, Jacobians and Hessians]] — [FOUNDATION] [MATHEMATICAL]
-- [[Module-02C-Automatic-Differentiation-and-Gradient-Checks|02C — Computational Graphs, Automatic Differentiation and Gradient Checks]] — [CORE FOUNDATION] [IMPLEMENTATION]
+- [[Module-02A-Differential-Calculus-and-Chain-Rule|02A — Limits, Derivatives and the Chain Rule]] —  
+- [[Module-02B-Multivariable-Calculus-Gradient-Jacobian-Hessian|02B — Partial Derivatives, Gradients, Jacobians and Hessians]] —  
+- [[Module-02C-Automatic-Differentiation-and-Gradient-Checks|02C — Computational Graphs, Automatic Differentiation and Gradient Checks]] —  
 
 ## Topic-wise lessons
 1. [[Module-02-Lesson-01|Limits, continuity and differentiability]]

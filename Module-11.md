@@ -1,11 +1,23 @@
 # Module 11: Convolutional Neural Networks and Advanced CNN Architectures
 
 **Level:** Intermediate  
-**Scope:** Course Core + Advanced Extension  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Convolutional networks exploit local connectivity and shared filters to process grid-structured data such as images. Convolution produces feature maps; stacking layers builds increasingly broad receptive fields and hierarchical features.
+
+### How the ideas develop
+
+Learn convolution indexing, channels, padding, stride and output dimensions. Calculate receptive fields and pooling effects. Then compare LeNet, AlexNet, VGG, Inception, ResNet, DenseNet and EfficientNet, focusing on their architectural motivations.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Calculate output shapes and parameter counts.

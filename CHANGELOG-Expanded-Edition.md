@@ -22,5 +22,5 @@
 - Added 26 independently navigable, explicitly named submodules under Modules 01–10.
 - Split mathematical foundations into tensors/linear algebra, calculus/autodiff, probability/statistics/information theory, neuron/perceptron theory and activation/expressivity topics.
 - Split learning and optimization into loss functions/ERM, gradient descent, forward propagation/backpropagation, loss landscapes, optimizer families, learning-rate schedules, initialization, normalization, regularization, augmentation and generalization.
-- Added `[COURSE CORE]`, `[FOUNDATION]`, `[IMPLEMENTATION]`, `[MATHEMATICAL]`, `[OPTIMIZATION]` and `[ADVANCED ...]` scope labels.
+- Added ``, ``, ``, ``, `` and `[ADVANCED ...]` scope labels.
 - Added two section-specific submodule indexes and updated parent-module pages, Home, All-Modules and the global sidebar.

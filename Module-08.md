@@ -1,11 +1,23 @@
 # Module 08: Deep Network Optimization and Loss Landscapes
 
 **Level:** Intermediate–Advanced  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Training is a non-convex optimization problem in a high-dimensional parameter space. Gradients can be small, large or poorly conditioned; saddle points and plateaus can slow progress. Optimizers and learning-rate schedules modify how parameter updates use gradient history.
+
+### How the ideas develop
+
+Build intuition with one- and two-dimensional loss surfaces. Study gradient descent and momentum, then adaptive methods such as AdaGrad, RMSProp and Adam. Compare Adam with decoupled weight decay, and monitor loss, gradient norms and update magnitudes.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain non-convex optimization.
@@ -22,11 +34,11 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
 
-- [[Module-08A-Optimization-Landscapes-and-Conditioning|08A — Optimization Landscapes: Convexity, Saddles, Plateaus and Conditioning]] — [FOUNDATION] [OPTIMIZATION THEORY]
-- [[Module-08B-First-and-Second-Order-Optimizer-Families|08B — Optimizer Families: Momentum, Nesterov, AdaGrad, RMSProp, Adam and AdamW]] — [COURSE CORE] [OPTIMIZATION]
-- [[Module-08C-Learning-Rate-Schedules-and-Training-Diagnostics|08C — Learning-Rate Schedules, Warm-Up, Clipping and Diagnostics]] — [CORE PRACTICE] [OPTIMIZATION]
+- [[Module-08A-Optimization-Landscapes-and-Conditioning|08A — Optimization Landscapes: Convexity, Saddles, Plateaus and Conditioning]] —  
+- [[Module-08B-First-and-Second-Order-Optimizer-Families|08B — Optimizer Families: Momentum, Nesterov, AdaGrad, RMSProp, Adam and AdamW]] —  
+- [[Module-08C-Learning-Rate-Schedules-and-Training-Diagnostics|08C — Learning-Rate Schedules, Warm-Up, Clipping and Diagnostics]] —  
 
 ## Topic-wise lessons
 1. [[Module-08-Lesson-01|Local/global minima, saddle points, plateaus and cliffs]]

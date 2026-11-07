@@ -1,11 +1,23 @@
 # Module 09: Weight Initialization, Normalization and Gradient Flow
 
 **Level:** Intermediate  
-**Scope:** Essential Foundation + Course Core  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+The starting scale of parameters affects activation and gradient magnitudes. Poor initialization can cause signals to vanish or explode across depth. Normalization methods and residual paths help stabilize optimization, although their effects depend on architecture and training setup.
+
+### How the ideas develop
+
+Understand symmetry breaking and variance propagation. Derive the motivation for Xavier and He initialization, then compare BatchNorm, LayerNorm and related methods. Inspect activation statistics and gradient norms across layers.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain symmetry breaking.
@@ -22,10 +34,10 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
 
-- [[Module-09A-Initialization-and-Gradient-Flow|09A — Weight Initialization, Symmetry Breaking and Signal Propagation]] — [COURSE CORE / SELF-STUDY FOUNDATION] [MATHEMATICAL]
-- [[Module-09B-Normalization-and-Residual-Gradient-Paths|09B — BatchNorm, LayerNorm, GroupNorm, RMSNorm and Residual Connections]] — [COURSE CORE + EXTENSIONS] [ARCHITECTURE]
+- [[Module-09A-Initialization-and-Gradient-Flow|09A — Weight Initialization, Symmetry Breaking and Signal Propagation]] —  
+- [[Module-09B-Normalization-and-Residual-Gradient-Paths|09B — BatchNorm, LayerNorm, GroupNorm, RMSNorm and Residual Connections]] —  
 
 ## Topic-wise lessons
 1. [[Module-09-Lesson-01|Zero/random initialization and symmetry breaking]]

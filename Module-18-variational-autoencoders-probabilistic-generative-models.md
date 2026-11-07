@@ -1,7 +1,6 @@
 # Module 18: Variational Autoencoders and Probabilistic Generative Models
 
 **Level:** Advanced  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

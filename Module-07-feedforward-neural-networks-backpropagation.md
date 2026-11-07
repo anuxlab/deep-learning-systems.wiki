@@ -1,7 +1,6 @@
 # Module 07: Feedforward Neural Networks and Backpropagation
 
 **Level:** Intermediate  
-**Scope:** Course Core  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

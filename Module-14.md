@@ -1,11 +1,23 @@
 # Module 14: Transformer Architecture and Attention Mechanisms
 
 **Level:** Advanced  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Transformers replace recurrent sequence processing with attention and position-wise feedforward transformations. Self-attention computes interactions among tokens in parallel, while multi-head attention learns several representation subspaces. Residual connections and normalization support deep stacks.
+
+### How the ideas develop
+
+Start with token embeddings and query, key and value projections. Derive scaled dot-product attention, masking and multi-head concatenation. Trace tensor shapes through an encoder block and decoder block, including residual and feedforward paths.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Derive scaled dot-product attention.

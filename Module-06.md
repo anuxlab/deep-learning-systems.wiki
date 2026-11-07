@@ -1,11 +1,23 @@
 # Module 06: Loss Functions, Gradient Descent and Empirical Risk Minimization
 
 **Level:** Beginner–Intermediate  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+A learning algorithm needs a numerical objective that measures disagreement between predictions and targets. Empirical risk minimization averages this objective over observed examples, and gradient-based optimization adjusts parameters to reduce it. The choice of loss encodes assumptions about the task and error structure.
+
+### How the ideas develop
+
+Distinguish regression and classification losses. Derive a small MSE or cross-entropy example, then study batch, stochastic and mini-batch gradient descent. Interpret learning rate, gradient scale, objective curvature and validation behaviour.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Select a loss for a task and output distribution.
@@ -22,11 +34,11 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
 
-- [[Module-06A-Loss-Functions-for-Regression-and-Classification|06A — Loss Functions: Regression, Classification and Surrogate Objectives]] — [COURSE CORE] [MATHEMATICAL]
-- [[Module-06B-Empirical-Risk-and-Probabilistic-Objectives|06B — Empirical Risk, Population Risk, Likelihood and ERM]] — [FOUNDATION] [STATISTICAL LEARNING]
-- [[Module-06C-Gradient-Descent-and-Learning-Rate|06C — Batch, Stochastic and Mini-Batch Gradient Descent]] — [COURSE CORE] [OPTIMIZATION]
+- [[Module-06A-Loss-Functions-for-Regression-and-Classification|06A — Loss Functions: Regression, Classification and Surrogate Objectives]] —  
+- [[Module-06B-Empirical-Risk-and-Probabilistic-Objectives|06B — Empirical Risk, Population Risk, Likelihood and ERM]] —  
+- [[Module-06C-Gradient-Descent-and-Learning-Rate|06C — Batch, Stochastic and Mini-Batch Gradient Descent]] —  
 
 ## Topic-wise lessons
 1. [[Module-06-Lesson-01|Prediction, target, residual and objective]]

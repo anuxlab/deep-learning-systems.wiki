@@ -1,7 +1,6 @@
 # Module 01: Linear Algebra, Vector Spaces and Tensor Mathematics
 
 **Level:** Foundation  
-**Scope:** Essential Foundation  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

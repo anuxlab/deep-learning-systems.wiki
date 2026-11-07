@@ -1,11 +1,23 @@
 # Module 15: Positional Encoding and Modern Attention Variants
 
 **Level:** Advanced  
-**Scope:** Course Core + Advanced Extension  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Self-attention alone does not encode sequence order: permuting tokens permutes the outputs in the same way. Positional information supplies order or relative displacement. Different positional schemes make different trade-offs in extrapolation, efficiency and representation.
+
+### How the ideas develop
+
+Compare learned and sinusoidal absolute positions with relative biases and rotary position embeddings. Understand how position affects queries, keys or attention logits. Consider long-context behaviour and the distinction between absolute and relative position.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain why position is needed.

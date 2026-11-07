@@ -1,11 +1,23 @@
 # Module 12: Recurrent Neural Networks, LSTM and GRU
 
 **Level:** Intermediate  
-**Scope:** Course Core  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Recurrent networks process sequences by updating a hidden state over time while reusing the same parameters at each step. This provides a mechanism for temporal context, but long dependency paths can cause vanishing or exploding gradients. LSTM and GRU gates regulate information flow.
+
+### How the ideas develop
+
+Unroll a vanilla RNN over a short sequence and calculate its hidden states. Study many-to-one and many-to-many layouts, BPTT and gradient clipping. Then examine LSTM cell state and gates, followed by the GRU simplification.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Unroll an RNN and derive recurrent gradients.

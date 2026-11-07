@@ -1,7 +1,6 @@
 # Module 03: Probability, Statistics and Information Theory
 
 **Level:** Foundation  
-**Scope:** Essential Foundation  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

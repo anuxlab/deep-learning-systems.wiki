@@ -41,7 +41,7 @@ flowchart TD
   B --> D[Heterogeneous]
   B --> E[Temporal / dynamic]
   B --> F[Large-scale]
-  C --> G[GCN / GIN / GAT]
+  C --> G
   D --> H[Typed message passing]
   E --> I[Temporal graph model]
   F --> J[Sampling / mini-batching]

@@ -1,7 +1,6 @@
 # Module 21: Graph Neural Networks and Graph Convolutional Networks
 
 **Level:** Advanced  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

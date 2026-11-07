@@ -3,10 +3,15 @@
 # Lesson 03: Vanilla RNN equations and unrolled graph
 
 **Parent module:** Module 12 — Recurrent Neural Networks, LSTM and GRU  
-**Scope:** Course Core
+
+## Introduction: Vanilla RNN equations and unrolled graph
+
+This lesson examines **Vanilla RNN equations and unrolled graph** as a building block of recurrent neural networks, lstm and gru. The central question is what problem this idea solves, what information it operates on, and how its mathematical or computational mechanism produces the desired result. In a deep-learning workflow, the topic should be understood at three levels: the conceptual purpose, the formal representation, and the behaviour observed in an implementation.
+
+Start by identifying the inputs, outputs, assumptions and dimensions involved. Work through a small example by hand before relying on a library implementation. When the topic involves learning, distinguish the model's forward computation from the objective and the parameter update; when it involves an architecture, trace the information flow and tensor shapes. Finally, consider when the method may fail and which later topics build on it.
 
 ## Learning purpose
-Understand this concept as part of the larger module. Begin with its motivation and prerequisite ideas before moving to equations or implementation.
+Begin with the motivation and prerequisites introduced in the lesson-specific introduction. Identify the inputs, outputs and assumptions before studying the formal details.
 
 ## What to learn
 - Precise definition and terminology.
@@ -19,7 +24,7 @@ Understand this concept as part of the larger module. Begin with its motivation 
 - Connections to earlier and later lessons.
 
 ## Mathematical treatment
-Document the relevant equations and derive them step by step. Include at least one numerical example that can be checked manually. If the concept is not primarily mathematical, explain its algorithmic or architectural mechanism instead.
+Use the equations and mechanism described in the technical explanation below as a starting point. Define every symbol, check dimensions, and work through a small example that can be verified independently.
 
 ## Implementation and verification
 Where applicable:
@@ -35,7 +40,7 @@ Where applicable:
 4. What would fail if one of its assumptions were violated?
 
 ## Further study
-Consult the module references and the original/authoritative source for this topic. Add citations when this lesson is expanded into a full textbook page.
+Use the module reference list to identify a textbook treatment or original paper. Record which claims are supported by the source and which observations come from your own implementation.
 
 
 ---

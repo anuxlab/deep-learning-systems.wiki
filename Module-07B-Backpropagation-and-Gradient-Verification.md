@@ -1,6 +1,10 @@
 # 07B — Backpropagation: Chain Rule, Vectorization and Gradient Checking
 
-<sub>[COURSE CORE] [MATHEMATICAL IMPLEMENTATION] · Focused independent study page · Parent: [[Module-07|Module 07]]</sub>
+<sub>Focused study page · Parent: [[Module-07|Module 07]]</sub>
+
+## Starting point
+
+This focused chapter develops one part of **Feedforward Neural Networks and Backpropagation**. It begins with the meaning and motivation of the topic, then connects its notation to a practical deep-learning computation. Readers should keep track of the objects being transformed, the assumptions being made, and the dimensions of intermediate quantities. The aim here is to establish a reliable first understanding before moving to more advanced derivations and research extensions.
 
 ## Why this topic has its own page
 

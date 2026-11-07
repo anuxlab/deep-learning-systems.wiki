@@ -1,11 +1,23 @@
 # Module 07: Feedforward Neural Networks and Backpropagation
 
 **Level:** Intermediate  
-**Scope:** Course Core  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+A feedforward network composes layers to map inputs to predictions. Forward propagation computes activations; backpropagation applies the chain rule from the loss toward earlier layers to obtain parameter gradients efficiently.
+
+### How the ideas develop
+
+Trace one example through a network and record every tensor shape. Derive gradients for a single neuron, extend to a multilayer network, and compare scalar and vectorized forms. Use finite differences to check implementation correctness.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Derive gradients for a two-layer MLP.
@@ -22,10 +34,10 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
 
-- [[Module-07A-Feedforward-Networks-and-Forward-Propagation|07A — Feedforward Networks, Layers and Forward Propagation]] — [COURSE CORE] [ARCHITECTURE]
-- [[Module-07B-Backpropagation-and-Gradient-Verification|07B — Backpropagation: Chain Rule, Vectorization and Gradient Checking]] — [COURSE CORE] [MATHEMATICAL IMPLEMENTATION]
+- [[Module-07A-Feedforward-Networks-and-Forward-Propagation|07A — Feedforward Networks, Layers and Forward Propagation]] —  
+- [[Module-07B-Backpropagation-and-Gradient-Verification|07B — Backpropagation: Chain Rule, Vectorization and Gradient Checking]] —  
 
 ## Topic-wise lessons
 1. [[Module-07-Lesson-01|Layers, neurons, weights, biases and hidden representations]]

@@ -1,11 +1,23 @@
 # Module 10: Regularization, Generalization and Learning Theory
 
 **Level:** Intermediate–Advanced  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+A model can fit its training data yet perform poorly on unseen examples. Generalization concerns this gap. Regularization changes the learning problem or training procedure to discourage brittle solutions, while careful validation estimates performance without leakage.
+
+### How the ideas develop
+
+Compare L1/L2 penalties, weight decay, dropout, augmentation, early stopping and ensembles. Study bias-variance intuition, train-validation gaps and data leakage. Treat augmentation and regularization as assumptions about which variations should not change the target.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain why training error is insufficient.
@@ -22,11 +34,11 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
 
-- [[Module-10A-Regularization-Penalties-and-Stochastic-Methods|10A — Regularization: L1, L2, Weight Decay, Dropout and Stochastic Depth]] — [COURSE CORE] [GENERALIZATION]
-- [[Module-10B-Data-Augmentation-and-Training-Strategies|10B — Data Augmentation, Label Smoothing, Mixup, CutMix and Ensembles]] — [COURSE CORE + EXTENSIONS] [GENERALIZATION]
-- [[Module-10C-Generalization-Bias-Variance-and-Evaluation|10C — Generalization, Bias–Variance, Data Leakage and Double Descent]] — [FOUNDATION] [STATISTICAL LEARNING THEORY]
+- [[Module-10A-Regularization-Penalties-and-Stochastic-Methods|10A — Regularization: L1, L2, Weight Decay, Dropout and Stochastic Depth]] —  
+- [[Module-10B-Data-Augmentation-and-Training-Strategies|10B — Data Augmentation, Label Smoothing, Mixup, CutMix and Ensembles]] —  
+- [[Module-10C-Generalization-Bias-Variance-and-Evaluation|10C — Generalization, Bias–Variance, Data Leakage and Double Descent]] —  
 
 ## Topic-wise lessons
 1. [[Module-10-Lesson-01|Train/validation/test splits and data leakage]]

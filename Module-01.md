@@ -1,11 +1,23 @@
 # Module 01: Linear Algebra, Vector Spaces and Tensor Mathematics
 
 **Level:** Foundation  
-**Scope:** Essential Foundation  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Deep learning represents examples, parameters and intermediate computations as vectors, matrices and higher-order tensors. Linear algebra explains how layers transform these representations, while vector spaces, rank and decompositions describe what information a transformation can preserve or discard. Shape reasoning is essential: every matrix product and tensor operation has dimensional requirements.
+
+### How the ideas develop
+
+Begin with scalar and vector arithmetic, then matrix multiplication and norms. Continue to linear independence, basis, rank, eigenvalues and singular-value decomposition. Finally connect these ideas to batched dense layers, convolutional tensors and attention operations.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain weight matrices as learned transformations.
@@ -22,11 +34,11 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
 
-- [[Module-01A-Vector-Matrix-Tensor-Foundations|01A — Scalars, Vectors, Matrices and Tensors]] — [FOUNDATION] [MATHEMATICAL]
-- [[Module-01B-Linear-Algebra-for-Learning|01B — Linear Algebra: Dot Products, Norms, Geometry and Subspaces]] — [FOUNDATION] [MATHEMATICAL]
-- [[Module-01C-Rank-Eigenvalues-SVD-and-Tensor-Operations|01C — Rank, Eigenvalues, SVD and Tensor Operations]] — [FOUNDATION] [ADVANCED MATHEMATICAL]
+- [[Module-01A-Vector-Matrix-Tensor-Foundations|01A — Scalars, Vectors, Matrices and Tensors]] —  
+- [[Module-01B-Linear-Algebra-for-Learning|01B — Linear Algebra: Dot Products, Norms, Geometry and Subspaces]] —  
+- [[Module-01C-Rank-Eigenvalues-SVD-and-Tensor-Operations|01C — Rank, Eigenvalues, SVD and Tensor Operations]] —  
 
 ## Topic-wise lessons
 1. [[Module-01-Lesson-01|Scalars, vectors, matrices and tensors; dimensions, shapes, indexing and broadcasting]]

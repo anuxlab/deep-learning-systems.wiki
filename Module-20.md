@@ -1,11 +1,23 @@
 # Module 20: Diffusion Models and DDPM
 
 **Level:** Advanced  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Diffusion models learn to reverse a gradual corruption process. A forward Markov chain adds noise to data; a neural denoiser learns to predict noise or another parameterization at different timesteps. Sampling iteratively transforms noise into a structured sample.
+
+### How the ideas develop
+
+Study the forward transition and closed-form noisy sample, then derive the reverse denoising objective. Understand beta schedules, timestep embeddings and U-Net conditioning. Separate training-time noising from inference-time sampling.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Derive the forward marginal.

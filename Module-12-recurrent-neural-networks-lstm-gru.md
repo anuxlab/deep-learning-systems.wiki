@@ -1,7 +1,6 @@
 # Module 12: Recurrent Neural Networks, LSTM and GRU
 
 **Level:** Intermediate  
-**Scope:** Course Core  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

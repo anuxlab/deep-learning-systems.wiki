@@ -1,7 +1,6 @@
 # Module 11: Convolutional Neural Networks and Advanced CNN Architectures
 
 **Level:** Intermediate  
-**Scope:** Course Core + Advanced Extension  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

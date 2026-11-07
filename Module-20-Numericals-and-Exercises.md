@@ -3,7 +3,7 @@
 # Module 20 — Numericals and Exercises
 
 ## A. Conceptual questions
-1. Define the central concepts in this module and explain their motivation.
+1. Define the central concepts introduced in the module overview and explain the problem each one addresses.
 2. What assumptions are required for the principal method?
 3. Compare the main alternatives and their trade-offs.
 4. Identify two failure modes and explain how they arise.
@@ -27,3 +27,14 @@
 
 ## E. Solutions policy
 Worked solutions should be added only after the problem statements are stable. Include intermediate calculations, not just final answers.
+
+## Guided starter problems
+
+1. **Explain:** In your own words, describe the central problem addressed by Diffusion Models and Denoising Diffusion Probabilistic Models.
+2. **Represent:** Write down the principal objects, variables and dimensions used by the method.
+3. **Calculate:** Construct a small numerical example and work through each intermediate step.
+4. **Compare:** Identify one alternative method and compare assumptions, strengths and limitations.
+5. **Implement:** Reproduce the example in NumPy and verify it with PyTorch where applicable.
+6. **Investigate:** Change one input or hyperparameter and explain how the output changes.
+
+Suggested order: Study the forward transition and closed-form noisy sample, then derive the reverse denoising objective. Understand beta schedules, timestep embeddings and U-Net conditioning. Separate training-time noising from inference-time sampling.

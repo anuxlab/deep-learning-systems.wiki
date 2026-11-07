@@ -15,10 +15,6 @@ Study every method through: **problem and motivation → mathematical formulatio
 5. **Specialized modern learning:** GNN/GCN; transfer learning and foundation models; LLMs and multimodal learning.
 6. **Research practice:** evaluation, explainability, robustness and efficiency.
 
-### Scope labels
-- **Course Core:** explicitly represented in the supplied course material.
-- **Essential Foundation:** mathematics or concepts added to make the course coherent from scratch.
-- **Advanced Extension:** broader topics beyond explicit lecture coverage.
 
 ### How to use
 Start with [[Curriculum-Map|Curriculum Map]], then [[Learning-Path|Learning Path]] and [[Mathematical-Foundations|Mathematical Foundations]]. Each module page contains a detailed checklist, learning outcomes, mathematical expectations, implementation ideas and completion criteria.
@@ -49,4 +45,4 @@ The first two curriculum parts now have additional topic-specific pages so reade
 - [[Foundations-Submodule-Index|Mathematical & Theoretical Foundations — focused submodule index]]
 - [[Learning-Optimization-Submodule-Index|Learning & Optimization — focused submodule index]]
 
-Each submodule title identifies its subject explicitly. Labels distinguish **Course Core**, **Foundation**, **Implementation Foundation** and **Advanced Extension** material. The parent modules remain the main curriculum structure; the new pages provide deeper, more focused navigation.
+Each submodule title identifies its subject explicitly. The parent modules remain the main curriculum structure; the new pages provide deeper, more focused navigation.

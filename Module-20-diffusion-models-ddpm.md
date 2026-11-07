@@ -1,7 +1,6 @@
 # Module 20: Diffusion Models and DDPM
 
 **Level:** Advanced  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

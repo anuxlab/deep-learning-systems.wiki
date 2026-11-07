@@ -1,7 +1,6 @@
 # Module 15: Positional Encoding and Modern Attention Variants
 
 **Level:** Advanced  
-**Scope:** Course Core + Advanced Extension  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

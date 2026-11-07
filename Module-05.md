@@ -1,11 +1,23 @@
 # Module 05: Activation Functions, Neural Network Units and Expressivity
 
 **Level:** Beginner–Intermediate  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+A stack of linear transformations remains linear, regardless of its depth. Activation functions introduce nonlinearity, allowing networks to represent complex decision boundaries and input-output relationships. Their derivatives also influence gradient flow during training.
+
+### How the ideas develop
+
+Compare step, sigmoid, tanh, ReLU, Leaky ReLU and softmax. For each, examine range, derivative, saturation and numerical behaviour. Then connect nonlinearity to approximation capacity and the role of depth and width.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain why stacked linear layers remain linear.
@@ -22,10 +34,10 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
 
-- [[Module-05A-Activation-Functions-and-Gradients|05A — Activation Functions, Output Units and Gradient Behaviour]] — [COURSE CORE] [THEORETICAL]
-- [[Module-05B-Nonlinearity-Expressivity-and-Approximation|05B — Nonlinearity, Decision Regions, Universal Approximation and Depth]] — [FOUNDATION] [ADVANCED THEORY]
+- [[Module-05A-Activation-Functions-and-Gradients|05A — Activation Functions, Output Units and Gradient Behaviour]] —  
+- [[Module-05B-Nonlinearity-Expressivity-and-Approximation|05B — Nonlinearity, Decision Regions, Universal Approximation and Depth]] —  
 
 ## Topic-wise lessons
 1. [[Module-05-Lesson-01|Linear, step and sigmoid units]]

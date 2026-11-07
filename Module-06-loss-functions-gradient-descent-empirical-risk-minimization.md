@@ -1,7 +1,6 @@
 # Module 06: Loss Functions, Gradient Descent and Empirical Risk Minimization
 
 **Level:** Beginner–Intermediate  
-**Scope:** Course Core + Essential Foundation  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

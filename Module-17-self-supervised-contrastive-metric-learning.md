@@ -1,7 +1,6 @@
 # Module 17: Self-Supervised, Contrastive and Metric Learning
 
 **Level:** Advanced  
-**Scope:** Advanced Extension  
 **Status:** Planned — initial documentation specification
 
 ## Purpose

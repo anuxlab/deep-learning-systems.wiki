@@ -1,11 +1,23 @@
 # Module 13: Sequence-to-Sequence Learning and Attention Mechanisms
 
 **Level:** Intermediate–Advanced  
-**Scope:** Course Core  
 **Status:** Planned — navigation and lesson specifications
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+
+
+## Introduction and conceptual foundation
+
+Sequence-to-sequence models map an input sequence to an output sequence, often of a different length. Encoder-decoder models provide a general framework for translation and captioning. Attention allows a decoder to select relevant encoder information at each output step.
+
+### How the ideas develop
+
+Understand encoder states, decoder states and teacher forcing. Identify the information bottleneck in a fixed context vector. Derive attention scores, normalized weights and context vectors, and inspect how attention changes the information path.
+
+### What the reader should be able to explain
+
+By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
 
 ## Learning outcomes
 - Explain the fixed-context bottleneck.
