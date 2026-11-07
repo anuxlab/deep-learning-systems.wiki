@@ -1,7 +1,7 @@
 # Module 07: Feedforward Neural Networks and Backpropagation
 
 **Level:** Intermediate  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -24,6 +24,22 @@ By the end of this module, a reader should be able to define its central objects
 - Explain intermediate activations in backpropagation.
 - Distinguish forward and backward computations.
 
+## Prerequisites and connections
+
+Modules 01, 02, 05 and 06 supply the tensor operations, chain rule, nonlinearities and objectives used here.
+
+**Useful background**
+- [[Module-01|Module 01: Linear Algebra and Tensor Mathematics]]
+- [[Module-02|Module 02: Calculus and Matrix Differentiation]]
+- [[Module-05|Module 05: Activation Functions]]
+- [[Module-06|Module 06: Loss Functions]]
+
+**Where these ideas are used next**
+- [[Module-11|Module 11: CNN Backpropagation]]
+- [[Module-12|Module 12: Recurrent Neural Networks]]
+- [[Module-14|Module 14: Transformer Training]]
+- [[Module-19|Module 19: GAN Training]]
+
 ## Navigation
 - [[Module-07-Lesson-Map|Lesson Map]]
 - [[Module-07-Important-Lessons|Important Lessons and Formula Checklist]]
@@ -34,10 +50,10 @@ By the end of this module, a reader should be able to define its central objects
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
+The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
 
-- [[Module-07A-Feedforward-Networks-and-Forward-Propagation|07A — Feedforward Networks, Layers and Forward Propagation]] —  
-- [[Module-07B-Backpropagation-and-Gradient-Verification|07B — Backpropagation: Chain Rule, Vectorization and Gradient Checking]] —  
+- [[Module-07A-Feedforward-Networks-and-Forward-Propagation|07A — Feedforward Networks, Layers and Forward Propagation]] — Introduces layer composition, tensor shapes and forward propagation.
+- [[Module-07B-Backpropagation-and-Gradient-Verification|07B — Backpropagation: Chain Rule, Vectorization and Gradient Checking]] — Derives backpropagation and shows how to verify gradients.
 
 ## Topic-wise lessons
 1. [[Module-07-Lesson-01|Layers, neurons, weights, biases and hidden representations]]

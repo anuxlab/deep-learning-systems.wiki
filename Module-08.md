@@ -1,7 +1,7 @@
 # Module 08: Deep Network Optimization and Loss Landscapes
 
 **Level:** Intermediate–Advanced  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -24,6 +24,20 @@ By the end of this module, a reader should be able to define its central objects
 - Compare optimizer updates and state.
 - Diagnose divergence and plateaus.
 
+## Prerequisites and connections
+
+Module 02 develops gradients and Hessians; Module 07 explains how neural-network gradients are computed.
+
+**Useful background**
+- [[Module-02|Module 02: Calculus, Gradients and Hessians]]
+- [[Module-07|Module 07: Backpropagation]]
+
+**Where these ideas are used next**
+- [[Module-09|Module 09: Initialization and Gradient Flow]]
+- [[Module-10|Module 10: Regularization and Generalization]]
+- [[Module-11|Module 11: CNN Training]]
+- [[Module-14|Module 14: Transformer Training]]
+
 ## Navigation
 - [[Module-08-Lesson-Map|Lesson Map]]
 - [[Module-08-Important-Lessons|Important Lessons and Formula Checklist]]
@@ -34,11 +48,11 @@ By the end of this module, a reader should be able to define its central objects
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
+The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
 
-- [[Module-08A-Optimization-Landscapes-and-Conditioning|08A — Optimization Landscapes: Convexity, Saddles, Plateaus and Conditioning]] —  
-- [[Module-08B-First-and-Second-Order-Optimizer-Families|08B — Optimizer Families: Momentum, Nesterov, AdaGrad, RMSProp, Adam and AdamW]] —  
-- [[Module-08C-Learning-Rate-Schedules-and-Training-Diagnostics|08C — Learning-Rate Schedules, Warm-Up, Clipping and Diagnostics]] —  
+- [[Module-08A-Optimization-Landscapes-and-Conditioning|08A — Optimization Landscapes: Convexity, Saddles, Plateaus and Conditioning]] — Studies loss surfaces, curvature, saddle points and conditioning.
+- [[Module-08B-First-and-Second-Order-Optimizer-Families|08B — Optimizer Families: Momentum, Nesterov, AdaGrad, RMSProp, Adam and AdamW]] — Compares first- and second-order optimizer families.
+- [[Module-08C-Learning-Rate-Schedules-and-Training-Diagnostics|08C — Learning-Rate Schedules, Warm-Up, Clipping and Diagnostics]] — Covers learning-rate schedules, clipping and training diagnostics.
 
 ## Topic-wise lessons
 1. [[Module-08-Lesson-01|Local/global minima, saddle points, plateaus and cliffs]]

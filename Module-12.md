@@ -1,7 +1,7 @@
 # Module 12: Recurrent Neural Networks, LSTM and GRU
 
 **Level:** Intermediate  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,22 @@ By the end of this module, a reader should be able to define its central objects
 - Unroll an RNN and derive recurrent gradients.
 - Explain long-range dependency difficulties.
 - Compare LSTM and GRU gates.
+
+## Prerequisites and connections
+
+Modules 01–03 and 05–10 provide the tensor, calculus, sequence-loss and optimization foundations for recurrent models.
+
+**Useful background**
+- [[Module-01|Module 01: Tensor Mathematics]]
+- [[Module-02|Module 02: Calculus and Chain Rule]]
+- [[Module-06|Module 06: Loss Functions]]
+- [[Module-08|Module 08: Optimization]]
+- [[Module-09|Module 09: Gradient Flow]]
+
+**Where these ideas are used next**
+- [[Module-13|Module 13: Sequence-to-Sequence and Attention]]
+- [[Module-14|Module 14: Transformer Architecture]]
+- [[Module-23|Module 23: Large Language Models]]
 
 ## Navigation
 - [[Module-12-Lesson-Map|Lesson Map]]

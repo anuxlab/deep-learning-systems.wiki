@@ -1,7 +1,7 @@
 # Module 11: Convolutional Neural Networks and Advanced CNN Architectures
 
 **Level:** Intermediate  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,22 @@ By the end of this module, a reader should be able to define its central objects
 - Calculate output shapes and parameter counts.
 - Explain receptive field and weight sharing.
 - Compare plain and residual networks.
+
+## Prerequisites and connections
+
+Modules 01, 05–10 provide the tensor, activation, training and regularization foundations used by CNNs.
+
+**Useful background**
+- [[Module-01|Module 01: Tensor Mathematics]]
+- [[Module-05|Module 05: Activation Functions]]
+- [[Module-07|Module 07: Backpropagation]]
+- [[Module-09|Module 09: Normalization]]
+- [[Module-10|Module 10: Regularization]]
+
+**Where these ideas are used next**
+- [[Module-12|Module 12: Recurrent Neural Networks]]
+- [[Module-14|Module 14: Transformers and Vision Models]]
+- [[Module-21|Module 21: Graph Neural Networks]]
 
 ## Navigation
 - [[Module-11-Lesson-Map|Lesson Map]]

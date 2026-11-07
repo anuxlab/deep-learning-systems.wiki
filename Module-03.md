@@ -1,7 +1,7 @@
 # Module 03: Probability, Statistics and Information Theory
 
 **Level:** Foundation  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -24,6 +24,20 @@ By the end of this module, a reader should be able to define its central objects
 - Explain entropy, cross-entropy and KL divergence.
 - Connect probabilistic assumptions to generative objectives.
 
+## Prerequisites and connections
+
+Module 01 and Module 02 provide the mathematical notation and calculus used in probabilistic learning.
+
+**Useful background**
+- [[Module-01|Module 01: Linear Algebra and Tensor Mathematics]]
+- [[Module-02|Module 02: Calculus and Matrix Differentiation]]
+
+**Where these ideas are used next**
+- [[Module-06|Module 06: Probabilistic Losses and Empirical Risk]]
+- [[Module-18|Module 18: Variational Autoencoders]]
+- [[Module-19|Module 19: Generative Adversarial Networks]]
+- [[Module-20|Module 20: Diffusion Models]]
+
 ## Navigation
 - [[Module-03-Lesson-Map|Lesson Map]]
 - [[Module-03-Important-Lessons|Important Lessons and Formula Checklist]]
@@ -34,11 +48,11 @@ By the end of this module, a reader should be able to define its central objects
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
+The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
 
-- [[Module-03A-Probability-Distributions-and-Bayes|03A — Probability, Random Variables and Common Distributions]] —  
-- [[Module-03B-Joint-Conditional-Statistics-and-Estimation|03B — Joint Distributions, Covariance, Sampling and Maximum Likelihood]] —  
-- [[Module-03C-Information-Theory-and-Probabilistic-Losses|03C — Entropy, Cross-Entropy, KL Divergence and Mutual Information]] —  
+- [[Module-03A-Probability-Distributions-and-Bayes|03A — Probability, Random Variables and Common Distributions]] — Introduces random variables, distributions and Bayes theorem.
+- [[Module-03B-Joint-Conditional-Statistics-and-Estimation|03B — Joint Distributions, Covariance, Sampling and Maximum Likelihood]] — Develops joint and conditional distributions, covariance and estimation.
+- [[Module-03C-Information-Theory-and-Probabilistic-Losses|03C — Entropy, Cross-Entropy, KL Divergence and Mutual Information]] — Connects entropy, cross-entropy, KL divergence and probabilistic losses.
 
 ## Topic-wise lessons
 1. [[Module-03-Lesson-01|Events, sample spaces, conditional probability and Bayes' theorem]]

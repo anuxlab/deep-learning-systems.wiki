@@ -1,7 +1,7 @@
 # Module 20: Diffusion Models and DDPM
 
 **Level:** Advanced  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,22 @@ By the end of this module, a reader should be able to define its central objects
 - Derive the forward marginal.
 - Explain noise prediction objective.
 - Distinguish training noising from reverse sampling.
+
+## Prerequisites and connections
+
+Modules 02, 03, 06–09 provide the calculus, Gaussian probability, noise-prediction objective and U-Net training foundations.
+
+**Useful background**
+- [[Module-02|Module 02: Calculus]]
+- [[Module-03|Module 03: Probability Distributions]]
+- [[Module-06|Module 06: Loss Functions]]
+- [[Module-07|Module 07: Backpropagation]]
+- [[Module-09|Module 09: Normalization]]
+
+**Where these ideas are used next**
+- [[Module-18|Module 18: Variational Autoencoders]]
+- [[Module-19|Module 19: Generative Adversarial Networks]]
+- [[Module-23|Module 23: Multimodal Learning]]
 
 ## Navigation
 - [[Module-20-Lesson-Map|Lesson Map]]

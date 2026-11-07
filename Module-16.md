@@ -1,7 +1,7 @@
 # Module 16: Autoencoders and Representation Learning
 
 **Level:** Intermediate  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,20 @@ By the end of this module, a reader should be able to define its central objects
 - Explain unsupervised representation learning.
 - Distinguish undercomplete, denoising and sparse objectives.
 - Explain why low reconstruction error need not imply useful features.
+
+## Prerequisites and connections
+
+Modules 01–03 and 06 provide the tensor, probability and reconstruction-loss foundations for autoencoders.
+
+**Useful background**
+- [[Module-01|Module 01: Tensor Mathematics]]
+- [[Module-03|Module 03: Probability and Information Theory]]
+- [[Module-06|Module 06: Loss Functions]]
+
+**Where these ideas are used next**
+- [[Module-17|Module 17: Self-Supervised and Contrastive Learning]]
+- [[Module-18|Module 18: Variational Autoencoders]]
+- [[Module-22|Module 22: Transfer Learning]]
 
 ## Navigation
 - [[Module-16-Lesson-Map|Lesson Map]]

@@ -1,7 +1,7 @@
 # Module 15: Positional Encoding and Modern Attention Variants
 
 **Level:** Advanced  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,17 @@ By the end of this module, a reader should be able to define its central objects
 - Explain why position is needed.
 - Derive sinusoidal encoding.
 - Compare absolute and relative positions.
+
+## Prerequisites and connections
+
+Read Module 14 first for scaled dot-product and multi-head attention; this module focuses on position and attention variants.
+
+**Useful background**
+- [[Module-14|Module 14: Transformer Architecture and Attention]]
+
+**Where these ideas are used next**
+- [[Module-23|Module 23: Large Language Models]]
+- [[Module-24|Module 24: Evaluation and Efficient Deep Learning]]
 
 ## Navigation
 - [[Module-15-Lesson-Map|Lesson Map]]

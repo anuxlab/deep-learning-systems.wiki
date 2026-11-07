@@ -1,7 +1,7 @@
 # Module 05: Activation Functions, Neural Network Units and Expressivity
 
 **Level:** Beginner–Intermediate  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -24,6 +24,20 @@ By the end of this module, a reader should be able to define its central objects
 - Compare activation ranges and derivatives.
 - State what universal approximation does and does not guarantee.
 
+## Prerequisites and connections
+
+Module 04 introduces threshold units and perceptrons; this module generalizes them with differentiable nonlinearities.
+
+**Useful background**
+- [[Module-04|Module 04: Biological Neurons and Perceptrons]]
+- [[Module-02|Module 02: Calculus and the Chain Rule]]
+
+**Where these ideas are used next**
+- [[Module-06|Module 06: Loss Functions]]
+- [[Module-07|Module 07: Feedforward Networks]]
+- [[Module-11|Module 11: Convolutional Neural Networks]]
+- [[Module-14|Module 14: Transformer Architecture]]
+
 ## Navigation
 - [[Module-05-Lesson-Map|Lesson Map]]
 - [[Module-05-Important-Lessons|Important Lessons and Formula Checklist]]
@@ -34,10 +48,10 @@ By the end of this module, a reader should be able to define its central objects
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
+The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
 
-- [[Module-05A-Activation-Functions-and-Gradients|05A — Activation Functions, Output Units and Gradient Behaviour]] —  
-- [[Module-05B-Nonlinearity-Expressivity-and-Approximation|05B — Nonlinearity, Decision Regions, Universal Approximation and Depth]] —  
+- [[Module-05A-Activation-Functions-and-Gradients|05A — Activation Functions, Output Units and Gradient Behaviour]] — Compares activation functions and their gradients.
+- [[Module-05B-Nonlinearity-Expressivity-and-Approximation|05B — Nonlinearity, Decision Regions, Universal Approximation and Depth]] — Explains why nonlinearities matter and how depth affects expressivity.
 
 ## Topic-wise lessons
 1. [[Module-05-Lesson-01|Linear, step and sigmoid units]]

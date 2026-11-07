@@ -1,7 +1,7 @@
 # Module 21: Graph Neural Networks and Graph Convolutional Networks
 
 **Level:** Advanced  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,22 @@ By the end of this module, a reader should be able to define its central objects
 - Explain graph permutation equivariance.
 - Write message-passing update.
 - Derive normalized GCN propagation.
+
+## Prerequisites and connections
+
+Modules 01–03 and 06–08 provide tensor operations, graph-related linear algebra, learning objectives and optimization foundations.
+
+**Useful background**
+- [[Module-01|Module 01: Linear Algebra and Tensor Operations]]
+- [[Module-03|Module 03: Probability and Statistics]]
+- [[Module-06|Module 06: Loss Functions]]
+- [[Module-07|Module 07: Backpropagation]]
+- [[Module-08|Module 08: Optimization]]
+
+**Where these ideas are used next**
+- [[Module-17|Module 17: Representation Learning]]
+- [[Module-22|Module 22: Transfer Learning]]
+- [[Module-23|Module 23: Graph-Based Multimodal Applications]]
 
 ## Navigation
 - [[Module-21-Lesson-Map|Lesson Map]]

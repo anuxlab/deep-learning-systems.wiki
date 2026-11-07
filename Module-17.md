@@ -1,7 +1,7 @@
 # Module 17: Self-Supervised, Contrastive and Metric Learning
 
 **Level:** Advanced  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,21 @@ By the end of this module, a reader should be able to define its central objects
 - Explain self-generated supervision.
 - Derive a contrastive objective.
 - Explain positives, negatives and temperature.
+
+## Prerequisites and connections
+
+Modules 03, 06, 10 and 16 provide information theory, objectives, regularization and representation-learning foundations.
+
+**Useful background**
+- [[Module-03|Module 03: Information Theory]]
+- [[Module-06|Module 06: Loss Functions]]
+- [[Module-10|Module 10: Regularization]]
+- [[Module-16|Module 16: Autoencoders]]
+
+**Where these ideas are used next**
+- [[Module-22|Module 22: Transfer Learning]]
+- [[Module-23|Module 23: Foundation Models and LLMs]]
+- [[Module-24|Module 24: Evaluation]]
 
 ## Navigation
 - [[Module-17-Lesson-Map|Lesson Map]]

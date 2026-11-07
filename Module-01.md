@@ -1,7 +1,7 @@
 # Module 01: Linear Algebra, Vector Spaces and Tensor Mathematics
 
 **Level:** Foundation  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -24,6 +24,20 @@ By the end of this module, a reader should be able to define its central objects
 - Track shapes through dense, convolution and attention operations.
 - Explain why rank, norms and SVD matter.
 
+## Prerequisites and connections
+
+No formal prerequisite; begin here for the mathematical language used throughout the curriculum.
+
+**Useful background**
+- [[Module-02|Module 02: Calculus and Matrix Differentiation]]
+- [[Module-03|Module 03: Probability and Information Theory]]
+
+**Where these ideas are used next**
+- [[Module-07|Module 07: Feedforward Networks and Backpropagation]]
+- [[Module-11|Module 11: Convolutional Neural Networks]]
+- [[Module-14|Module 14: Transformer Architecture]]
+- [[Module-21|Module 21: Graph Neural Networks]]
+
 ## Navigation
 - [[Module-01-Lesson-Map|Lesson Map]]
 - [[Module-01-Important-Lessons|Important Lessons and Formula Checklist]]
@@ -34,11 +48,11 @@ By the end of this module, a reader should be able to define its central objects
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
+The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
 
-- [[Module-01A-Vector-Matrix-Tensor-Foundations|01A — Scalars, Vectors, Matrices and Tensors]] —  
-- [[Module-01B-Linear-Algebra-for-Learning|01B — Linear Algebra: Dot Products, Norms, Geometry and Subspaces]] —  
-- [[Module-01C-Rank-Eigenvalues-SVD-and-Tensor-Operations|01C — Rank, Eigenvalues, SVD and Tensor Operations]] —  
+- [[Module-01A-Vector-Matrix-Tensor-Foundations|01A — Scalars, Vectors, Matrices and Tensors]] — Introduces tensor shapes, dimensions, indexing and dense-layer layouts.
+- [[Module-01B-Linear-Algebra-for-Learning|01B — Linear Algebra: Dot Products, Norms, Geometry and Subspaces]] — Explains dot products, norms, geometric interpretation and subspaces.
+- [[Module-01C-Rank-Eigenvalues-SVD-and-Tensor-Operations|01C — Rank, Eigenvalues, SVD and Tensor Operations]] — Develops rank, eigenvalues, SVD and tensor contractions.
 
 ## Topic-wise lessons
 1. [[Module-01-Lesson-01|Scalars, vectors, matrices and tensors; dimensions, shapes, indexing and broadcasting]]

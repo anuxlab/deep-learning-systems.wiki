@@ -2,7 +2,7 @@
 
 ## From Mathematical Foundations to Advanced Research
 
-This wiki is a structured roadmap for learning deep learning from first principles. It combines the topics explicitly represented in the supplied course material with prerequisite mathematics and clearly labelled advanced extensions.
+This wiki is a structured roadmap for learning deep learning from first principles. It combines the topics represented in the course material with prerequisite mathematics and selected advanced extensions.
 
 ### Learning philosophy
 Study every method through: **problem and motivation → mathematical formulation → architecture and data flow → implementation → experiments → limitations and research directions**.
@@ -17,10 +17,17 @@ Study every method through: **problem and motivation → mathematical formulatio
 
 
 ### How to use
-Start with [[Curriculum-Map|Curriculum Map]], then [[Learning-Path|Learning Path]] and [[Mathematical-Foundations|Mathematical Foundations]]. Each module page contains a detailed checklist, learning outcomes, mathematical expectations, implementation ideas and completion criteria.
+Start with [[Curriculum-Map|Curriculum Map]], [[Cross-Module-Concept-Map|Cross-Module Concept Map]], then [[Learning-Path|Learning Path]] and [[Mathematical-Foundations|Mathematical Foundations]]. Each module page contains a detailed checklist, learning outcomes, mathematical expectations, implementation ideas and completion criteria.
 
 > This is the initial documentation/wiki layer. It is not a claim that all notebooks, experiments, proofs or trained models have already been implemented.
 
+
+
+## How the documentation is organized
+
+The 24 module pages are the primary explanations and the source of truth for their concepts. Focused submodules are retained only when a substantial topic benefits from a separate treatment. Other pages support the modules through exercises, implementation guidance, research directions and references.
+
+**Write once, reference everywhere:** when a mathematical or technical concept is explained in one module, other modules link to that explanation and focus on its application rather than repeating the full derivation. Module pages include prerequisite and onward-connection links to support this.
 
 ## Technical depth and navigation
 

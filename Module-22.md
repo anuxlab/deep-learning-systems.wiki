@@ -1,7 +1,7 @@
 # Module 22: Transfer Learning, Domain Adaptation and Foundation Models
 
 **Level:** Advanced  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,19 @@ By the end of this module, a reader should be able to define its central objects
 - Explain why pretrained representations can reduce label needs.
 - Distinguish feature extraction, fine-tuning and domain adaptation.
 - Explain catastrophic forgetting.
+
+## Prerequisites and connections
+
+Modules 10, 16 and 17 provide generalization, representation-learning and pretrained-feature foundations.
+
+**Useful background**
+- [[Module-10|Module 10: Regularization and Generalization]]
+- [[Module-16|Module 16: Autoencoders and Representation Learning]]
+- [[Module-17|Module 17: Self-Supervised Learning]]
+
+**Where these ideas are used next**
+- [[Module-23|Module 23: Large Language Models and Foundation Models]]
+- [[Module-24|Module 24: Evaluation and Robustness]]
 
 ## Navigation
 - [[Module-22-Lesson-Map|Lesson Map]]

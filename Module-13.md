@@ -1,7 +1,7 @@
 # Module 13: Sequence-to-Sequence Learning and Attention Mechanisms
 
 **Level:** Intermediate–Advanced  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,19 @@ By the end of this module, a reader should be able to define its central objects
 - Explain the fixed-context bottleneck.
 - Calculate attention weights and context.
 - Explain content-dependent alignment.
+
+## Prerequisites and connections
+
+Module 12 introduces recurrent sequence models; this module develops encoder–decoder learning and attention.
+
+**Useful background**
+- [[Module-12|Module 12: Recurrent Neural Networks, LSTM and GRU]]
+- [[Module-06|Module 06: Loss Functions]]
+
+**Where these ideas are used next**
+- [[Module-14|Module 14: Transformer Architecture]]
+- [[Module-15|Module 15: Positional Encoding]]
+- [[Module-23|Module 23: LLMs and Multimodal Learning]]
 
 ## Navigation
 - [[Module-13-Lesson-Map|Lesson Map]]

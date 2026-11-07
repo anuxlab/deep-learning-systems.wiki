@@ -46,50 +46,40 @@
 ## Focused submodules: Mathematical & Theoretical Foundations
 
 ### Module 01
-- [[Module-01A-Vector-Matrix-Tensor-Foundations|01A — Scalars, Vectors, Matrices and Tensors]] —  
-- [[Module-01B-Linear-Algebra-for-Learning|01B — Linear Algebra: Dot Products, Norms, Geometry and Subspaces]] —  
-- [[Module-01C-Rank-Eigenvalues-SVD-and-Tensor-Operations|01C — Rank, Eigenvalues, SVD and Tensor Operations]] —  
-
+- [[Module-01A-Vector-Matrix-Tensor-Foundations|01A — Scalars, Vectors, Matrices and Tensors]] —
+- [[Module-01B-Linear-Algebra-for-Learning|01B — Linear Algebra: Dot Products, Norms, Geometry and Subspaces]] —
+- [[Module-01C-Rank-Eigenvalues-SVD-and-Tensor-Operations|01C — Rank, Eigenvalues, SVD and Tensor Operations]] —
 ### Module 02
-- [[Module-02A-Differential-Calculus-and-Chain-Rule|02A — Limits, Derivatives and the Chain Rule]] —  
-- [[Module-02B-Multivariable-Calculus-Gradient-Jacobian-Hessian|02B — Partial Derivatives, Gradients, Jacobians and Hessians]] —  
-- [[Module-02C-Automatic-Differentiation-and-Gradient-Checks|02C — Computational Graphs, Automatic Differentiation and Gradient Checks]] —  
-
+- [[Module-02A-Differential-Calculus-and-Chain-Rule|02A — Limits, Derivatives and the Chain Rule]] —
+- [[Module-02B-Multivariable-Calculus-Gradient-Jacobian-Hessian|02B — Partial Derivatives, Gradients, Jacobians and Hessians]] —
+- [[Module-02C-Automatic-Differentiation-and-Gradient-Checks|02C — Computational Graphs, Automatic Differentiation and Gradient Checks]] —
 ### Module 03
-- [[Module-03A-Probability-Distributions-and-Bayes|03A — Probability, Random Variables and Common Distributions]] —  
-- [[Module-03B-Joint-Conditional-Statistics-and-Estimation|03B — Joint Distributions, Covariance, Sampling and Maximum Likelihood]] —  
-- [[Module-03C-Information-Theory-and-Probabilistic-Losses|03C — Entropy, Cross-Entropy, KL Divergence and Mutual Information]] —  
-
+- [[Module-03A-Probability-Distributions-and-Bayes|03A — Probability, Random Variables and Common Distributions]] —
+- [[Module-03B-Joint-Conditional-Statistics-and-Estimation|03B — Joint Distributions, Covariance, Sampling and Maximum Likelihood]] —
+- [[Module-03C-Information-Theory-and-Probabilistic-Losses|03C — Entropy, Cross-Entropy, KL Divergence and Mutual Information]] —
 ### Module 04
-- [[Module-04A-Biological-and-MP-Neuron-Models|04A — Biological Neuron Analogy and McCulloch–Pitts Threshold Neuron]] —  
-- [[Module-04B-Perceptron-Geometry-and-Learning|04B — Perceptron, Linear Separability, Decision Geometry and XOR]] —  
-
+- [[Module-04A-Biological-and-MP-Neuron-Models|04A — Biological Neuron Analogy and McCulloch–Pitts Threshold Neuron]] —
+- [[Module-04B-Perceptron-Geometry-and-Learning|04B — Perceptron, Linear Separability, Decision Geometry and XOR]] —
 ### Module 05
-- [[Module-05A-Activation-Functions-and-Gradients|05A — Activation Functions, Output Units and Gradient Behaviour]] —  
-- [[Module-05B-Nonlinearity-Expressivity-and-Approximation|05B — Nonlinearity, Decision Regions, Universal Approximation and Depth]] —  
-
+- [[Module-05A-Activation-Functions-and-Gradients|05A — Activation Functions, Output Units and Gradient Behaviour]] —
+- [[Module-05B-Nonlinearity-Expressivity-and-Approximation|05B — Nonlinearity, Decision Regions, Universal Approximation and Depth]] —
 ## Focused submodules: Learning & Optimization
 
 ### Module 06
-- [[Module-06A-Loss-Functions-for-Regression-and-Classification|06A — Loss Functions: Regression, Classification and Surrogate Objectives]] —  
-- [[Module-06B-Empirical-Risk-and-Probabilistic-Objectives|06B — Empirical Risk, Population Risk, Likelihood and ERM]] —  
-- [[Module-06C-Gradient-Descent-and-Learning-Rate|06C — Batch, Stochastic and Mini-Batch Gradient Descent]] —  
-
+- [[Module-06A-Loss-Functions-for-Regression-and-Classification|06A — Loss Functions: Regression, Classification and Surrogate Objectives]] —
+- [[Module-06B-Empirical-Risk-and-Probabilistic-Objectives|06B — Empirical Risk, Population Risk, Likelihood and ERM]] —
+- [[Module-06C-Gradient-Descent-and-Learning-Rate|06C — Batch, Stochastic and Mini-Batch Gradient Descent]] —
 ### Module 07
-- [[Module-07A-Feedforward-Networks-and-Forward-Propagation|07A — Feedforward Networks, Layers and Forward Propagation]] —  
-- [[Module-07B-Backpropagation-and-Gradient-Verification|07B — Backpropagation: Chain Rule, Vectorization and Gradient Checking]] —  
-
+- [[Module-07A-Feedforward-Networks-and-Forward-Propagation|07A — Feedforward Networks, Layers and Forward Propagation]] —
+- [[Module-07B-Backpropagation-and-Gradient-Verification|07B — Backpropagation: Chain Rule, Vectorization and Gradient Checking]] —
 ### Module 08
-- [[Module-08A-Optimization-Landscapes-and-Conditioning|08A — Optimization Landscapes: Convexity, Saddles, Plateaus and Conditioning]] —  
-- [[Module-08B-First-and-Second-Order-Optimizer-Families|08B — Optimizer Families: Momentum, Nesterov, AdaGrad, RMSProp, Adam and AdamW]] —  
-- [[Module-08C-Learning-Rate-Schedules-and-Training-Diagnostics|08C — Learning-Rate Schedules, Warm-Up, Clipping and Diagnostics]] —  
-
+- [[Module-08A-Optimization-Landscapes-and-Conditioning|08A — Optimization Landscapes: Convexity, Saddles, Plateaus and Conditioning]] —
+- [[Module-08B-First-and-Second-Order-Optimizer-Families|08B — Optimizer Families: Momentum, Nesterov, AdaGrad, RMSProp, Adam and AdamW]] —
+- [[Module-08C-Learning-Rate-Schedules-and-Training-Diagnostics|08C — Learning-Rate Schedules, Warm-Up, Clipping and Diagnostics]] —
 ### Module 09
-- [[Module-09A-Initialization-and-Gradient-Flow|09A — Weight Initialization, Symmetry Breaking and Signal Propagation]] —  
-- [[Module-09B-Normalization-and-Residual-Gradient-Paths|09B — BatchNorm, LayerNorm, GroupNorm, RMSNorm and Residual Connections]] —  
-
+- [[Module-09A-Initialization-and-Gradient-Flow|09A — Weight Initialization, Symmetry Breaking and Signal Propagation]] —
+- [[Module-09B-Normalization-and-Residual-Gradient-Paths|09B — BatchNorm, LayerNorm, GroupNorm, RMSNorm and Residual Connections]] —
 ### Module 10
-- [[Module-10A-Regularization-Penalties-and-Stochastic-Methods|10A — Regularization: L1, L2, Weight Decay, Dropout and Stochastic Depth]] —  
-- [[Module-10B-Data-Augmentation-and-Training-Strategies|10B — Data Augmentation, Label Smoothing, Mixup, CutMix and Ensembles]] —  
-- [[Module-10C-Generalization-Bias-Variance-and-Evaluation|10C — Generalization, Bias–Variance, Data Leakage and Double Descent]] —  
-
+- [[Module-10A-Regularization-Penalties-and-Stochastic-Methods|10A — Regularization: L1, L2, Weight Decay, Dropout and Stochastic Depth]] —
+- [[Module-10B-Data-Augmentation-and-Training-Strategies|10B — Data Augmentation, Label Smoothing, Mixup, CutMix and Ensembles]] —
+- [[Module-10C-Generalization-Bias-Variance-and-Evaluation|10C — Generalization, Bias–Variance, Data Leakage and Double Descent]] —

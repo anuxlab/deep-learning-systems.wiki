@@ -1,7 +1,7 @@
 # Module 18: Variational Autoencoders and Probabilistic Generative Models
 
 **Level:** Advanced  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,20 @@ By the end of this module, a reader should be able to define its central objects
 - Explain intractable marginal likelihood.
 - Derive ELBO conceptually and algebraically.
 - Explain reparameterization and gradient flow.
+
+## Prerequisites and connections
+
+Modules 03, 06 and 16 provide probability, likelihood objectives and encoder–decoder foundations.
+
+**Useful background**
+- [[Module-03|Module 03: Probability and Information Theory]]
+- [[Module-06|Module 06: Probabilistic Objectives]]
+- [[Module-16|Module 16: Autoencoders]]
+
+**Where these ideas are used next**
+- [[Module-19|Module 19: Generative Adversarial Networks]]
+- [[Module-20|Module 20: Diffusion Models]]
+- [[Module-23|Module 23: Multimodal Learning]]
 
 ## Navigation
 - [[Module-18-Lesson-Map|Lesson Map]]

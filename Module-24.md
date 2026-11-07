@@ -1,7 +1,7 @@
 # Module 24: Evaluation, Explainability, Robustness and Efficient Deep Learning
 
 **Level:** Cross-cutting  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,24 @@ By the end of this module, a reader should be able to define its central objects
 - Choose metrics for task and class balance.
 - Explain why one score is insufficient.
 - Distinguish robustness, calibration, explainability and efficiency.
+
+## Prerequisites and connections
+
+This module draws on the training, representation and architecture concepts developed throughout Modules 01–23.
+
+**Useful background**
+- [[Module-08|Module 08: Optimization and Training Diagnostics]]
+- [[Module-10|Module 10: Generalization]]
+- [[Module-17|Module 17: Representation Learning]]
+- [[Module-22|Module 22: Transfer Learning]]
+- [[Module-23|Module 23: LLMs and Multimodal Learning]]
+
+**Where these ideas are used next**
+- [[Module-11|Module 11: CNN Architectures]]
+- [[Module-14|Module 14: Transformers]]
+- [[Module-18|Module 18: VAEs]]
+- [[Module-20|Module 20: Diffusion Models]]
+- [[Module-21|Module 21: GNNs]]
 
 ## Navigation
 - [[Module-24-Lesson-Map|Lesson Map]]

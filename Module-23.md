@@ -1,7 +1,7 @@
 # Module 23: Large Language Models and Multimodal Deep Learning
 
 **Level:** Advanced  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,24 @@ By the end of this module, a reader should be able to define its central objects
 - Explain next-token prediction and causal masking.
 - Compare Transformer language-model families.
 - Describe image-text representation alignment.
+
+## Prerequisites and connections
+
+Modules 01–10 provide the core mathematical and training foundations; Modules 13–15 explain attention and Transformer internals.
+
+**Useful background**
+- [[Module-01|Module 01: Tensor Mathematics]]
+- [[Module-03|Module 03: Probability and Information Theory]]
+- [[Module-07|Module 07: Backpropagation]]
+- [[Module-13|Module 13: Attention Mechanisms]]
+- [[Module-14|Module 14: Transformer Architecture]]
+- [[Module-15|Module 15: Positional Encoding]]
+
+**Where these ideas are used next**
+- [[Module-17|Module 17: Self-Supervised Learning]]
+- [[Module-20|Module 20: Diffusion Models]]
+- [[Module-22|Module 22: Foundation Models]]
+- [[Module-24|Module 24: Evaluation, Explainability and Efficiency]]
 
 ## Navigation
 - [[Module-23-Lesson-Map|Lesson Map]]

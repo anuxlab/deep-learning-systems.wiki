@@ -1,7 +1,7 @@
 # Module 10: Regularization, Generalization and Learning Theory
 
 **Level:** Intermediate–Advanced  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -24,6 +24,19 @@ By the end of this module, a reader should be able to define its central objects
 - Distinguish regularization mechanisms.
 - Explain the conceptual role and limitations of capacity measures.
 
+## Prerequisites and connections
+
+Module 06 introduces training objectives and Module 08 covers optimization; this module addresses generalization beyond training loss.
+
+**Useful background**
+- [[Module-06|Module 06: Loss Functions and Empirical Risk]]
+- [[Module-08|Module 08: Optimization Algorithms]]
+
+**Where these ideas are used next**
+- [[Module-17|Module 17: Contrastive and Metric Learning]]
+- [[Module-22|Module 22: Transfer Learning]]
+- [[Module-24|Module 24: Evaluation and Robustness]]
+
 ## Navigation
 - [[Module-10-Lesson-Map|Lesson Map]]
 - [[Module-10-Important-Lessons|Important Lessons and Formula Checklist]]
@@ -34,11 +47,11 @@ By the end of this module, a reader should be able to define its central objects
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
+The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
 
-- [[Module-10A-Regularization-Penalties-and-Stochastic-Methods|10A — Regularization: L1, L2, Weight Decay, Dropout and Stochastic Depth]] —  
-- [[Module-10B-Data-Augmentation-and-Training-Strategies|10B — Data Augmentation, Label Smoothing, Mixup, CutMix and Ensembles]] —  
-- [[Module-10C-Generalization-Bias-Variance-and-Evaluation|10C — Generalization, Bias–Variance, Data Leakage and Double Descent]] —  
+- [[Module-10A-Regularization-Penalties-and-Stochastic-Methods|10A — Regularization: L1, L2, Weight Decay, Dropout and Stochastic Depth]] — Covers parameter penalties and stochastic regularization.
+- [[Module-10B-Data-Augmentation-and-Training-Strategies|10B — Data Augmentation, Label Smoothing, Mixup, CutMix and Ensembles]] — Explains augmentation and modern training strategies.
+- [[Module-10C-Generalization-Bias-Variance-and-Evaluation|10C — Generalization, Bias–Variance, Data Leakage and Double Descent]] — Connects generalization, bias–variance and evaluation.
 
 ## Topic-wise lessons
 1. [[Module-10-Lesson-01|Train/validation/test splits and data leakage]]

@@ -1,7 +1,7 @@
 # Module 09: Weight Initialization, Normalization and Gradient Flow
 
 **Level:** Intermediate  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -24,6 +24,20 @@ By the end of this module, a reader should be able to define its central objects
 - Relate initialization to activation and gradient variance.
 - Compare normalization axes and behaviour.
 
+## Prerequisites and connections
+
+Module 07 introduces gradient flow through networks; this module focuses on stable signal propagation and parameter initialization.
+
+**Useful background**
+- [[Module-07|Module 07: Feedforward Networks and Backpropagation]]
+- [[Module-08|Module 08: Optimization Landscapes]]
+
+**Where these ideas are used next**
+- [[Module-11|Module 11: CNN Architectures]]
+- [[Module-12|Module 12: RNN and LSTM]]
+- [[Module-14|Module 14: Transformer Architecture]]
+- [[Module-19|Module 19: DCGAN Architectures]]
+
 ## Navigation
 - [[Module-09-Lesson-Map|Lesson Map]]
 - [[Module-09-Important-Lessons|Important Lessons and Formula Checklist]]
@@ -34,10 +48,10 @@ By the end of this module, a reader should be able to define its central objects
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
+The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
 
-- [[Module-09A-Initialization-and-Gradient-Flow|09A — Weight Initialization, Symmetry Breaking and Signal Propagation]] —  
-- [[Module-09B-Normalization-and-Residual-Gradient-Paths|09B — BatchNorm, LayerNorm, GroupNorm, RMSNorm and Residual Connections]] —  
+- [[Module-09A-Initialization-and-Gradient-Flow|09A — Weight Initialization, Symmetry Breaking and Signal Propagation]] — Explains variance-preserving initialization and gradient flow.
+- [[Module-09B-Normalization-and-Residual-Gradient-Paths|09B — BatchNorm, LayerNorm, GroupNorm, RMSNorm and Residual Connections]] — Compares normalization methods and residual paths.
 
 ## Topic-wise lessons
 1. [[Module-09-Lesson-01|Zero/random initialization and symmetry breaking]]

@@ -1,7 +1,7 @@
 # Module 14: Transformer Architecture and Attention Mechanisms
 
 **Level:** Advanced  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,21 @@ By the end of this module, a reader should be able to define its central objects
 - Derive scaled dot-product attention.
 - Track dimensions across heads.
 - Explain masks, residuals and feed-forward layers.
+
+## Prerequisites and connections
+
+Modules 01–03, 05–09 provide the linear algebra, calculus, probability, nonlinearities and optimization background.
+
+**Useful background**
+- [[Module-01|Module 01: Linear Algebra and Tensor Mathematics]]
+- [[Module-02|Module 02: Calculus and Matrix Differentiation]]
+- [[Module-03|Module 03: Probability and Information Theory]]
+- [[Module-13|Module 13: Attention Mechanisms]]
+
+**Where these ideas are used next**
+- [[Module-15|Module 15: Positional Encoding and Modern Attention]]
+- [[Module-22|Module 22: Foundation Models]]
+- [[Module-23|Module 23: Large Language Models]]
 
 ## Navigation
 - [[Module-14-Lesson-Map|Lesson Map]]

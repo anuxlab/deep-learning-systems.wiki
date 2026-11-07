@@ -1,7 +1,7 @@
 # Module 04: Biological Neurons, MP Neurons and Perceptrons
 
 **Level:** Beginner  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -24,6 +24,18 @@ By the end of this module, a reader should be able to define its central objects
 - Derive a linear decision boundary.
 - Explain why one perceptron cannot represent XOR.
 
+## Prerequisites and connections
+
+Modules 01–03 provide useful mathematical preparation, but this module can also be read as an intuitive starting point.
+
+**Useful background**
+- [[Module-01|Module 01: Linear Algebra and Tensor Mathematics]]
+- [[Module-03|Module 03: Probability and Statistics]]
+
+**Where these ideas are used next**
+- [[Module-05|Module 05: Activation Functions and Expressivity]]
+- [[Module-07|Module 07: Feedforward Networks and Backpropagation]]
+
 ## Navigation
 - [[Module-04-Lesson-Map|Lesson Map]]
 - [[Module-04-Important-Lessons|Important Lessons and Formula Checklist]]
@@ -34,10 +46,10 @@ By the end of this module, a reader should be able to define its central objects
 
 ## Focused submodules and topic extensions
 
-Each page below isolates a specific concept or closely related group of concepts. The page isolates a specific concept or closely related group of concepts for focused study.
+The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
 
-- [[Module-04A-Biological-and-MP-Neuron-Models|04A — Biological Neuron Analogy and McCulloch–Pitts Threshold Neuron]] —  
-- [[Module-04B-Perceptron-Geometry-and-Learning|04B — Perceptron, Linear Separability, Decision Geometry and XOR]] —  
+- [[Module-04A-Biological-and-MP-Neuron-Models|04A — Biological Neuron Analogy and McCulloch–Pitts Threshold Neuron]] — Explains biological inspiration and the McCulloch–Pitts threshold model.
+- [[Module-04B-Perceptron-Geometry-and-Learning|04B — Perceptron, Linear Separability, Decision Geometry and XOR]] — Studies linear decision boundaries, perceptron learning and XOR.
 
 ## Topic-wise lessons
 1. [[Module-04-Lesson-01|Biological neuron: dendrites, soma, axon and synapse]]

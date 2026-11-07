@@ -1,7 +1,7 @@
 # Module 19: Generative Adversarial Networks and Variants
 
 **Level:** Advanced  
-**Status:** Planned — navigation and lesson specifications
+**Status:** Introductory technical chapter with supporting lessons and learning resources
 
 ## Module purpose
 This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
@@ -23,6 +23,22 @@ By the end of this module, a reader should be able to define its central objects
 - Interpret minimax objective.
 - Explain non-saturating objective.
 - Describe mode collapse and Wasserstein motivation.
+
+## Prerequisites and connections
+
+Modules 03, 06–10 provide probability, adversarial objectives, backpropagation, optimization and normalization foundations.
+
+**Useful background**
+- [[Module-03|Module 03: Probability and Divergences]]
+- [[Module-06|Module 06: Loss Functions]]
+- [[Module-07|Module 07: Backpropagation]]
+- [[Module-08|Module 08: Optimization]]
+- [[Module-09|Module 09: Normalization]]
+
+**Where these ideas are used next**
+- [[Module-18|Module 18: Variational Autoencoders]]
+- [[Module-20|Module 20: Diffusion Models]]
+- [[Module-23|Module 23: Generative Models in Multimodal Learning]]
 
 ## Navigation
 - [[Module-19-Lesson-Map|Lesson Map]]
