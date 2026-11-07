@@ -41,3 +41,50 @@ Consult the module references and the original/authoritative source for this top
 ---
 
 [[Module-12|Module 12 home]] | [[Module-12-Lesson-04|← Previous lesson]] | [[Module-12-Lesson-06|Next lesson →]]
+
+
+## Focused technical explanation
+
+### Concept and role
+
+**Character-level language modelling** should be understood in relation to the central problem of Module 12: RNNs process ordered sequences by reusing the same transition parameters at each time step. Hidden state carries information forward. BPTT differentiates through the unrolled computation graph; long products of Jacobians can cause vanishing or exploding gradients. LSTM and GRU introduce gates to control information flow.
+
+### Mathematical connection
+
+The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
+
+Vanilla RNN:
+$$
+h_t=\phi(W_{xh}x_t+W_{hh}h_{t-1}+b_h),
+\qquad y_t=g(W_{hy}h_t+b_y).
+$$
+
+LSTM cell:
+$$
+c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,
+\qquad h_t=o_t\odot\tanh(c_t).
+$$
+
+### How to reason through the topic
+
+A sequence of length T reuses W_hh at each step. Backpropagation therefore accumulates contributions to the same parameter from every time step. Truncated BPTT limits the backward horizon, trading memory and compute for a shorter gradient path.
+
+### Practical verification
+
+Build a character-level next-token model and print each tensor shape. Compare vanilla RNN, GRU and LSTM on a long-range dependency task; track gradient norms over time.
+
+### Misconceptions to avoid
+
+Gradient clipping mitigates exploding gradients but does not restore information lost to vanishing gradients. Truncated BPTT changes the gradient horizon. Padding and masking are required for variable-length batches.
+
+### Exercises
+
+1. Give a precise definition of **Character-level language modelling** and state its assumptions.
+2. Construct a minimal numerical example and solve it by hand.
+3. Implement the operation for a small input and print every intermediate tensor shape.
+4. Compare the implementation against an independent calculation.
+5. Describe one failure mode and one research-level extension.
+
+### Reading and provenance
+
+This lesson belongs to the Module 12 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.

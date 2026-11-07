@@ -41,3 +41,55 @@ Consult the module references and the original/authoritative source for this top
 ---
 
 [[Module-09|Module 09 home]] | [[Module-09-Lesson-02|Next lesson →]]
+
+
+## Focused technical explanation
+
+### Concept and role
+
+**Zero/random initialization and symmetry breaking** should be understood in relation to the central problem of Module 09: Initialization and normalization influence signal and gradient propagation through depth. Poorly scaled weights can cause activations or gradients to vanish or explode. BatchNorm and LayerNorm normalize different axes and have different behaviour during training and inference.
+
+### Mathematical connection
+
+The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
+
+For a layer with fan-in $n$ and fan-out $m$, common scales include
+$$
+\operatorname{Var}(W_{ij})=\frac{2}{n}
+\quad\text{(He initialization for ReLU)}
+$$
+and
+$$
+\operatorname{Var}(W_{ij})=\frac{2}{n+m}
+\quad\text{(Glorot/Xavier normal)}.
+$$
+
+Layer normalization for one feature vector:
+$$
+\operatorname{LN}(x)=\gamma\odot
+\frac{x-\mu(x)}{\sqrt{\sigma^2(x)+\epsilon}}+\beta.
+$$
+
+### How to reason through the topic
+
+If each layer multiplies activation variance by roughly 2, after L layers variance scales like $2^L$. Initialization aims to keep the scale approximately stable rather than allowing exponential growth or decay.
+
+### Practical verification
+
+Record activation means, variances and gradient norms layer by layer during the first few batches. Compare Xavier and He initialization under sigmoid and ReLU activations.
+
+### Misconceptions to avoid
+
+BatchNorm uses batch statistics during training and running estimates at evaluation. LayerNorm normalizes features per example and is common in Transformers. Initialization rules depend on activation and architecture.
+
+### Exercises
+
+1. Give a precise definition of **Zero/random initialization and symmetry breaking** and state its assumptions.
+2. Construct a minimal numerical example and solve it by hand.
+3. Implement the operation for a small input and print every intermediate tensor shape.
+4. Compare the implementation against an independent calculation.
+5. Describe one failure mode and one research-level extension.
+
+### Reading and provenance
+
+This lesson belongs to the Module 09 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.

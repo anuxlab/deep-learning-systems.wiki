@@ -41,3 +41,57 @@ Consult the module references and the original/authoritative source for this top
 ---
 
 [[Module-01|Module 01 home]] | [[Module-01-Lesson-07|← Previous lesson]] | [[Module-01-Lesson-09|Next lesson →]]
+
+
+## Focused technical explanation
+
+### Concept and role
+
+**Positive-definite and positive-semidefinite matrices** should be understood in relation to the central problem of Module 01: Linear algebra is the language used to represent data, parameters and transformations in neural networks. A vector may represent one example, a matrix a batch or a learned linear map, and a higher-order tensor a batch of images, sequences or feature maps. Shape discipline is not cosmetic: most implementation bugs in deep learning are dimension, broadcasting or layout errors.
+
+### Mathematical connection
+
+The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
+
+A dense layer for a batch of B examples is commonly written as
+
+$$
+Y = XW + \mathbf{1}b^\top,
+\qquad X\in\mathbb{R}^{B\times d_{\mathrm{in}}},
+\quad W\in\mathbb{R}^{d_{\mathrm{in}}\times d_{\mathrm{out}}}.
+$$
+
+The Euclidean norm and Frobenius norm are
+
+$$
+\|x\|_2 = \sqrt{\sum_i x_i^2},
+\qquad
+\|A\|_F = \sqrt{\sum_{i,j} A_{ij}^2}.
+$$
+
+A rank-r approximation from the singular value decomposition is
+$A=U\Sigma V^\top$ and $A_r=U_r\Sigma_rV_r^\top$.
+
+### How to reason through the topic
+
+Let a batch contain 32 vectors with 10 features and let a layer produce 4 outputs. Then X has shape (32, 10), W has shape (10, 4), and b has shape (4,). The result has shape (32, 4). A transpose error such as using W with shape (4, 10) should be caught before training.
+
+### Practical verification
+
+In NumPy, assert `X.shape[1] == W.shape[0]` before multiplication. In PyTorch, inspect `.shape`, `.dtype`, `.device`, and use `torch.testing.assert_close` to compare a hand calculation with the framework result.
+
+### Misconceptions to avoid
+
+Do not confuse a tensor's rank (number of axes) with matrix rank (dimension of its column space). Broadcasting can silently produce a valid but unintended shape. A transpose changes orientation; it is not a general substitute for reshaping. Eigenvectors are useful for square operators, while SVD applies to rectangular matrices as well.
+
+### Exercises
+
+1. Give a precise definition of **Positive-definite and positive-semidefinite matrices** and state its assumptions.
+2. Construct a minimal numerical example and solve it by hand.
+3. Implement the operation for a small input and print every intermediate tensor shape.
+4. Compare the implementation against an independent calculation.
+5. Describe one failure mode and one research-level extension.
+
+### Reading and provenance
+
+This lesson belongs to the Module 01 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.

@@ -24,3 +24,19 @@ Study every method through: **problem and motivation → mathematical formulatio
 Start with [[Curriculum-Map|Curriculum Map]], then [[Learning-Path|Learning Path]] and [[Mathematical-Foundations|Mathematical Foundations]]. Each module page contains a detailed checklist, learning outcomes, mathematical expectations, implementation ideas and completion criteria.
 
 > This is the initial documentation/wiki layer. It is not a claim that all notebooks, experiments, proofs or trained models have already been implemented.
+
+
+## Technical depth and navigation
+
+The 24 curriculum modules now include mathematical formulations, worked reasoning examples, implementation guidance, failure modes, research directions and Mermaid flowcharts. Topic-specific pages are split out where the scope is broad enough to justify an independent treatment. In particular, Graph Neural Networks and LLMs have dedicated subtopic pages.
+
+## Reading mathematics and diagrams
+
+- Use `$...$` for inline mathematics and `$$...$$` for display equations.
+- Use fenced `mermaid` blocks for flowcharts, sequence diagrams and architecture diagrams.
+- Use fenced code blocks with a language label for code.
+- See [[Visual-Resources-and-Diagram-Standards]] for rendering and attribution rules.
+
+## Content status
+
+The Wiki is a detailed technical learning resource and authoring base. It does not claim that every implementation, benchmark, trained model or experimental result has already been completed. Practical work should be marked complete only after code, tests, configuration and results are committed.

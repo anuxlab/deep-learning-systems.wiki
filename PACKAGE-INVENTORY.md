@@ -1,8 +1,10 @@
 # Package inventory
 
-- 24 module landing pages
-- 268 individual lesson pages
-- 120 module support pages
-- One global `_Sidebar.md`
-- Core curriculum, foundations, references, glossary and project standards pages
-- No source PDF filenames or source-document listing
+- 24 expanded curriculum module pages
+- 268 expanded topic lesson pages
+- 13 focused deep-dive pages
+- One topic-grouped global `_Sidebar.md`
+- Curriculum map, learning path, mathematical foundations, source coverage, references, glossary and implementation standards
+- `Visual-Resources-and-Diagram-Standards.md` documents GitHub math, Mermaid and image attribution
+- No source PDF files are included
+- No references to the two source PDF filenames remain

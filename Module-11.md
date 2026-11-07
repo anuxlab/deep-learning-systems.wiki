@@ -53,3 +53,78 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Independent deep-dive
+
+- [[Module-11A-CNN-Architecture-Families|CNN Architecture Families]]
+
+## Technical chapter
+
+### 1. Why this area matters
+
+CNNs exploit local connectivity and shared filters. Convolution layers learn spatial feature detectors; pooling or strided operations reduce resolution; deeper layers combine local patterns into larger receptive fields. Architectures such as LeNet, AlexNet, VGG, Inception, ResNet, DenseNet and EfficientNet make different trade-offs in depth, width, connectivity and compute.
+
+### 2. Core mathematical formulation
+
+For a 2-D convolution with input channels C_in and output channels C_out:
+$$
+Y_{n,o,i,j}=\sum_{c=1}^{C_{in}}\sum_{u,v}
+W_{o,c,u,v}X_{n,c,i+u,j+v}.
+$$
+
+Output height:
+$$
+H_{out}=\left\lfloor\frac{H+2P-D(K-1)-1}{S}\right\rfloor+1.
+$$
+
+A residual block computes $y=F(x)+x$ (or a projection when shapes differ).
+
+### 3. Worked reasoning example
+
+For input height 32, kernel 3, padding 1, stride 1 and dilation 1, output height is 32. With stride 2, it becomes 16. Always compute spatial dimensions before implementing a stack.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart LR
+  A[Image tensor] --> B[Convolution + activation]
+  B --> C[Pooling or strided convolution]
+  C --> D[Deeper feature maps]
+  D --> E[Global pooling / classifier]
+  E --> F[Class scores]
+```
+
+### 5. Implementation and verification
+
+Implement a small convolution manually for a tiny array, then compare with `torch.nn.Conv2d`. Verify padding, stride, channel order and parameter count. Use hooks to inspect intermediate feature-map shapes.
+
+### 6. Common failure modes and misconceptions
+
+Convolution libraries often implement cross-correlation rather than mathematically flipped convolution. Padding conventions differ. Pooling is not equivalent to convolution. Translation equivariance is not full translation invariance.
+
+### 7. Advanced and research directions
+
+Study depthwise separable convolution, grouped convolution, feature pyramids, ConvNeXt, vision transformers and neural architecture scaling.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

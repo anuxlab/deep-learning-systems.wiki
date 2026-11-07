@@ -52,3 +52,79 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+Evaluation must match the task, data distribution and deployment risk. Explainability methods probe model behaviour; robustness tests sensitivity to perturbations and shifts; efficiency measures compute, memory and latency. Reproducibility requires documenting the entire experimental protocol.
+
+### 2. Core mathematical formulation
+
+Classification accuracy:
+$$
+\mathrm{Accuracy}=\frac{TP+TN}{TP+TN+FP+FN}.
+$$
+
+Precision and recall:
+$$
+P=\frac{TP}{TP+FP},
+\qquad R=\frac{TP}{TP+FN}.
+$$
+
+F1 score:
+$$
+F_1=2\frac{PR}{P+R}.
+$$
+
+### 3. Worked reasoning example
+
+For TP=80, FP=20 and FN=10, precision=0.8, recall approximately 0.889 and F1 approximately 0.842. The appropriate threshold depends on the relative cost of false positives and false negatives.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Define task and risk] --> B[Choose metrics]
+  B --> C[Create leakage-safe splits]
+  C --> D[Train and tune]
+  D --> E[Evaluate overall]
+  E --> F[Slice / subgroup analysis]
+  F --> G[Robustness and efficiency tests]
+  G --> H[Report uncertainty and limitations]
+```
+
+### 5. Implementation and verification
+
+Report confusion matrix, class-wise metrics, calibration, confidence intervals, latency, peak memory and model size. Use multiple seeds where feasible and preserve configurations and logs.
+
+### 6. Common failure modes and misconceptions
+
+Accuracy can hide minority-class failure. Feature attribution is not causal proof. Robustness on one perturbation set does not imply broad robustness. Comparing models on different splits or budgets is misleading.
+
+### 7. Advanced and research directions
+
+Study calibration, OOD detection, counterfactual explanations, adversarial robustness, fairness, energy-aware inference, pruning, quantization and distillation.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

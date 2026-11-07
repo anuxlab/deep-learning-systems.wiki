@@ -50,3 +50,75 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+The biological neuron analogy motivates artificial threshold units but should not be mistaken for a faithful model of neurobiology. The McCulloch–Pitts neuron computes a thresholded weighted input. The perceptron learns a linear decision boundary and introduces an error-driven update rule.
+
+### 2. Core mathematical formulation
+
+A threshold unit is
+$$
+y=\mathbb{1}\left[\sum_{i=1}^{d}w_ix_i+b\geq0\right].
+$$
+
+For a misclassified example, a perceptron update is
+$$
+w\leftarrow w+\eta(y-\hat y)x,
+\qquad
+b\leftarrow b+\eta(y-\hat y).
+$$
+
+A linear decision boundary satisfies $w^\top x+b=0$.
+
+### 3. Worked reasoning example
+
+For AND on binary inputs, choose $w=(1,1)$ and threshold 1.5: only input (1,1) crosses the threshold. A single perceptron cannot represent XOR because XOR is not linearly separable in the original two-dimensional input space.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Input features x] --> B[Weighted sum w dot x]
+  C[Bias b] --> B
+  B --> D{Sum >= threshold?}
+  D -->|Yes| E[Output 1]
+  D -->|No| F[Output 0]
+```
+
+### 5. Implementation and verification
+
+Enumerate all Boolean input combinations and verify the truth table. Plot the decision boundary for two features. For XOR, show that no single straight line separates positive and negative examples.
+
+### 6. Common failure modes and misconceptions
+
+A threshold unit and a differentiable sigmoid unit are different models. Perceptron convergence requires linearly separable training data. The biological analogy is conceptual; real neurons have temporal dynamics, complex dendritic computation and biochemical processes.
+
+### 7. Advanced and research directions
+
+Study kernel perceptrons, margin-based classifiers, support vector machines and the relationship between linear separability and feature representations.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

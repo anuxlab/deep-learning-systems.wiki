@@ -49,3 +49,80 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+Transfer learning reuses knowledge learned from a source task or domain. Domain adaptation addresses distribution differences between source and target. Foundation models are pretrained on broad data and adapted to downstream tasks, often with parameter-efficient methods.
+
+### 2. Core mathematical formulation
+
+A simple distribution-shift view distinguishes
+$$
+P_s(X,Y)\ne P_t(X,Y).
+$$
+
+Empirical target risk is
+$$
+R_t(f)=\mathbb E_{(x,y)\sim P_t}[\ell(f(x),y)].
+$$
+
+A low-rank adaptation update can be parameterized as
+$$
+W'=W+\Delta W,\qquad \Delta W=BA,
+$$
+where the rank of BA is much smaller than the dimensions of W.
+
+### 3. Worked reasoning example
+
+Freeze a pretrained encoder and train a small classification head. Then unfreeze the final block and compare validation performance, training cost and overfitting. This isolates the benefit of transferred representations.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Pretrained source model] --> B[Choose target task]
+  B --> C{Adaptation strategy}
+  C --> D[Feature extraction]
+  C --> E[Full fine-tuning]
+  C --> F[PEFT: LoRA / adapters]
+  D --> G[Validate on target data]
+  E --> G
+  F --> G
+```
+
+### 5. Implementation and verification
+
+Record the exact checkpoint, tokenizer, preprocessing, frozen parameters, trainable parameter count and data split. Compare linear probing, partial fine-tuning and LoRA under the same evaluation protocol.
+
+### 6. Common failure modes and misconceptions
+
+Source and target domains may differ. Fine-tuning can cause catastrophic forgetting. Test data must not be used for model selection. A pretrained checkpoint's license and data provenance matter.
+
+### 7. Advanced and research directions
+
+Study domain generalization, continual learning, adapters, prompt tuning, LoRA/QLoRA, model merging and data-efficient adaptation.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

@@ -41,3 +41,50 @@ Consult the module references and the original/authoritative source for this top
 ---
 
 [[Module-19|Module 19 home]] | [[Module-19-Lesson-02|← Previous lesson]] | [[Module-19-Lesson-04|Next lesson →]]
+
+
+## Focused technical explanation
+
+### Concept and role
+
+**Non-saturating generator objective** should be understood in relation to the central problem of Module 19: A GAN trains a generator to produce samples and a discriminator to distinguish generated from real samples. The two-player game is not ordinary minimization of one fixed objective; the players' updates interact and can oscillate or collapse.
+
+### Mathematical connection
+
+The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
+
+Original minimax objective:
+$$
+\min_G\max_D
+\mathbb E_{x\sim p_{data}}[\log D(x)]
++\mathbb E_{z\sim p_z}[\log(1-D(G(z)))].
+$$
+
+The non-saturating generator objective is
+$$
+L_G=-\mathbb E_z[\log D(G(z))].
+$$
+
+### How to reason through the topic
+
+The generator maps noise z to a sample. The discriminator returns a probability-like score. Training alternates discriminator updates on real/fake examples with generator updates that improve discriminator scores on generated samples.
+
+### Practical verification
+
+Use separate optimizers and explicit gradient-freezing rules for alternating updates. Track discriminator accuracy, generator loss, sample diversity and fixed-noise visualizations.
+
+### Misconceptions to avoid
+
+A low generator loss does not guarantee sample quality. Mode collapse reduces diversity. A discriminator that becomes too strong can provide weak generator gradients. GAN losses are not reliable standalone quality metrics.
+
+### Exercises
+
+1. Give a precise definition of **Non-saturating generator objective** and state its assumptions.
+2. Construct a minimal numerical example and solve it by hand.
+3. Implement the operation for a small input and print every intermediate tensor shape.
+4. Compare the implementation against an independent calculation.
+5. Describe one failure mode and one research-level extension.
+
+### Reading and provenance
+
+This lesson belongs to the Module 19 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.

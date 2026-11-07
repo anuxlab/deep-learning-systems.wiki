@@ -41,3 +41,53 @@ Consult the module references and the original/authoritative source for this top
 ---
 
 [[Module-10|Module 10 home]] | [[Module-10-Lesson-03|← Previous lesson]] | [[Module-10-Lesson-05|Next lesson →]]
+
+
+## Focused technical explanation
+
+### Concept and role
+
+**L1/L2 penalties and weight decay** should be understood in relation to the central problem of Module 10: Generalization is the ability to perform well on unseen data. Regularization changes the training procedure or objective to discourage brittle solutions. Evaluation must separate training, validation and test information to avoid optimistic estimates.
+
+### Mathematical connection
+
+The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
+
+A regularized objective is
+$$
+L_{\mathrm{total}}(\theta)=L_{\mathrm{data}}(\theta)+\lambda\Omega(\theta).
+$$
+
+L2 penalty:
+$$
+\Omega(\theta)=\frac12\|\theta\|_2^2.
+$$
+
+A generalization gap is
+$$
+\mathrm{Gap}=R_{\mathrm{test}}-R_{\mathrm{train}}.
+$$
+
+### How to reason through the topic
+
+Increasing lambda in an L2-regularized linear model shrinks coefficients. This can reduce variance but too much regularization increases bias. Choose lambda using validation data, not the test set.
+
+### Practical verification
+
+Compare training and validation curves with and without dropout, weight decay, augmentation and early stopping. Fix the data split and random seeds; report mean and standard deviation across repeated runs.
+
+### Misconceptions to avoid
+
+Weight decay and L2 penalty are equivalent only under particular optimizer/update conditions; AdamW decouples decay from adaptive gradient scaling. Data leakage can invalidate test results. Dropout is typically disabled at inference.
+
+### Exercises
+
+1. Give a precise definition of **L1/L2 penalties and weight decay** and state its assumptions.
+2. Construct a minimal numerical example and solve it by hand.
+3. Implement the operation for a small input and print every intermediate tensor shape.
+4. Compare the implementation against an independent calculation.
+5. Describe one failure mode and one research-level extension.
+
+### Reading and provenance
+
+This lesson belongs to the Module 10 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.

@@ -49,3 +49,73 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+Sequence-to-sequence models map an input sequence to an output sequence, often with different lengths. An encoder produces contextual representations; a decoder generates outputs conditionally. Attention lets the decoder retrieve relevant encoder states instead of relying on a single fixed-size vector.
+
+### 2. Core mathematical formulation
+
+A basic attention score and context are
+$$
+e_{t,i}=s_t^\top h_i,
+\quad
+\alpha_{t,i}=\frac{\exp(e_{t,i})}{\sum_j\exp(e_{t,j})},
+\quad
+c_t=\sum_i\alpha_{t,i}h_i.
+$$
+
+The decoder predicts $p(y_t\mid y_{<t},x)$.
+
+### 3. Worked reasoning example
+
+If attention weights over three encoder states are (0.1, 0.7, 0.2), the context vector is $0.1h_1+0.7h_2+0.2h_3$. The second encoder state contributes most strongly to this decoder step.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart LR
+  A[Source tokens] --> B[Encoder]
+  B --> C[Encoder states]
+  C --> D[Attention]
+  E[Previous target tokens] --> F[Decoder]
+  D --> F
+  F --> G[Next-token distribution]
+```
+
+### 5. Implementation and verification
+
+Implement teacher forcing during training and autoregressive decoding during inference. Mask padding tokens in attention and compare greedy decoding with beam search.
+
+### 6. Common failure modes and misconceptions
+
+Teacher forcing creates a train/inference mismatch. Attention weights are not automatically faithful explanations. Exposure bias can compound errors during autoregressive generation.
+
+### 7. Advanced and research directions
+
+Study coverage mechanisms, monotonic attention, pointer-generator networks, beam-search calibration and retrieval-augmented sequence generation.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

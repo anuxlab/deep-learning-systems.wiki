@@ -51,3 +51,73 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Focused architecture reference
+
+- [[Module-14A-Transformer-Block-and-Attention|14A — Transformer Blocks: Attention, Feedforward Layers and Residual Paths]]
+
+## Technical chapter
+
+### 1. Why this area matters
+
+The Transformer replaces recurrent sequence transitions with attention and position-wise feedforward layers. Multi-head self-attention lets each token aggregate information from other tokens. Residual connections, normalization and positional information make the stack trainable and order-aware.
+
+### 2. Core mathematical formulation
+
+Scaled dot-product attention:
+$$
+\operatorname{Attention}(Q,K,V)=
+\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V.
+$$
+
+For one head, $Q=XW_Q$, $K=XW_K$, $V=XW_V$. Multi-head attention concatenates head outputs and applies $W_O$.
+
+### 3. Worked reasoning example
+
+With token representations X of shape (B,T,d_model), projections produce Q,K,V of shape (B,h,T,d_k), where $d_k=d_{model}/h$. The attention matrix per head has shape (B,h,T,T). A causal mask prevents position t from attending to future positions.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Token embeddings + positions] --> B[Multi-head self-attention]
+  B --> C[Residual + normalization]
+  C --> D[Position-wise feedforward network]
+  D --> E[Residual + normalization]
+  E --> F[Next Transformer block]
+```
+
+### 5. Implementation and verification
+
+Build a single attention head with explicit tensor shapes before using `nn.MultiheadAttention`. Test causal masking, padding masks, attention dimensions and residual shape compatibility.
+
+### 6. Common failure modes and misconceptions
+
+Self-attention is permutation equivariant without positional information. The standard attention matrix costs O(T^2) memory and compute in sequence length. Encoder self-attention, decoder causal self-attention and cross-attention are distinct.
+
+### 7. Advanced and research directions
+
+Study pre-LN versus post-LN, rotary embeddings, grouped-query attention, multi-query attention, FlashAttention, sparse attention and mixture-of-experts layers.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

@@ -41,3 +41,46 @@ Consult the module references and the original/authoritative source for this top
 ---
 
 [[Module-14|Module 14 home]] | [[Module-14-Lesson-03|← Previous lesson]] | [[Module-14-Lesson-05|Next lesson →]]
+
+
+## Focused technical explanation
+
+### Concept and role
+
+**Attention scores and softmax** should be understood in relation to the central problem of Module 14: The Transformer replaces recurrent sequence transitions with attention and position-wise feedforward layers. Multi-head self-attention lets each token aggregate information from other tokens. Residual connections, normalization and positional information make the stack trainable and order-aware.
+
+### Mathematical connection
+
+The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
+
+Scaled dot-product attention:
+$$
+\operatorname{Attention}(Q,K,V)=
+\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V.
+$$
+
+For one head, $Q=XW_Q$, $K=XW_K$, $V=XW_V$. Multi-head attention concatenates head outputs and applies $W_O$.
+
+### How to reason through the topic
+
+With token representations X of shape (B,T,d_model), projections produce Q,K,V of shape (B,h,T,d_k), where $d_k=d_{model}/h$. The attention matrix per head has shape (B,h,T,T). A causal mask prevents position t from attending to future positions.
+
+### Practical verification
+
+Build a single attention head with explicit tensor shapes before using `nn.MultiheadAttention`. Test causal masking, padding masks, attention dimensions and residual shape compatibility.
+
+### Misconceptions to avoid
+
+Self-attention is permutation equivariant without positional information. The standard attention matrix costs O(T^2) memory and compute in sequence length. Encoder self-attention, decoder causal self-attention and cross-attention are distinct.
+
+### Exercises
+
+1. Give a precise definition of **Attention scores and softmax** and state its assumptions.
+2. Construct a minimal numerical example and solve it by hand.
+3. Implement the operation for a small input and print every intermediate tensor shape.
+4. Compare the implementation against an independent calculation.
+5. Describe one failure mode and one research-level extension.
+
+### Reading and provenance
+
+This lesson belongs to the Module 14 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.

@@ -41,3 +41,48 @@ Consult the module references and the original/authoritative source for this top
 ---
 
 [[Module-15|Module 15 home]] | [[Module-15-Lesson-07|← Previous lesson]] | [[Module-15-Lesson-09|Next lesson →]]
+
+
+## Focused technical explanation
+
+### Concept and role
+
+**RoPE** should be understood in relation to the central problem of Module 15: Self-attention alone does not encode token order. Positional methods inject sequence position or relative displacement into the representation or attention computation. Different schemes trade off learned flexibility, extrapolation and compatibility with attention variants.
+
+### Mathematical connection
+
+The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
+
+Sinusoidal positional encoding:
+$$
+PE(pos,2i)=\sin\left(pos/10000^{2i/d}\right),
+$$
+$$
+PE(pos,2i+1)=\cos\left(pos/10000^{2i/d}\right).
+$$
+
+Rotary embeddings rotate query/key coordinate pairs by position-dependent angles before their dot product.
+
+### How to reason through the topic
+
+For two tokens with identical embeddings but different positions, adding distinct positional vectors makes their input representations different. Relative schemes instead make attention depend explicitly on the displacement between positions.
+
+### Practical verification
+
+Visualize positional vectors and pairwise attention biases for a short sequence. Test behaviour on sequence lengths longer than the training context and report extrapolation limitations.
+
+### Misconceptions to avoid
+
+Position encoding is not the same as token embedding. Learned absolute embeddings may be tied to a fixed context length. RoPE and ALiBi are not interchangeable; they modify attention in different ways.
+
+### Exercises
+
+1. Give a precise definition of **RoPE** and state its assumptions.
+2. Construct a minimal numerical example and solve it by hand.
+3. Implement the operation for a small input and print every intermediate tensor shape.
+4. Compare the implementation against an independent calculation.
+5. Describe one failure mode and one research-level extension.
+
+### Reading and provenance
+
+This lesson belongs to the Module 15 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.

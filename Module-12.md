@@ -51,3 +51,74 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+RNNs process ordered sequences by reusing the same transition parameters at each time step. Hidden state carries information forward. BPTT differentiates through the unrolled computation graph; long products of Jacobians can cause vanishing or exploding gradients. LSTM and GRU introduce gates to control information flow.
+
+### 2. Core mathematical formulation
+
+Vanilla RNN:
+$$
+h_t=\phi(W_{xh}x_t+W_{hh}h_{t-1}+b_h),
+\qquad y_t=g(W_{hy}h_t+b_y).
+$$
+
+LSTM cell:
+$$
+c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,
+\qquad h_t=o_t\odot\tanh(c_t).
+$$
+
+### 3. Worked reasoning example
+
+A sequence of length T reuses W_hh at each step. Backpropagation therefore accumulates contributions to the same parameter from every time step. Truncated BPTT limits the backward horizon, trading memory and compute for a shorter gradient path.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart LR
+  X1[x1] --> H1[h1]
+  H0[h0] --> H1
+  X2[x2] --> H2[h2]
+  H1 --> H2
+  X3[x3] --> H3[h3]
+  H2 --> H3
+```
+
+### 5. Implementation and verification
+
+Build a character-level next-token model and print each tensor shape. Compare vanilla RNN, GRU and LSTM on a long-range dependency task; track gradient norms over time.
+
+### 6. Common failure modes and misconceptions
+
+Gradient clipping mitigates exploding gradients but does not restore information lost to vanishing gradients. Truncated BPTT changes the gradient horizon. Padding and masking are required for variable-length batches.
+
+### 7. Advanced and research directions
+
+Study bidirectional RNNs, sequence packing, attention-based sequence models, state-space models and recurrent alternatives for long contexts.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

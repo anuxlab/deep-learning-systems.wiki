@@ -49,3 +49,77 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+Learning is framed as empirical risk minimization: choose parameters that minimize average loss on observed examples. Loss functions encode the task and the optimization objective; gradient descent supplies an iterative method for reducing that objective.
+
+### 2. Core mathematical formulation
+
+Empirical risk:
+$$
+\hat R(\theta)=\frac1N\sum_{i=1}^{N}\ell(f_\theta(x_i),y_i).
+$$
+
+Gradient descent:
+$$
+\theta_{t+1}=\theta_t-\eta\nabla_\theta\hat R(\theta_t).
+$$
+
+Binary cross-entropy for a logit z and label y:
+$$
+\ell(z,y)=-y\log\sigma(z)-(1-y)\log(1-\sigma(z)).
+$$
+
+### 3. Worked reasoning example
+
+For squared error $L(w)=\frac12(w-2)^2$, at w=0 the gradient is -2. With learning rate 0.1, one update gives w=0.2. The objective falls from 2 to 1.62, illustrating a local descent step.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Training examples] --> B[Model predictions]
+  B --> C[Task loss]
+  C --> D[Average empirical risk]
+  D --> E[Gradient computation]
+  E --> F[Parameter update]
+  F --> B
+```
+
+### 5. Implementation and verification
+
+Compare MSE, MAE, binary cross-entropy and categorical cross-entropy on small hand-computable examples. Plot loss against a scalar parameter and verify the gradient numerically.
+
+### 6. Common failure modes and misconceptions
+
+The loss function is not the same as the evaluation metric. Learning rate controls step size, not model capacity. A lower training loss does not guarantee better generalization. Class imbalance may require weighting, resampling or a task-specific objective.
+
+### 7. Advanced and research directions
+
+Explore robust losses, focal loss, label smoothing, calibration-aware objectives, distributionally robust optimization and bilevel optimization.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

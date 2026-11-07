@@ -53,3 +53,85 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Focused process reference
+
+- [[Module-20A-Diffusion-Forward-and-Reverse-Processes|20A — Diffusion: Forward Noising and Reverse Denoising]]
+
+## Technical chapter
+
+### 1. Why this area matters
+
+Diffusion models define a forward process that gradually corrupts data with noise and learn a reverse process that denoises. DDPM training can be reduced to predicting the noise added at a randomly selected timestep. Sampling iteratively applies learned reverse transitions.
+
+### 2. Core mathematical formulation
+
+Let $\alpha_t=1-\beta_t$ and $\bar\alpha_t=\prod_{s=1}^{t}\alpha_s$. The forward marginal is
+$$
+q(x_t\mid x_0)=
+\mathcal N(\sqrt{\bar\alpha_t}x_0,(1-\bar\alpha_t)I),
+$$
+or
+$$
+x_t=\sqrt{\bar\alpha_t}x_0+
+\sqrt{1-\bar\alpha_t}\epsilon,\quad \epsilon\sim\mathcal N(0,I).
+$$
+
+Noise-prediction objective:
+$$
+L_{simple}=\mathbb E_{x_0,t,\epsilon}
+\left[\|\epsilon-\epsilon_\theta(x_t,t)\|_2^2\right].
+$$
+
+### 3. Worked reasoning example
+
+Given x0=0.8, alpha_bar=0.396 and epsilon=-0.5, x_t=sqrt(0.396)*0.8+sqrt(0.604)*(-0.5) approximately 0.115. If the model predicts -0.3, squared noise-prediction error is (-0.5+0.3)^2=0.04.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Clean sample x0] --> B[Forward noising q]
+  B --> C[Noisy sample xt]
+  C --> D[Noise predictor epsilon-theta]
+  E[Timestep t] --> D
+  D --> F[Compare predicted and true noise]
+  F --> G[Update denoiser]
+  H[Random Gaussian xT] --> I[Reverse sampling]
+  I --> J[Generated sample x0]
+```
+
+### 5. Implementation and verification
+
+Implement the forward marginal first and verify empirical mean/variance across timesteps. Then train a timestep-conditioned denoiser and implement reverse sampling with a fixed noise schedule.
+
+### 6. Common failure modes and misconceptions
+
+Training and sampling are different algorithms. The network receives noisy samples and timestep, not the original clean sample at inference. Schedule conventions and variance parameterizations differ between implementations.
+
+### 7. Advanced and research directions
+
+Study improved DDPM, DDIM, score matching, classifier-free guidance, latent diffusion, consistency models and accelerated samplers.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

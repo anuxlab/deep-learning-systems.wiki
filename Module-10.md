@@ -50,3 +50,79 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+Generalization is the ability to perform well on unseen data. Regularization changes the training procedure or objective to discourage brittle solutions. Evaluation must separate training, validation and test information to avoid optimistic estimates.
+
+### 2. Core mathematical formulation
+
+A regularized objective is
+$$
+L_{\mathrm{total}}(\theta)=L_{\mathrm{data}}(\theta)+\lambda\Omega(\theta).
+$$
+
+L2 penalty:
+$$
+\Omega(\theta)=\frac12\|\theta\|_2^2.
+$$
+
+A generalization gap is
+$$
+\mathrm{Gap}=R_{\mathrm{test}}-R_{\mathrm{train}}.
+$$
+
+### 3. Worked reasoning example
+
+Increasing lambda in an L2-regularized linear model shrinks coefficients. This can reduce variance but too much regularization increases bias. Choose lambda using validation data, not the test set.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Dataset] --> B[Train split]
+  A --> C[Validation split]
+  A --> D[Test split]
+  B --> E[Fit parameters]
+  C --> F[Select hyperparameters]
+  F --> E
+  E --> G[Freeze final model]
+  D --> H[One-time final evaluation]
+```
+
+### 5. Implementation and verification
+
+Compare training and validation curves with and without dropout, weight decay, augmentation and early stopping. Fix the data split and random seeds; report mean and standard deviation across repeated runs.
+
+### 6. Common failure modes and misconceptions
+
+Weight decay and L2 penalty are equivalent only under particular optimizer/update conditions; AdamW decouples decay from adaptive gradient scaling. Data leakage can invalidate test results. Dropout is typically disabled at inference.
+
+### 7. Advanced and research directions
+
+Study PAC-Bayes bounds, algorithmic stability, double descent, data-centric regularization, augmentation policies and distribution shift.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

@@ -41,3 +41,50 @@ Consult the module references and the original/authoritative source for this top
 ---
 
 [[Module-17|Module 17 home]] | [[Module-17-Lesson-02|← Previous lesson]] | [[Module-17-Lesson-04|Next lesson →]]
+
+
+## Focused technical explanation
+
+### Concept and role
+
+**Positive/negative pairs and similarity functions** should be understood in relation to the central problem of Module 17: Self-supervised learning creates training targets from the data itself. Contrastive learning pulls representations of related views together and separates unrelated examples; metric learning shapes distances to support retrieval, clustering or verification.
+
+### Mathematical connection
+
+The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
+
+A common InfoNCE loss for anchor i and positive j is
+$$
+L_i=-\log
+\frac{\exp(\operatorname{sim}(z_i,z_j)/\tau)}
+{\sum_{k\ne i}\exp(\operatorname{sim}(z_i,z_k)/\tau)}.
+$$
+
+Triplet loss:
+$$
+L=\max(0,d(a,p)-d(a,n)+m).
+$$
+
+### How to reason through the topic
+
+A positive pair should have higher similarity than negatives by a margin controlled by temperature tau. Lower tau sharpens the softmax distribution and increases sensitivity to hard negatives.
+
+### Practical verification
+
+Create two stochastic views per image, normalize embeddings, compute pairwise similarities and implement InfoNCE. Check that positive indices and negative masks are correct.
+
+### Misconceptions to avoid
+
+False negatives can push semantically similar examples apart. Augmentation choice defines what invariances the representation learns. Large batches change the negative set and can affect comparisons.
+
+### Exercises
+
+1. Give a precise definition of **Positive/negative pairs and similarity functions** and state its assumptions.
+2. Construct a minimal numerical example and solve it by hand.
+3. Implement the operation for a small input and print every intermediate tensor shape.
+4. Compare the implementation against an independent calculation.
+5. Describe one failure mode and one research-level extension.
+
+### Reading and provenance
+
+This lesson belongs to the Module 17 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.

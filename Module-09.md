@@ -49,3 +49,79 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+Initialization and normalization influence signal and gradient propagation through depth. Poorly scaled weights can cause activations or gradients to vanish or explode. BatchNorm and LayerNorm normalize different axes and have different behaviour during training and inference.
+
+### 2. Core mathematical formulation
+
+For a layer with fan-in $n$ and fan-out $m$, common scales include
+$$
+\operatorname{Var}(W_{ij})=\frac{2}{n}
+\quad\text{(He initialization for ReLU)}
+$$
+and
+$$
+\operatorname{Var}(W_{ij})=\frac{2}{n+m}
+\quad\text{(Glorot/Xavier normal)}.
+$$
+
+Layer normalization for one feature vector:
+$$
+\operatorname{LN}(x)=\gamma\odot
+\frac{x-\mu(x)}{\sqrt{\sigma^2(x)+\epsilon}}+\beta.
+$$
+
+### 3. Worked reasoning example
+
+If each layer multiplies activation variance by roughly 2, after L layers variance scales like $2^L$. Initialization aims to keep the scale approximately stable rather than allowing exponential growth or decay.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Choose architecture and activation] --> B[Compute fan-in / fan-out]
+  B --> C[Select initialization]
+  C --> D[Measure activation and gradient statistics]
+  D --> E{Stable across depth?}
+  E -->|No| C
+  E -->|Yes| F[Train and monitor]
+```
+
+### 5. Implementation and verification
+
+Record activation means, variances and gradient norms layer by layer during the first few batches. Compare Xavier and He initialization under sigmoid and ReLU activations.
+
+### 6. Common failure modes and misconceptions
+
+BatchNorm uses batch statistics during training and running estimates at evaluation. LayerNorm normalizes features per example and is common in Transformers. Initialization rules depend on activation and architecture.
+
+### 7. Advanced and research directions
+
+Explore RMSNorm, GroupNorm, weight standardization, residual scaling and normalization-free architectures.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

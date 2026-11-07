@@ -49,3 +49,77 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+An activation function introduces non-linearity. Without non-linear activations, composing affine layers remains one affine transformation, regardless of depth. Activation choice affects gradient flow, output range, smoothness and optimization.
+
+### 2. Core mathematical formulation
+
+Common activations:
+$$
+\sigma(z)=\frac{1}{1+e^{-z}},
+\qquad
+\tanh(z)=\frac{e^z-e^{-z}}{e^z+e^{-z}},
+$$
+$$
+\mathrm{ReLU}(z)=\max(0,z),
+\qquad
+\mathrm{GELU}(z)=z\Phi(z).
+$$
+
+For multiclass logits $z_k$, softmax is
+$$
+p_k=\frac{e^{z_k}}{\sum_j e^{z_j}}.
+$$
+
+### 3. Worked reasoning example
+
+A two-layer linear network $W_2(W_1x)$ equals $(W_2W_1)x$. Adding a non-linearity gives $W_2\phi(W_1x)$, which generally cannot be collapsed into one linear map and can form non-linear decision regions.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart LR
+  A[Input] --> B[Affine transformation]
+  B --> C[Non-linear activation]
+  C --> D[Next layer]
+  D --> E[Prediction]
+```
+
+### 5. Implementation and verification
+
+Plot activation functions and their derivatives over a broad input range. Compare saturation and gradient magnitudes. For classification, pass logits to a stable cross-entropy loss instead of manually composing softmax and logarithms.
+
+### 6. Common failure modes and misconceptions
+
+Sigmoid saturates for large positive or negative inputs. ReLU can produce inactive units. Softmax outputs sum to one but does not guarantee calibrated probabilities. GELU and SiLU are smooth alternatives, not universally superior choices.
+
+### 7. Advanced and research directions
+
+Study universal approximation assumptions, expressivity versus depth, activation sparsity, gated activations and normalization interactions.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

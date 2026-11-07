@@ -41,3 +41,55 @@ Consult the module references and the original/authoritative source for this top
 ---
 
 [[Module-05|Module 05 home]] | [[Module-05-Lesson-03|← Previous lesson]] | [[Module-05-Lesson-05|Next lesson →]]
+
+
+## Focused technical explanation
+
+### Concept and role
+
+**Pre-activation and post-activation** should be understood in relation to the central problem of Module 05: An activation function introduces non-linearity. Without non-linear activations, composing affine layers remains one affine transformation, regardless of depth. Activation choice affects gradient flow, output range, smoothness and optimization.
+
+### Mathematical connection
+
+The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
+
+Common activations:
+$$
+\sigma(z)=\frac{1}{1+e^{-z}},
+\qquad
+\tanh(z)=\frac{e^z-e^{-z}}{e^z+e^{-z}},
+$$
+$$
+\mathrm{ReLU}(z)=\max(0,z),
+\qquad
+\mathrm{GELU}(z)=z\Phi(z).
+$$
+
+For multiclass logits $z_k$, softmax is
+$$
+p_k=\frac{e^{z_k}}{\sum_j e^{z_j}}.
+$$
+
+### How to reason through the topic
+
+A two-layer linear network $W_2(W_1x)$ equals $(W_2W_1)x$. Adding a non-linearity gives $W_2\phi(W_1x)$, which generally cannot be collapsed into one linear map and can form non-linear decision regions.
+
+### Practical verification
+
+Plot activation functions and their derivatives over a broad input range. Compare saturation and gradient magnitudes. For classification, pass logits to a stable cross-entropy loss instead of manually composing softmax and logarithms.
+
+### Misconceptions to avoid
+
+Sigmoid saturates for large positive or negative inputs. ReLU can produce inactive units. Softmax outputs sum to one but does not guarantee calibrated probabilities. GELU and SiLU are smooth alternatives, not universally superior choices.
+
+### Exercises
+
+1. Give a precise definition of **Pre-activation and post-activation** and state its assumptions.
+2. Construct a minimal numerical example and solve it by hand.
+3. Implement the operation for a small input and print every intermediate tensor shape.
+4. Compare the implementation against an independent calculation.
+5. Describe one failure mode and one research-level extension.
+
+### Reading and provenance
+
+This lesson belongs to the Module 05 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.

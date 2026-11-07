@@ -41,3 +41,55 @@ Consult the module references and the original/authoritative source for this top
 ---
 
 [[Module-20|Module 20 home]] | [[Module-20-Lesson-02|← Previous lesson]] | [[Module-20-Lesson-04|Next lesson →]]
+
+
+## Focused technical explanation
+
+### Concept and role
+
+**Gaussian transition kernels** should be understood in relation to the central problem of Module 20: Diffusion models define a forward process that gradually corrupts data with noise and learn a reverse process that denoises. DDPM training can be reduced to predicting the noise added at a randomly selected timestep. Sampling iteratively applies learned reverse transitions.
+
+### Mathematical connection
+
+The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
+
+Let $\alpha_t=1-\beta_t$ and $\bar\alpha_t=\prod_{s=1}^{t}\alpha_s$. The forward marginal is
+$$
+q(x_t\mid x_0)=
+\mathcal N(\sqrt{\bar\alpha_t}x_0,(1-\bar\alpha_t)I),
+$$
+or
+$$
+x_t=\sqrt{\bar\alpha_t}x_0+
+\sqrt{1-\bar\alpha_t}\epsilon,\quad \epsilon\sim\mathcal N(0,I).
+$$
+
+Noise-prediction objective:
+$$
+L_{simple}=\mathbb E_{x_0,t,\epsilon}
+\left[\|\epsilon-\epsilon_\theta(x_t,t)\|_2^2\right].
+$$
+
+### How to reason through the topic
+
+Given x0=0.8, alpha_bar=0.396 and epsilon=-0.5, x_t=sqrt(0.396)*0.8+sqrt(0.604)*(-0.5) approximately 0.115. If the model predicts -0.3, squared noise-prediction error is (-0.5+0.3)^2=0.04.
+
+### Practical verification
+
+Implement the forward marginal first and verify empirical mean/variance across timesteps. Then train a timestep-conditioned denoiser and implement reverse sampling with a fixed noise schedule.
+
+### Misconceptions to avoid
+
+Training and sampling are different algorithms. The network receives noisy samples and timestep, not the original clean sample at inference. Schedule conventions and variance parameterizations differ between implementations.
+
+### Exercises
+
+1. Give a precise definition of **Gaussian transition kernels** and state its assumptions.
+2. Construct a minimal numerical example and solve it by hand.
+3. Implement the operation for a small input and print every intermediate tensor shape.
+4. Compare the implementation against an independent calculation.
+5. Describe one failure mode and one research-level extension.
+
+### Reading and provenance
+
+This lesson belongs to the Module 20 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.

@@ -52,3 +52,80 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Independent deep-dive
+
+- [[Module-19A-GAN-Training-Stability-and-Variants|GAN Training Stability and Variants]]
+
+## Technical chapter
+
+### 1. Why this area matters
+
+A GAN trains a generator to produce samples and a discriminator to distinguish generated from real samples. The two-player game is not ordinary minimization of one fixed objective; the players' updates interact and can oscillate or collapse.
+
+### 2. Core mathematical formulation
+
+Original minimax objective:
+$$
+\min_G\max_D
+\mathbb E_{x\sim p_{data}}[\log D(x)]
++\mathbb E_{z\sim p_z}[\log(1-D(G(z)))].
+$$
+
+The non-saturating generator objective is
+$$
+L_G=-\mathbb E_z[\log D(G(z))].
+$$
+
+### 3. Worked reasoning example
+
+The generator maps noise z to a sample. The discriminator returns a probability-like score. Training alternates discriminator updates on real/fake examples with generator updates that improve discriminator scores on generated samples.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Noise z] --> B[Generator G]
+  B --> C[Fake sample]
+  D[Real data] --> E[Discriminator D]
+  C --> E
+  E --> F[Discriminator loss]
+  F --> G[Update D]
+  E --> H[Generator loss]
+  H --> I[Update G]
+```
+
+### 5. Implementation and verification
+
+Use separate optimizers and explicit gradient-freezing rules for alternating updates. Track discriminator accuracy, generator loss, sample diversity and fixed-noise visualizations.
+
+### 6. Common failure modes and misconceptions
+
+A low generator loss does not guarantee sample quality. Mode collapse reduces diversity. A discriminator that becomes too strong can provide weak generator gradients. GAN losses are not reliable standalone quality metrics.
+
+### 7. Advanced and research directions
+
+Study DCGAN, WGAN and WGAN-GP, conditional GANs, spectral normalization, StyleGAN, diffusion comparisons and precision/recall for generative models.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

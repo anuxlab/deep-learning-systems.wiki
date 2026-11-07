@@ -51,3 +51,88 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Focused subtopics
+
+This subject is intentionally split into independent learning units because graph representation, message passing, GCN mathematics and advanced graph tasks require different prerequisites and evaluation methods.
+
+- [[Module-21A-Graph-Foundations|21A — Graph Foundations: Data Models, Matrices and Learning Tasks]]
+- [[Module-21B-Message-Passing-and-GCN|21B — Message Passing and Graph Convolutional Networks]]
+- [[Module-21C-Advanced-GNNs-and-Graph-Tasks|21C — Advanced GNNs, Graph Tasks and Limitations]]
+
+## Technical chapter
+
+### 1. Why this area matters
+
+A graph is a set of nodes and edges, often represented by an adjacency matrix A and node-feature matrix X. GNNs learn node representations by repeatedly aggregating information from neighbours. Graph-level and edge-level tasks require different readout or prediction heads.
+
+### 2. Core mathematical formulation
+
+A common GCN layer is
+$$
+H^{(l+1)}=\sigma\left(
+\tilde D^{-1/2}\tilde A\tilde D^{-1/2}
+H^{(l)}W^{(l)}
+\right),
+$$
+where $\tilde A=A+I$ adds self-loops and $\tilde D_{ii}=\sum_j\tilde A_{ij}$.
+
+A message-passing layer has the general form
+$$
+m_v^{(l)}=\operatorname{AGG}_{u\in\mathcal N(v)}
+\phi(h_v^{(l)},h_u^{(l)},e_{uv}),
+\quad
+h_v^{(l+1)}=\psi(h_v^{(l)},m_v^{(l)}).
+$$
+
+### 3. Worked reasoning example
+
+For an undirected three-node path, the middle node has degree 2 and each endpoint degree 1. Adding self-loops gives degrees 2, 3 and 2. Normalization prevents high-degree nodes from dominating solely because they have many neighbours.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Graph: nodes, edges, features] --> B[Neighbourhood aggregation]
+  B --> C[Node representation update]
+  C --> D[Repeat K layers]
+  D --> E{Prediction task}
+  E --> F[Node classification]
+  E --> G[Link prediction]
+  E --> H[Graph classification]
+```
+
+### 5. Implementation and verification
+
+Start with a tiny graph and compute the normalized adjacency by hand. Compare a NumPy GCN forward pass with PyTorch Geometric or DGL. Test permutation equivariance by reordering nodes and consistently reordering A and X.
+
+### 6. Common failure modes and misconceptions
+
+A GNN is not simply an MLP over node features; topology changes message flow. Oversmoothing can make node embeddings indistinguishable with depth. Oversquashing compresses information from large receptive fields. The adjacency convention (row/column source) must be explicit.
+
+### 7. Advanced and research directions
+
+Study GraphSAGE, GAT, GIN, heterogeneous graphs, temporal graphs, positional/structural encodings, graph transformers and expressivity limits.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

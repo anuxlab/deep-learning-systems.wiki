@@ -49,3 +49,78 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+A variational autoencoder is a probabilistic latent-variable model. The encoder approximates a posterior distribution over latent variables; the decoder defines a likelihood. The evidence lower bound makes learning tractable when marginal likelihood integration is difficult.
+
+### 2. Core mathematical formulation
+
+The marginal likelihood is
+$$
+\log p_\theta(x)=\log\int p_\theta(x\mid z)p(z)\,dz.
+$$
+
+The ELBO is
+$$
+\mathcal{L}_{ELBO}=
+\mathbb{E}_{q_\phi(z\mid x)}[\log p_\theta(x\mid z)]
+-D_{KL}(q_\phi(z\mid x)\|p(z)).
+$$
+
+The reparameterization trick uses $z=\mu_\phi(x)+\sigma_\phi(x)\odot\epsilon$, with $\epsilon\sim\mathcal N(0,I)$.
+
+### 3. Worked reasoning example
+
+For a one-dimensional Gaussian posterior with mean 0.5 and standard deviation 0.2, sample epsilon=1 to obtain z=0.7. The random variable epsilon is independent of model parameters, allowing gradients to flow through mu and sigma.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart LR
+  A[Input x] --> B[Encoder]
+  B --> C[Mean and log variance]
+  C --> D[Reparameterize z]
+  D --> E[Decoder]
+  E --> F[Likelihood / reconstruction]
+  C --> G[KL to prior]
+  F --> H[ELBO objective]
+  G --> H
+```
+
+### 5. Implementation and verification
+
+Implement the encoder outputs as mu and logvar; sample with the reparameterization trick; compute reconstruction and KL terms separately; monitor both terms during training.
+
+### 6. Common failure modes and misconceptions
+
+The KL term is not simply an arbitrary penalty; it regularizes the approximate posterior toward the prior. Posterior collapse can occur when the decoder ignores z. The ELBO sign convention varies between loss minimization and bound maximization.
+
+### 7. Advanced and research directions
+
+Study beta-VAE, hierarchical VAEs, normalizing flows, vector quantization, posterior collapse mitigation and likelihood evaluation.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

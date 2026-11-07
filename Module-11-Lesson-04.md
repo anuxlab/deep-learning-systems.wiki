@@ -41,3 +41,51 @@ Consult the module references and the original/authoritative source for this top
 ---
 
 [[Module-11|Module 11 home]] | [[Module-11-Lesson-03|← Previous lesson]] | [[Module-11-Lesson-05|Next lesson →]]
+
+
+## Focused technical explanation
+
+### Concept and role
+
+**Kernel size, stride, padding, dilation and output sizes** should be understood in relation to the central problem of Module 11: CNNs exploit local connectivity and shared filters. Convolution layers learn spatial feature detectors; pooling or strided operations reduce resolution; deeper layers combine local patterns into larger receptive fields. Architectures such as LeNet, AlexNet, VGG, Inception, ResNet, DenseNet and EfficientNet make different trade-offs in depth, width, connectivity and compute.
+
+### Mathematical connection
+
+The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
+
+For a 2-D convolution with input channels C_in and output channels C_out:
+$$
+Y_{n,o,i,j}=\sum_{c=1}^{C_{in}}\sum_{u,v}
+W_{o,c,u,v}X_{n,c,i+u,j+v}.
+$$
+
+Output height:
+$$
+H_{out}=\left\lfloor\frac{H+2P-D(K-1)-1}{S}\right\rfloor+1.
+$$
+
+A residual block computes $y=F(x)+x$ (or a projection when shapes differ).
+
+### How to reason through the topic
+
+For input height 32, kernel 3, padding 1, stride 1 and dilation 1, output height is 32. With stride 2, it becomes 16. Always compute spatial dimensions before implementing a stack.
+
+### Practical verification
+
+Implement a small convolution manually for a tiny array, then compare with `torch.nn.Conv2d`. Verify padding, stride, channel order and parameter count. Use hooks to inspect intermediate feature-map shapes.
+
+### Misconceptions to avoid
+
+Convolution libraries often implement cross-correlation rather than mathematically flipped convolution. Padding conventions differ. Pooling is not equivalent to convolution. Translation equivariance is not full translation invariance.
+
+### Exercises
+
+1. Give a precise definition of **Kernel size, stride, padding, dilation and output sizes** and state its assumptions.
+2. Construct a minimal numerical example and solve it by hand.
+3. Implement the operation for a small input and print every intermediate tensor shape.
+4. Compare the implementation against an independent calculation.
+5. Describe one failure mode and one research-level extension.
+
+### Reading and provenance
+
+This lesson belongs to the Module 11 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.

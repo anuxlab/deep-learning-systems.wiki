@@ -49,3 +49,76 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+A feedforward neural network is a composition of affine maps and non-linearities. Backpropagation applies the chain rule efficiently by propagating sensitivities from the output toward earlier layers and accumulating parameter gradients.
+
+### 2. Core mathematical formulation
+
+For layer l:
+$$
+a^{(l)}=W^{(l)}h^{(l-1)}+b^{(l)},
+\qquad h^{(l)}=\phi(a^{(l)}).
+$$
+
+For a scalar loss, define $\delta^{(l)}=\partial L/\partial a^{(l)}$. Then
+$$
+\frac{\partial L}{\partial W^{(l)}}=
+\delta^{(l)}(h^{(l-1)})^\top,
+\qquad
+\delta^{(l-1)}=(W^{(l)})^\top\delta^{(l)}\odot\phi'(a^{(l-1)}).
+$$
+
+### 3. Worked reasoning example
+
+For a one-hidden-unit network $h=\sigma(wx)$ and output $\hat y=vh$, the derivative of squared error is a product of local derivatives: $\partial L/\partial v=(\hat y-y)h$ and $\partial L/\partial w=(\hat y-y)v h(1-h)x$.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart LR
+  A[Input] --> B[Hidden layer 1]
+  B --> C[Hidden layer 2]
+  C --> D[Output and loss]
+  D -. backward gradients .-> C
+  C -. chain rule .-> B
+  B -. chain rule .-> A
+```
+
+### 5. Implementation and verification
+
+Implement a tiny network using NumPy and compare each parameter gradient against PyTorch autograd and finite differences. Test batch and single-example cases separately.
+
+### 6. Common failure modes and misconceptions
+
+Backpropagation is a gradient-computation algorithm, not an optimizer. Gradients must be accumulated correctly across a batch. In-place operations can invalidate saved tensors. A wrong reduction (sum versus mean) changes gradient scale.
+
+### 7. Advanced and research directions
+
+Study computational graphs, checkpointing, reverse-mode autodiff, residual networks and gradient accumulation for large batches.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

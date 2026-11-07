@@ -50,3 +50,79 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+Calculus explains how changing parameters changes a model's output and loss. Neural-network training uses derivatives of scalar objectives with respect to millions of parameters. Matrix calculus provides a compact notation for these derivatives and makes vectorized backpropagation possible.
+
+### 2. Core mathematical formulation
+
+For a scalar function $f:\mathbb{R}^n\to\mathbb{R}$, the gradient is
+
+$$
+\nabla_x f =
+\begin{bmatrix}
+\partial f/\partial x_1 & \cdots & \partial f/\partial x_n
+\end{bmatrix}^{\top}.
+$$
+
+For a vector function $f:\mathbb{R}^n\to\mathbb{R}^m$, the Jacobian is
+$J_{ij}=\partial f_i/\partial x_j$. The Hessian of a scalar function is
+$H_{ij}=\partial^2 f/\partial x_i\partial x_j$.
+
+The chain rule for $z=f(y)$ and $y=g(x)$ is
+$$
+\frac{dz}{dx}=\frac{dz}{dy}\frac{dy}{dx}.
+$$
+
+### 3. Worked reasoning example
+
+For $f(w)=\frac12(w-3)^2$, the derivative is $f'(w)=w-3$. At $w=1$, the gradient is -2. A small gradient-descent step with learning rate 0.1 gives $w_{new}=1-0.1(-2)=1.2$, which moves toward the minimizer 3.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Input x] --> B[y = g(x)]
+  B --> C[z = f(y)]
+  C --> D[Compute dz/dy]
+  D --> E[Compute dy/dx]
+  E --> F[Multiply local derivatives]
+```
+
+### 5. Implementation and verification
+
+Verify derivatives using finite differences: compare an analytic directional derivative with `[f(x+h v)-f(x-h v)]/(2h)`. Use float64 for gradient checks and avoid testing at non-differentiable points unless using subgradient conventions.
+
+### 6. Common failure modes and misconceptions
+
+A gradient is a vector, not a scalar derivative. Jacobian orientation depends on numerator/denominator layout conventions; state the convention. Finite differences are sensitive to step size. Automatic differentiation computes derivatives of the implemented computation graph, not necessarily of the mathematical function you intended.
+
+### 7. Advanced and research directions
+
+Study vector-Jacobian products, Jacobian-vector products, reverse-mode and forward-mode automatic differentiation, Hessian-vector products and implicit differentiation.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

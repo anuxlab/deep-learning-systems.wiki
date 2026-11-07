@@ -24,3 +24,20 @@
 - [[Module-22-transfer-learning-domain-adaptation-foundation-models|Module 22: Transfer Learning, Domain Adaptation and Foundation Models]]
 - [[Module-23-large-language-models-multimodal-deep-learning|Module 23: Large Language Models and Multimodal Deep Learning]]
 - [[Module-24-evaluation-explainability-robustness-efficient-deep-learning|Module 24: Evaluation, Explainability, Robustness and Efficient Deep Learning]]
+
+
+## Independent deep-dive pages
+
+- [[Module-11A-CNN-Architecture-Families|CNN architecture families]]
+- [[Module-14A-Transformer-Block-and-Attention|Transformer blocks and attention]]
+- [[Module-17A-Contrastive-and-Metric-Learning|Contrastive and metric learning]]
+- [[Module-19A-GAN-Training-Stability-and-Variants|GAN stability and variants]]
+- [[Module-20A-Diffusion-Forward-and-Reverse-Processes|Diffusion forward and reverse processes]]
+- [[Module-21A-Graph-Foundations|Graph foundations]]
+- [[Module-21B-Message-Passing-and-GCN|Message passing and GCN]]
+- [[Module-21C-Advanced-GNNs-and-Graph-Tasks|Advanced GNNs and graph tasks]]
+- [[Module-23A-LLM-Foundations-and-Tokenization|LLM foundations and tokenization]]
+- [[Module-23B-LLM-Pretraining-and-Scaling|LLM pretraining and scaling]]
+- [[Module-23C-LLM-Finetuning-Alignment-and-PEFT|LLM fine-tuning, alignment and PEFT]]
+- [[Module-23D-LLM-Inference-Decoding-and-Evaluation|LLM inference and evaluation]]
+- [[Module-23E-Multimodal-Deep-Learning|Multimodal deep learning]]

@@ -50,3 +50,72 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+An autoencoder learns an encoder-decoder mapping that compresses or transforms an input into a latent representation and reconstructs the input. Bottlenecks, denoising and sparsity constraints can encourage useful structure, but reconstruction quality alone does not guarantee semantic representations.
+
+### 2. Core mathematical formulation
+
+Encoder and decoder:
+$$
+z=f_\phi(x),\qquad \hat x=g_\theta(z).
+$$
+
+A common reconstruction objective is
+$$
+L_{rec}=\frac1N\sum_i\|x_i-\hat x_i\|_2^2.
+$$
+
+### 3. Worked reasoning example
+
+For a one-dimensional input x=2 and reconstruction xhat=1.5, squared reconstruction error is 0.25. A denoising autoencoder instead receives a corrupted input x_tilde but is trained to reconstruct the clean x.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart LR
+  A[Input x] --> B[Encoder]
+  B --> C[Latent code z]
+  C --> D[Decoder]
+  D --> E[Reconstruction x-hat]
+  A --> F[Reconstruction loss]
+  E --> F
+```
+
+### 5. Implementation and verification
+
+Train a small autoencoder on MNIST or a simple synthetic dataset. Compare undercomplete, overcomplete, denoising and sparse variants; inspect latent embeddings rather than only reconstruction loss.
+
+### 6. Common failure modes and misconceptions
+
+An overcomplete autoencoder can learn an identity map. Pixel-wise losses may produce blurry or perceptually poor reconstructions. Latent dimensions are not automatically disentangled or interpretable.
+
+### 7. Advanced and research directions
+
+Study contractive autoencoders, vector-quantized autoencoders, masked autoencoders and the relationship between autoencoders and generative latent-variable models.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

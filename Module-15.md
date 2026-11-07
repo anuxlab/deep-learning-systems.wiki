@@ -50,3 +50,75 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Technical chapter
+
+### 1. Why this area matters
+
+Self-attention alone does not encode token order. Positional methods inject sequence position or relative displacement into the representation or attention computation. Different schemes trade off learned flexibility, extrapolation and compatibility with attention variants.
+
+### 2. Core mathematical formulation
+
+Sinusoidal positional encoding:
+$$
+PE(pos,2i)=\sin\left(pos/10000^{2i/d}\right),
+$$
+$$
+PE(pos,2i+1)=\cos\left(pos/10000^{2i/d}\right).
+$$
+
+Rotary embeddings rotate query/key coordinate pairs by position-dependent angles before their dot product.
+
+### 3. Worked reasoning example
+
+For two tokens with identical embeddings but different positions, adding distinct positional vectors makes their input representations different. Relative schemes instead make attention depend explicitly on the displacement between positions.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Token embeddings] --> B{Position strategy}
+  B --> C[Absolute: add position vector]
+  B --> D[Relative: modify attention score]
+  B --> E[RoPE: rotate Q and K]
+  B --> F[ALiBi: add distance bias]
+  C --> G[Attention layers]
+  D --> G
+  E --> G
+  F --> G
+```
+
+### 5. Implementation and verification
+
+Visualize positional vectors and pairwise attention biases for a short sequence. Test behaviour on sequence lengths longer than the training context and report extrapolation limitations.
+
+### 6. Common failure modes and misconceptions
+
+Position encoding is not the same as token embedding. Learned absolute embeddings may be tied to a fixed context length. RoPE and ALiBi are not interchangeable; they modify attention in different ways.
+
+### 7. Advanced and research directions
+
+Study RoPE scaling, YaRN, NTK-aware scaling, relative bias, ALiBi, position interpolation and long-context evaluation.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.

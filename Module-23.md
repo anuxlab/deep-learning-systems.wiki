@@ -52,3 +52,89 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [ ] Tests and numerical verification
 - [ ] Experiments and interpretation
 - [ ] Revision and self-assessment
+
+
+## Focused subtopics
+
+LLMs and multimodal learning are separated into distinct units so that language modelling, pretraining, adaptation, inference and cross-modal alignment can be studied and evaluated independently.
+
+- [[Module-23A-LLM-Foundations-and-Tokenization|23A — LLM Foundations: Tokens, Embeddings and Language Modelling]]
+- [[Module-23B-LLM-Pretraining-and-Scaling|23B — LLM Pretraining, Transformer Backbones and Scaling]]
+- [[Module-23C-LLM-Finetuning-Alignment-and-PEFT|23C — Fine-Tuning, Alignment and Parameter-Efficient Adaptation]]
+- [[Module-23D-LLM-Inference-Decoding-and-Evaluation|23D — Inference, Decoding, Serving and Evaluation]]
+- [[Module-23E-Multimodal-Deep-Learning|23E — Multimodal Deep Learning]]
+
+## Technical chapter
+
+### 1. Why this area matters
+
+Large language models are sequence models trained to represent and generate text. Autoregressive models optimize next-token prediction; masked-language models reconstruct masked tokens. Modern LLM workflows include tokenization, pretraining, supervised fine-tuning, preference alignment, decoding, evaluation and deployment. Multimodal models extend token-like representations to images, audio, video or other modalities.
+
+### 2. Core mathematical formulation
+
+Autoregressive factorization:
+$$
+p(x_1,\ldots,x_T)=\prod_{t=1}^{T}p(x_t\mid x_{<t}).
+$$
+
+Next-token negative log-likelihood:
+$$
+L(\theta)=-\sum_{t=1}^{T}\log p_\theta(x_t\mid x_{<t}).
+$$
+
+Perplexity:
+$$
+\operatorname{PPL}=\exp\left(
+-\frac1T\sum_{t=1}^{T}\log p_\theta(x_t\mid x_{<t})
+\right).
+$$
+
+### 3. Worked reasoning example
+
+A tokenizer maps text to token IDs. The embedding layer maps IDs to vectors. Transformer blocks contextualize them. A language-model head produces logits over the vocabulary; softmax converts logits to a next-token distribution. Decoding chooses or samples a token and appends it to the context.
+
+### 4. Conceptual flow
+
+```mermaid
+flowchart TD
+  A[Text / multimodal input] --> B[Tokenizer or modality encoder]
+  B --> C[Token / patch embeddings]
+  C --> D[Transformer backbone]
+  D --> E[Logits or modality head]
+  E --> F[Decode / generate]
+  F --> G[Output and evaluation]
+```
+
+### 5. Implementation and verification
+
+Build a tiny character-level language model before using a pretrained model. Inspect tokenization, context length, logits, teacher-forced loss and autoregressive generation. Record decoding settings such as temperature, top-k and top-p.
+
+### 6. Common failure modes and misconceptions
+
+Parameter count alone does not define capability. Perplexity is tokenizer- and dataset-dependent. A plausible answer can be factually wrong. Prompting, fine-tuning and retrieval solve different problems. Multimodal inputs require alignment and modality-specific preprocessing.
+
+### 7. Advanced and research directions
+
+Study scaling laws, data quality, instruction tuning, preference optimization, retrieval augmentation, quantization, speculative decoding, KV caching, evaluation contamination and multimodal alignment.
+
+### 8. Suggested practical assignment
+
+1. Reproduce the smallest mathematical example by hand.
+2. Implement the central operation using NumPy.
+3. Implement the same operation using PyTorch.
+4. Compare outputs and gradients with numerical tolerances.
+5. Change one assumption or hyperparameter and document what changes.
+6. Record environment, random seed, data split, compute budget and limitations.
+
+### 9. Completion criteria
+
+- [ ] Explain the motivation and assumptions without notes.
+- [ ] Derive the principal equations and define every symbol.
+- [ ] Complete at least one worked numerical example.
+- [ ] Trace tensor shapes through the computation.
+- [ ] Implement and test the central mechanism.
+- [ ] Explain at least two failure modes.
+- [ ] Read one primary paper and summarize its contribution and limitations.
+
+
+> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
