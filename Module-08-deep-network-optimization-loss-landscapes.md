@@ -12,15 +12,15 @@ Build a principled understanding of deep network optimization and loss landscape
 - Diagnose divergence and plateaus.
 
 ## Detailed topic and subtopic checklist
-- [ ] Local/global minima, saddle points, plateaus and cliffs
-- [ ] Convexity, concavity and non-convex objectives
-- [ ] Loss contours, curvature and ill-conditioning
-- [ ] Batch GD, SGD and mini-batch SGD
-- [ ] Momentum and Nesterov
-- [ ] AdaGrad, RMSProp, Adam and AdamW
-- [ ] Lion, Sophia and Muon as newer optimizer families
-- [ ] Learning-rate schedules, warm-up and cosine decay
-- [ ] Gradient clipping and optimizer diagnostics
+- Local/global minima, saddle points, plateaus and cliffs
+- Convexity, concavity and non-convex objectives
+- Loss contours, curvature and ill-conditioning
+- Batch GD, SGD and mini-batch SGD
+- Momentum and Nesterov
+- AdaGrad, RMSProp, Adam and AdamW
+- Lion, Sophia and Muon as newer optimizer families
+- Learning-rate schedules, warm-up and cosine decay
+- Gradient clipping and optimizer diagnostics
 
 ## Mathematical study requirements
 For every central equation:
@@ -53,11 +53,11 @@ Second-order methods, natural gradient and sharpness-aware minimization.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

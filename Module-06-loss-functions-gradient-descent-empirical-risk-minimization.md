@@ -12,15 +12,15 @@ Build a principled understanding of loss functions, gradient descent and empiric
 - Explain empirical risk minimization.
 
 ## Detailed topic and subtopic checklist
-- [ ] Prediction, target, residual and objective
-- [ ] 0–1 loss and differentiable surrogate losses
-- [ ] MSE, MAE and Huber regression losses
-- [ ] Binary and categorical cross-entropy
-- [ ] Sigmoid, softmax and negative log-likelihood
-- [ ] Empirical versus population risk
-- [ ] Batch, stochastic and mini-batch gradient descent
-- [ ] Learning rate and convergence
-- [ ] Feature scaling and conditioning
+- Prediction, target, residual and objective
+- 0–1 loss and differentiable surrogate losses
+- MSE, MAE and Huber regression losses
+- Binary and categorical cross-entropy
+- Sigmoid, softmax and negative log-likelihood
+- Empirical versus population risk
+- Batch, stochastic and mini-batch gradient descent
+- Learning rate and convergence
+- Feature scaling and conditioning
 
 ## Mathematical study requirements
 For every central equation:
@@ -53,11 +53,11 @@ Focal loss, class-weighted objectives and distributionally robust optimization.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

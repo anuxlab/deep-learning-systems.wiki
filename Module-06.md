@@ -1,161 +1,128 @@
 # Module 06: Loss Functions, Gradient Descent and Empirical Risk Minimization
 
-**Level:** Beginner–Intermediate  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Learning and Optimization  
+**Study level:** Intermediate  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+Loss functions convert prediction error into an objective; empirical risk minimization specifies what training optimizes.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-A learning algorithm needs a numerical objective that measures disagreement between predictions and targets. Empirical risk minimization averages this objective over observed examples, and gradient-based optimization adjusts parameters to reduce it. The choice of loss encodes assumptions about the task and error structure.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Distinguish regression and classification losses. Derive a small MSE or cross-entropy example, then study batch, stochastic and mini-batch gradient descent. Interpret learning rate, gradient scale, objective curvature and validation behaviour.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Modules 02, 03 and 05: derivatives, probability and activation functions.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Select a loss for a task and output distribution.
-- Derive MSE and cross-entropy.
-- Explain empirical risk minimization.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+Let fθ(x) predict and ℓ measure error. Empirical risk averages losses over observed examples; population risk is the expectation over the unknown data distribution. MSE penalizes large residuals quadratically; MAE is more robust to outliers but non-smooth at zero; Huber combines both. Binary cross-entropy is Bernoulli negative log-likelihood; categorical cross-entropy is categorical negative log-likelihood. Batch GD uses all examples, SGD one example and mini-batch SGD a subset. The learning rate controls update scale. Validation supports model selection; test data must remain untouched until final evaluation.
 
-Modules 02, 03 and 05 explain the calculus, probability and activation functions needed to understand learning objectives.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-02|Module 02: Calculus and Matrix Differentiation]]
-- [[Module-03|Module 03: Probability and Information Theory]]
-- [[Module-05|Module 05: Activation Functions]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-07|Module 07: Backpropagation]]
-- [[Module-08|Module 08: Optimization Algorithms]]
-- [[Module-18|Module 18: Variational Autoencoders]]
-- [[Module-19|Module 19: Generative Adversarial Networks]]
-- [[Module-20|Module 20: Diffusion Models]]
-
-## Navigation
-- [[Module-06-Lesson-Map|Lesson Map]]
-- [[Module-06-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-06-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-06-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-06-Research-Extensions|Research Extensions]]
-- [[Module-06-loss-functions-gradient-descent-empirical-risk-minimization|Master curriculum module specification]]
-
-## Focused submodules and topic extensions
-
-The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
-
-- [[Module-06A-Loss-Functions-for-Regression-and-Classification|06A — Loss Functions: Regression, Classification and Surrogate Objectives]] — Compares regression and classification objectives.
-- [[Module-06B-Empirical-Risk-and-Probabilistic-Objectives|06B — Empirical Risk, Population Risk, Likelihood and ERM]] — Connects empirical risk, likelihood and probabilistic learning.
-- [[Module-06C-Gradient-Descent-and-Learning-Rate|06C — Batch, Stochastic and Mini-Batch Gradient Descent]] — Explains batch, stochastic and mini-batch gradient descent.
-
-## Topic-wise lessons
-1. [[Module-06-Lesson-01|Prediction, target, residual and objective]]
-2. [[Module-06-Lesson-02|0–1 loss and differentiable surrogate losses]]
-3. [[Module-06-Lesson-03|MSE, MAE and Huber regression losses]]
-4. [[Module-06-Lesson-04|Binary and categorical cross-entropy]]
-5. [[Module-06-Lesson-05|Sigmoid, softmax and negative log-likelihood]]
-6. [[Module-06-Lesson-06|Empirical versus population risk]]
-7. [[Module-06-Lesson-07|Batch, stochastic and mini-batch gradient descent]]
-8. [[Module-06-Lesson-08|Learning rate and convergence]]
-9. [[Module-06-Lesson-09|Feature scaling and conditioning]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Technical chapter
-
-### 1. Why this area matters
-
-Learning is framed as empirical risk minimization: choose parameters that minimize average loss on observed examples. Loss functions encode the task and the optimization objective; gradient descent supplies an iterative method for reducing that objective.
-
-### 2. Core mathematical formulation
-
-Empirical risk:
 $$
-\hat R(\theta)=\frac1N\sum_{i=1}^{N}\ell(f_\theta(x_i),y_i).
+\widehat{R}(\theta)=\frac{1}{n}\sum_{i=1}^{n}\ell(f_\theta(x_i),y_i)
 $$
 
-Gradient descent:
-$$
-\theta_{t+1}=\theta_t-\eta\nabla_\theta\hat R(\theta_t).
-$$
+`R̂(θ)=1/n Σᵢℓ(fθ(xᵢ),yᵢ)`. MSE=`1/n Σ(ŷ−y)²`; MAE=`1/n Σ|ŷ−y|`; BCE=`−[y log p+(1−y)log(1−p)]`. Update: `θ←θ−ηg`.
 
-Binary cross-entropy for a logit z and label y:
-$$
-\ell(z,y)=-y\log\sigma(z)-(1-y)\log(1-\sigma(z)).
-$$
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-### 3. Worked reasoning example
+## 6. Worked numerical reasoning
 
-For squared error $L(w)=\frac12(w-2)^2$, at w=0 the gradient is -2. With learning rate 0.1, one update gives w=0.2. The objective falls from 2 to 1.62, illustrating a local descent step.
+For targets (2,4) and predictions (1,5), residuals are (−1,1), so MSE=1 and MAE=1. For a positive target predicted with p=0.8, BCE=−ln(0.8)≈0.223.
 
-### 4. Conceptual flow
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
 flowchart TD
-  A[Training examples] --> B[Model predictions]
-  B --> C[Task loss]
-  C --> D[Average empirical risk]
-  D --> E[Gradient computation]
-  E --> F[Parameter update]
-  F --> B
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Compare MSE, MAE, binary cross-entropy and categorical cross-entropy on small hand-computable examples. Plot loss against a scalar parameter and verify the gradient numerically.
+Derive gradients for MSE and BCE; compare batch and mini-batch updates; sweep learning rates; establish train/validation/test splits; use logits-based classification losses.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-The loss function is not the same as the evaluation metric. Learning rate controls step size, not model capacity. A lower training loss does not guarantee better generalization. Class imbalance may require weighting, resampling or a task-specific objective.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-06-Implementation-Roadmap) for a module-specific progression.
 
-Explore robust losses, focal loss, label smoothing, calibration-aware objectives, distributionally robust optimization and bilevel optimization.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+A lower training loss does not guarantee test performance. Summed versus averaged losses change gradient scale. Class imbalance may require weighting. Repeated test-set tuning leaks information.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study focal loss, label smoothing, robust objectives, distributionally robust optimization and bilevel hyperparameter selection.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-06-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-06-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-06-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-06-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 07: Feedforward Neural Networks and Backpropagation](Module-07) — see how this concept is used in a later architecture or research setting.
+- [Module 08: Deep Network Optimization and Loss Landscapes](Module-08) — see how this concept is used in a later architecture or research setting.
+- [Module 10: Regularization, Generalization and Learning Theory](Module-10) — see how this concept is used in a later architecture or research setting.
+- [Module 16: Autoencoders and Representation Learning](Module-16) — see how this concept is used in a later architecture or research setting.
+- [Module 18: Variational Autoencoders and Probabilistic Generative Models](Module-18) — see how this concept is used in a later architecture or research setting.
+- [Module 19: Generative Adversarial Networks and Variants](Module-19) — see how this concept is used in a later architecture or research setting.
+- [Module 20: Diffusion Models and Denoising Diffusion Probabilistic Models](Module-20) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Bishop, C. M. (2006). *Pattern Recognition and Machine Learning*. Springer.
+- Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep Learning*. MIT Press. Chapters 5–8.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-06-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

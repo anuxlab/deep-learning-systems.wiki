@@ -1,34 +1,19 @@
-# Deep Learning Wiki — Expanded Technical Edition
+# Deep Learning Systems Wiki — Rebuilt Content Edition
 
-This package contains the expanded Markdown pages for the GitHub Wiki.
+This package contains the complete GitHub Wiki source. The 24 primary module pages have been rewritten as substantive introductory chapters rather than generic navigation templates.
 
-## Publish to GitHub Wiki
+## Structure
+- 6 curriculum parts
+- 24 primary modules
+- focused submodules retained where they add distinct depth
+- lesson maps, exercises, implementation roadmaps and research extensions
+- cross-module concept map and global navigation
 
-1. Open the repository Wiki and choose **Clone this wiki locally**.
-2. Clone the Wiki Git repository.
-3. Extract this ZIP and copy all `.md` files into the cloned Wiki repository root.
-4. Commit and push.
+## Editorial policy
+Write once, reference everywhere. The primary module is the source of truth; other pages link to it. Supplementary pages have distinct roles and are not intended to duplicate the main theory.
 
-The Wiki uses one global `_Sidebar.md`. Topic-based headings group the curriculum; module and lesson pages provide local navigation.
+## Source basis
+Course-specific topics are grounded in the supplied mid-term and end-term lecture PDFs. Prerequisite mathematics and clearly identified modern extensions supplement that scope.
 
-## What is included
-
-- 24 expanded technical module pages.
-- 268 expanded lesson pages with focused explanations, mathematical context, worked reasoning, implementation guidance, pitfalls and exercises.
-- Independent deep-dive pages for CNN architecture families, Transformer blocks, contrastive/metric learning, GAN variants, diffusion processes, Graph Neural Networks and LLM subdomains.
-- GitHub-compatible mathematical notation and Mermaid flowcharts.
-- Expanded research bibliography and diagram/image attribution standards.
-- Source-coverage and extension labels.
-
-## Rendering conventions
-
-- Inline math: `$...$`
-- Display math: `$$...$$`
-- Diagrams: fenced `mermaid` blocks
-- Code: fenced blocks with language identifiers
-
-See [[Visual-Resources-and-Diagram-Standards]] in the Wiki for details.
-
-## Academic and implementation integrity
-
-The supplied course materials define the course-core baseline. Added mathematics and modern methods are labelled as foundations or extensions. A cited paper is not evidence that its method has been implemented. Mark an implementation or experiment complete only after code, tests, configuration and results are committed.
+## Deploy
+Extract the contents into the GitHub Wiki git repository, then commit and push. GitHub Wiki supports one global `_Sidebar.md`.

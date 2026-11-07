@@ -29,13 +29,13 @@
 - Deviations, failed runs and limitations
 
 ## Implementation status
-- [ ] Planned
-- [ ] NumPy implementation
-- [ ] PyTorch implementation
-- [ ] Unit tests
-- [ ] Gradient/numerical verification
-- [ ] Experiment completed
-- [ ] Independently validated
+- Planned
+- NumPy implementation
+- PyTorch implementation
+- Unit tests
+- Gradient/numerical verification
+- Experiment completed
+- Independently validated
 
 ## Initial implementation sequence
 

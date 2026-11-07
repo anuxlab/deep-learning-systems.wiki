@@ -1,160 +1,128 @@
 # Module 03: Probability, Statistics and Information Theory
 
-**Level:** Foundation  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Mathematical and Theoretical Foundations  
+**Study level:** Foundational  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+Probability represents uncertainty, statistics studies estimation from samples, and information theory connects likelihood to cross-entropy and KL divergence.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-Neural networks often produce probabilities, learn from uncertain observations and optimize likelihood-based objectives. Probability describes uncertainty, statistics describes data and estimation, and information theory quantifies uncertainty and dependence. These ideas explain softmax, cross-entropy, KL divergence and probabilistic generative models.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Review random variables and common distributions, then conditional probability and Bayes rule. Move to expectation, variance, covariance and estimation. Finish with entropy, cross-entropy, KL divergence and mutual information.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Basic algebra and functions; Module 01 for vector notation.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Derive likelihood for a simple classifier.
-- Explain entropy, cross-entropy and KL divergence.
-- Connect probabilistic assumptions to generative objectives.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+Discrete random variables use probability mass functions; continuous variables use densities whose integrals give probabilities. Expectation is a weighted average, variance measures spread and covariance measures joint linear variation. Conditional probability and Bayes' rule update beliefs after evidence. Maximum likelihood chooses parameters that make observed data probable; minimizing negative log-likelihood is equivalent. Entropy measures uncertainty, cross-entropy measures expected coding cost under a model distribution, and KL divergence measures directed discrepancy. Mutual information measures dependence. Softmax and sigmoid outputs parameterize categorical and Bernoulli distributions respectively.
 
-Module 01 and Module 02 provide the mathematical notation and calculus used in probabilistic learning.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-01|Module 01: Linear Algebra and Tensor Mathematics]]
-- [[Module-02|Module 02: Calculus and Matrix Differentiation]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-06|Module 06: Probabilistic Losses and Empirical Risk]]
-- [[Module-18|Module 18: Variational Autoencoders]]
-- [[Module-19|Module 19: Generative Adversarial Networks]]
-- [[Module-20|Module 20: Diffusion Models]]
-
-## Navigation
-- [[Module-03-Lesson-Map|Lesson Map]]
-- [[Module-03-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-03-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-03-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-03-Research-Extensions|Research Extensions]]
-- [[Module-03-probability-statistics-information-theory|Master curriculum module specification]]
-
-## Focused submodules and topic extensions
-
-The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
-
-- [[Module-03A-Probability-Distributions-and-Bayes|03A — Probability, Random Variables and Common Distributions]] — Introduces random variables, distributions and Bayes theorem.
-- [[Module-03B-Joint-Conditional-Statistics-and-Estimation|03B — Joint Distributions, Covariance, Sampling and Maximum Likelihood]] — Develops joint and conditional distributions, covariance and estimation.
-- [[Module-03C-Information-Theory-and-Probabilistic-Losses|03C — Entropy, Cross-Entropy, KL Divergence and Mutual Information]] — Connects entropy, cross-entropy, KL divergence and probabilistic losses.
-
-## Topic-wise lessons
-1. [[Module-03-Lesson-01|Events, sample spaces, conditional probability and Bayes' theorem]]
-2. [[Module-03-Lesson-02|Discrete/continuous variables; PMF, PDF and CDF]]
-3. [[Module-03-Lesson-03|Expectation, variance, covariance and independence]]
-4. [[Module-03-Lesson-04|Joint, marginal and conditional distributions]]
-5. [[Module-03-Lesson-05|Bernoulli, categorical, binomial, Gaussian and uniform distributions]]
-6. [[Module-03-Lesson-06|Sampling, Monte Carlo estimation and maximum likelihood]]
-7. [[Module-03-Lesson-07|Entropy, cross-entropy, KL divergence and mutual information]]
-8. [[Module-03-Lesson-08|Conditional entropy and Jensen's inequality]]
-9. [[Module-03-Lesson-09|Log-likelihood and probabilistic classification losses]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Technical chapter
-
-### 1. Why this area matters
-
-Probability provides a language for uncertain data, model outputs and latent variables. Statistics explains estimation from samples. Information theory supplies entropy, cross-entropy and KL divergence, which appear directly in classification and generative learning objectives.
-
-### 2. Core mathematical formulation
-
-Bayes' rule:
 $$
-p(\theta\mid D)=\frac{p(D\mid\theta)p(\theta)}{p(D)}.
+D_{\mathrm{KL}}(P\|Q)=\sum_i p_i\log\frac{p_i}{q_i}
 $$
 
-Entropy and cross-entropy:
-$$
-H(P)=-\sum_x p(x)\log p(x),
-\qquad
-H(P,Q)=-\sum_x p(x)\log q(x).
-$$
+`P(A|B)=P(A∩B)/P(B)`; `P(θ|D)∝P(D|θ)P(θ)`. `H(P)=−Σp log p`; `H(P,Q)=−Σp log q`; `D_KL(P||Q)=Σp log(p/q)`. For one-hot class k, cross-entropy is `−log q_k`.
 
-Kullback-Leibler divergence:
-$$
-D_{\mathrm{KL}}(P\|Q)=\sum_x p(x)\log\frac{p(x)}{q(x)}\geq 0.
-$$
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-### 3. Worked reasoning example
+## 6. Worked numerical reasoning
 
-For a binary label with true probability p=1 and predicted probability q=0.8, binary cross-entropy is $-\log(0.8)\approx0.223$. If q=0.2, it is $-\log(0.2)\approx1.609$. Confident wrong predictions are penalized more heavily.
+If the true class is class 2 and prediction is (0.1,0.7,0.2), cross-entropy is −ln(0.7)≈0.357 nats. Assigning only 0.1 to the true class raises it to 2.303 nats. Confident errors are penalized strongly.
 
-### 4. Conceptual flow
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
-flowchart LR
-  A[Observed data] --> B[Likelihood]
-  C[Prior belief] --> D[Bayes rule]
-  B --> D
-  D --> E[Posterior]
-  E --> F[Prediction or inference]
+flowchart TD
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Use numerically stable library losses that accept logits rather than manually applying sigmoid followed by logarithms. Distinguish population quantities from sample estimates and report uncertainty intervals when comparing models.
+Compute expectation, variance and covariance on small datasets. Derive a Bayes posterior for a test example. Use stable logits-based loss functions rather than manually applying softmax and log. Check calibration on held-out data.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-Probability is not the same as a raw score or logit. KL divergence is asymmetric. Entropy depends on the logarithm base. Correlation does not imply causation. A model can be accurate but poorly calibrated.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-03-Implementation-Roadmap) for a module-specific progression.
 
-Explore calibration, proper scoring rules, mutual information, variational inference, Bayesian neural networks and uncertainty decomposition.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+KL divergence is asymmetric and not a metric. A density can exceed one. Zero covariance does not generally imply independence. State whether logarithms are natural (nats) or base 2 (bits).
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study exponential families, Bayesian neural networks, variational inference, information bottleneck, proper scoring rules, calibration and distribution shift.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-03-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-03-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-03-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-03-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 06: Loss Functions, Gradient Descent and Empirical Risk Minimization](Module-06) — see how this concept is used in a later architecture or research setting.
+- [Module 16: Autoencoders and Representation Learning](Module-16) — see how this concept is used in a later architecture or research setting.
+- [Module 18: Variational Autoencoders and Probabilistic Generative Models](Module-18) — see how this concept is used in a later architecture or research setting.
+- [Module 19: Generative Adversarial Networks and Variants](Module-19) — see how this concept is used in a later architecture or research setting.
+- [Module 20: Diffusion Models and Denoising Diffusion Probabilistic Models](Module-20) — see how this concept is used in a later architecture or research setting.
+- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
+- [Module 24: Evaluation, Explainability, Robustness and Efficient Deep Learning](Module-24) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Cover, T. M., & Thomas, J. A. (2006). *Elements of Information Theory* (2nd ed.). Wiley.
+- Murphy, K. P. (2022). *Probabilistic Machine Learning: An Introduction*. MIT Press.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-03-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

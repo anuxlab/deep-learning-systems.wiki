@@ -12,18 +12,18 @@ Build a principled understanding of large language models and multimodal deep le
 - Describe image-text representation alignment.
 
 ## Detailed topic and subtopic checklist
-- [ ] Word/subword/byte tokenization
-- [ ] Vocabulary, token IDs, embeddings and position
-- [ ] Autoregressive next-token prediction
-- [ ] Encoder-only, decoder-only and encoder–decoder families
-- [ ] Pretraining objectives and data pipelines
-- [ ] Context windows, causal masks and KV cache
-- [ ] Instruction tuning and supervised fine-tuning
-- [ ] Preference optimization concepts
-- [ ] Efficient attention and grouped-query attention
-- [ ] Vision-language models and image-text alignment
-- [ ] Multimodal tokens, cross-attention and shared spaces
-- [ ] Evaluation, hallucination, bias, privacy and safety
+- Word/subword/byte tokenization
+- Vocabulary, token IDs, embeddings and position
+- Autoregressive next-token prediction
+- Encoder-only, decoder-only and encoder–decoder families
+- Pretraining objectives and data pipelines
+- Context windows, causal masks and KV cache
+- Instruction tuning and supervised fine-tuning
+- Preference optimization concepts
+- Efficient attention and grouped-query attention
+- Vision-language models and image-text alignment
+- Multimodal tokens, cross-attention and shared spaces
+- Evaluation, hallucination, bias, privacy and safety
 
 ## Mathematical study requirements
 For every central equation:
@@ -56,11 +56,11 @@ Multimodal generation, RAG, long-context models and efficient inference.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

@@ -1,162 +1,126 @@
 # Module 02: Calculus, Multivariable Calculus and Matrix Differentiation
 
-**Level:** Foundation  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Mathematical and Theoretical Foundations  
+**Study level:** Foundational  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+Training is repeated application of the chain rule to a parameterized function. Calculus explains local sensitivity, gradients, curvature and automatic differentiation.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-Training a neural network requires understanding how a small parameter change affects a loss. Calculus supplies derivatives; multivariable calculus extends this idea to gradients, Jacobians and Hessians. The chain rule is the mathematical basis of backpropagation and automatic differentiation.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Study limits and single-variable derivatives before partial derivatives and vector-valued functions. Learn gradient and Jacobian shapes, then Hessian curvature and computational graphs. Verify derivatives numerically with finite differences.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Module 01: vectors, matrices, dot products and matrix multiplication.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Distinguish derivative, gradient, Jacobian and Hessian.
-- Apply chain rule to a computational graph.
-- Explain reverse-mode differentiation.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+A derivative is a local rate of change; the differential approximation is f(x+Δx)≈f(x)+f'(x)Δx. For multivariable scalar functions, the gradient collects partial derivatives and points toward steepest local increase. For f:Rⁿ→Rᵐ, the Jacobian contains all first partial derivatives; the Hessian contains second derivatives for scalar functions and describes local curvature. The chain rule composes derivatives. Backpropagation is reverse-mode automatic differentiation: it propagates vector-Jacobian products from a scalar loss back through the computational graph. Finite differences provide a numerical check, not the preferred training derivative.
 
-Module 01 provides the vector, matrix and tensor notation used in derivatives.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-01|Module 01: Linear Algebra and Tensor Mathematics]]
-- [[Module-03|Module 03: Probability and Statistics]]
-
-**Where these ideas are used next**
-- [[Module-07|Module 07: Backpropagation]]
-- [[Module-08|Module 08: Optimization Landscapes]]
-- [[Module-12|Module 12: Recurrent Neural Networks]]
-- [[Module-14|Module 14: Transformer Architecture]]
-
-## Navigation
-- [[Module-02-Lesson-Map|Lesson Map]]
-- [[Module-02-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-02-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-02-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-02-Research-Extensions|Research Extensions]]
-- [[Module-02-calculus-multivariable-calculus-matrix-differentiation|Master curriculum module specification]]
-
-## Focused submodules and topic extensions
-
-The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
-
-- [[Module-02A-Differential-Calculus-and-Chain-Rule|02A — Limits, Derivatives and the Chain Rule]] — Builds derivatives and the chain rule from first principles.
-- [[Module-02B-Multivariable-Calculus-Gradient-Jacobian-Hessian|02B — Partial Derivatives, Gradients, Jacobians and Hessians]] — Covers gradients, Jacobians, Hessians and multivariable derivatives.
-- [[Module-02C-Automatic-Differentiation-and-Gradient-Checks|02C — Computational Graphs, Automatic Differentiation and Gradient Checks]] — Explains computational graphs, automatic differentiation and gradient checks.
-
-## Topic-wise lessons
-1. [[Module-02-Lesson-01|Limits, continuity and differentiability]]
-2. [[Module-02-Lesson-02|Derivative rules and chain rule]]
-3. [[Module-02-Lesson-03|Partial, directional and total derivatives]]
-4. [[Module-02-Lesson-04|Gradients and level sets]]
-5. [[Module-02-Lesson-05|Jacobians and vector-valued functions]]
-6. [[Module-02-Lesson-06|Hessians, curvature and Taylor approximation]]
-7. [[Module-02-Lesson-07|Computational graphs and reverse-mode autodiff]]
-8. [[Module-02-Lesson-08|Vector-Jacobian and Jacobian-vector products]]
-9. [[Module-02-Lesson-09|Matrix differentiation and shape-aware derivatives]]
-10. [[Module-02-Lesson-10|Finite-difference gradient checks]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Technical chapter
-
-### 1. Why this area matters
-
-Calculus explains how changing parameters changes a model's output and loss. Neural-network training uses derivatives of scalar objectives with respect to millions of parameters. Matrix calculus provides a compact notation for these derivatives and makes vectorized backpropagation possible.
-
-### 2. Core mathematical formulation
-
-For a scalar function $f:\mathbb{R}^n\to\mathbb{R}$, the gradient is
+A compact form of the central operation is:
 
 $$
-\nabla_x f =
-\begin{bmatrix}
-\partial f/\partial x_1 & \cdots & \partial f/\partial x_n
-\end{bmatrix}^{\top}.
+\theta_{t+1} = \theta_t - \eta \nabla_\theta L(\theta_t)
 $$
 
-For a vector function $f:\mathbb{R}^n\to\mathbb{R}^m$, the Jacobian is
-$J_{ij}=\partial f_i/\partial x_j$. The Hessian of a scalar function is
-$H_{ij}=\partial^2 f/\partial x_i\partial x_j$.
+`∇f=(∂f/∂x₁,…,∂f/∂xₙ)ᵀ`; `Jᵢⱼ=∂fᵢ/∂xⱼ`; `Hᵢⱼ=∂²f/(∂xᵢ∂xⱼ)`. For f(x,y)=x²+3xy, ∇f=(2x+3y,3x). Gradient descent: θ←θ−η∇L(θ).
 
-The chain rule for $z=f(y)$ and $y=g(x)$ is
-$$
-\frac{dz}{dx}=\frac{dz}{dy}\frac{dy}{dx}.
-$$
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-### 3. Worked reasoning example
+## 6. Worked numerical reasoning
 
-For $f(w)=\frac12(w-3)^2$, the derivative is $f'(w)=w-3$. At $w=1$, the gradient is -2. A small gradient-descent step with learning rate 0.1 gives $w_{new}=1-0.1(-2)=1.2$, which moves toward the minimizer 3.
+At (x,y)=(1,2), f=7 and ∇f=(8,3). With η=0.1, one gradient step gives (0.2,1.7). This is a local update, not a guarantee of a global minimum in a non-convex objective.
 
-### 4. Conceptual flow
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
 flowchart TD
-  A[Input x] --> B[y = g(x)]
-  B --> C[z = f(y)]
-  C --> D[Compute dz/dy]
-  D --> E[Compute dy/dx]
-  E --> F[Multiply local derivatives]
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Verify derivatives using finite differences: compare an analytic directional derivative with `[f(x+h v)-f(x-h v)]/(2h)`. Use float64 for gradient checks and avoid testing at non-differentiable points unless using subgradient conventions.
+Derive gradients for affine, quadratic, sigmoid and softmax functions. Compare analytical derivatives with central finite differences in float64. In PyTorch, call backward on a scalar loss, inspect gradients, and clear them between independent steps.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-A gradient is a vector, not a scalar derivative. Jacobian orientation depends on numerator/denominator layout conventions; state the convention. Finite differences are sensitive to step size. Automatic differentiation computes derivatives of the implemented computation graph, not necessarily of the mathematical function you intended.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-02-Implementation-Roadmap) for a module-specific progression.
 
-Study vector-Jacobian products, Jacobian-vector products, reverse-mode and forward-mode automatic differentiation, Hessian-vector products and implicit differentiation.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+Jacobian orientation depends on row/column conventions. Too-small finite-difference steps amplify round-off; too-large steps violate the local approximation. Stochastic layers and nondeterministic operations complicate gradient checks.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study Hessian-vector products, Gauss–Newton approximations, Fisher information, implicit differentiation, higher-order autodiff and differentiable optimization.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-02-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-02-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-02-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-02-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 06: Loss Functions, Gradient Descent and Empirical Risk Minimization](Module-06) — see how this concept is used in a later architecture or research setting.
+- [Module 07: Feedforward Neural Networks and Backpropagation](Module-07) — see how this concept is used in a later architecture or research setting.
+- [Module 08: Deep Network Optimization and Loss Landscapes](Module-08) — see how this concept is used in a later architecture or research setting.
+- [Module 09: Weight Initialization, Normalization and Gradient Flow](Module-09) — see how this concept is used in a later architecture or research setting.
+- [Module 20: Diffusion Models and Denoising Diffusion Probabilistic Models](Module-20) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Stewart, J. (2015). *Calculus: Early Transcendentals* (8th ed.). Cengage.
+- Baydin, A. G., et al. (2018). Automatic differentiation in machine learning: a survey. *Journal of Machine Learning Research*, 18(153), 1–43.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-02-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

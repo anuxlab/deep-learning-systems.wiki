@@ -12,16 +12,16 @@ Build a principled understanding of calculus, multivariable calculus and matrix 
 - Explain reverse-mode differentiation.
 
 ## Detailed topic and subtopic checklist
-- [ ] Limits, continuity and differentiability
-- [ ] Derivative rules and chain rule
-- [ ] Partial, directional and total derivatives
-- [ ] Gradients and level sets
-- [ ] Jacobians and vector-valued functions
-- [ ] Hessians, curvature and Taylor approximation
-- [ ] Computational graphs and reverse-mode autodiff
-- [ ] Vector-Jacobian and Jacobian-vector products
-- [ ] Matrix differentiation and shape-aware derivatives
-- [ ] Finite-difference gradient checks
+- Limits, continuity and differentiability
+- Derivative rules and chain rule
+- Partial, directional and total derivatives
+- Gradients and level sets
+- Jacobians and vector-valued functions
+- Hessians, curvature and Taylor approximation
+- Computational graphs and reverse-mode autodiff
+- Vector-Jacobian and Jacobian-vector products
+- Matrix differentiation and shape-aware derivatives
+- Finite-difference gradient checks
 
 ## Mathematical study requirements
 For every central equation:
@@ -54,11 +54,11 @@ Hessian-vector products, curvature-aware optimization and implicit differentiati
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

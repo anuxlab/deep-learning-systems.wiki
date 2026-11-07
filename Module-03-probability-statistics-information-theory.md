@@ -12,15 +12,15 @@ Build a principled understanding of probability, statistics and information theo
 - Connect probabilistic assumptions to generative objectives.
 
 ## Detailed topic and subtopic checklist
-- [ ] Events, sample spaces, conditional probability and Bayes' theorem
-- [ ] Discrete/continuous variables; PMF, PDF and CDF
-- [ ] Expectation, variance, covariance and independence
-- [ ] Joint, marginal and conditional distributions
-- [ ] Bernoulli, categorical, binomial, Gaussian and uniform distributions
-- [ ] Sampling, Monte Carlo estimation and maximum likelihood
-- [ ] Entropy, cross-entropy, KL divergence and mutual information
-- [ ] Conditional entropy and Jensen's inequality
-- [ ] Log-likelihood and probabilistic classification losses
+- Events, sample spaces, conditional probability and Bayes' theorem
+- Discrete/continuous variables; PMF, PDF and CDF
+- Expectation, variance, covariance and independence
+- Joint, marginal and conditional distributions
+- Bernoulli, categorical, binomial, Gaussian and uniform distributions
+- Sampling, Monte Carlo estimation and maximum likelihood
+- Entropy, cross-entropy, KL divergence and mutual information
+- Conditional entropy and Jensen's inequality
+- Log-likelihood and probabilistic classification losses
 
 ## Mathematical study requirements
 For every central equation:
@@ -53,11 +53,11 @@ Variational inference, Bayesian neural networks and calibration.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

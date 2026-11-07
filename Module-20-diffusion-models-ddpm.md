@@ -12,19 +12,19 @@ Build a principled understanding of diffusion models and ddpm through intuition,
 - Distinguish training noising from reverse sampling.
 
 ## Detailed topic and subtopic checklist
-- [ ] Generative modelling and denoising viewpoint
-- [ ] Forward noising Markov chain
-- [ ] Gaussian transition kernels
-- [ ] Variance-preserving process and beta schedule
-- [ ] Alpha and cumulative alpha products
-- [ ] Closed-form q(x_t|x_0) and reparameterization
-- [ ] Linear and cosine schedules
-- [ ] Reverse Gaussian transitions
-- [ ] Noise prediction epsilon_theta and MSE objective
-- [ ] Training versus sampling algorithms
-- [ ] Timestep embeddings and time-conditioned U-Net
-- [ ] Skip connections and low-resolution attention
-- [ ] EMA and applications
+- Generative modelling and denoising viewpoint
+- Forward noising Markov chain
+- Gaussian transition kernels
+- Variance-preserving process and beta schedule
+- Alpha and cumulative alpha products
+- Closed-form q(x_t|x_0) and reparameterization
+- Linear and cosine schedules
+- Reverse Gaussian transitions
+- Noise prediction epsilon_theta and MSE objective
+- Training versus sampling algorithms
+- Timestep embeddings and time-conditioned U-Net
+- Skip connections and low-resolution attention
+- EMA and applications
 
 ## Mathematical study requirements
 For every central equation:
@@ -57,11 +57,11 @@ DDIM, latent diffusion, classifier-free guidance, score matching and flow matchi
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

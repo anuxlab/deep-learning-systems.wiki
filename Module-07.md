@@ -1,159 +1,130 @@
 # Module 07: Feedforward Neural Networks and Backpropagation
 
-**Level:** Intermediate  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Learning and Optimization  
+**Study level:** Intermediate  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+A feedforward network composes affine maps and nonlinear activations; backpropagation applies the chain rule in reverse computational order.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-A feedforward network composes layers to map inputs to predictions. Forward propagation computes activations; backpropagation applies the chain rule from the loss toward earlier layers to obtain parameter gradients efficiently.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Trace one example through a network and record every tensor shape. Derive gradients for a single neuron, extend to a multilayer network, and compare scalar and vectorized forms. Use finite differences to check implementation correctness.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Modules 01, 02, 05 and 06.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Derive gradients for a two-layer MLP.
-- Explain intermediate activations in backpropagation.
-- Distinguish forward and backward computations.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+For layer l, z(l)=W(l)a(l−1)+b(l), a(l)=φ(z(l)). The forward pass stores intermediate values. Backprop defines δ(l)=∂L/∂z(l); hidden errors are propagated through transposed weights and activation derivatives. Parameter gradients are outer products between the layer error and previous activation. Backprop computes derivatives; an optimizer performs parameter updates.
 
-Modules 01, 02, 05 and 06 supply the tensor operations, chain rule, nonlinearities and objectives used here.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-01|Module 01: Linear Algebra and Tensor Mathematics]]
-- [[Module-02|Module 02: Calculus and Matrix Differentiation]]
-- [[Module-05|Module 05: Activation Functions]]
-- [[Module-06|Module 06: Loss Functions]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-11|Module 11: CNN Backpropagation]]
-- [[Module-12|Module 12: Recurrent Neural Networks]]
-- [[Module-14|Module 14: Transformer Training]]
-- [[Module-19|Module 19: GAN Training]]
-
-## Navigation
-- [[Module-07-Lesson-Map|Lesson Map]]
-- [[Module-07-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-07-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-07-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-07-Research-Extensions|Research Extensions]]
-- [[Module-07-feedforward-neural-networks-backpropagation|Master curriculum module specification]]
-
-## Focused submodules and topic extensions
-
-The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
-
-- [[Module-07A-Feedforward-Networks-and-Forward-Propagation|07A — Feedforward Networks, Layers and Forward Propagation]] — Introduces layer composition, tensor shapes and forward propagation.
-- [[Module-07B-Backpropagation-and-Gradient-Verification|07B — Backpropagation: Chain Rule, Vectorization and Gradient Checking]] — Derives backpropagation and shows how to verify gradients.
-
-## Topic-wise lessons
-1. [[Module-07-Lesson-01|Layers, neurons, weights, biases and hidden representations]]
-2. [[Module-07-Lesson-02|Forward propagation: scalar and vectorized]]
-3. [[Module-07-Lesson-03|Computational graphs and chain-rule derivation]]
-4. [[Module-07-Lesson-04|Backpropagation for single and multilayer networks]]
-5. [[Module-07-Lesson-05|Gradients for weights, biases and activations]]
-6. [[Module-07-Lesson-06|Batch vectorization and matrix-form derivation]]
-7. [[Module-07-Lesson-07|XOR with hidden layers]]
-8. [[Module-07-Lesson-08|Regression and classification output layers]]
-9. [[Module-07-Lesson-09|Training loop and gradient checking]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Technical chapter
-
-### 1. Why this area matters
-
-A feedforward neural network is a composition of affine maps and non-linearities. Backpropagation applies the chain rule efficiently by propagating sensitivities from the output toward earlier layers and accumulating parameter gradients.
-
-### 2. Core mathematical formulation
-
-For layer l:
 $$
-a^{(l)}=W^{(l)}h^{(l-1)}+b^{(l)},
-\qquad h^{(l)}=\phi(a^{(l)}).
+\frac{\partial L}{\partial W^{(l)}}=\delta^{(l)}(a^{(l-1)})^\top
 $$
 
-For a scalar loss, define $\delta^{(l)}=\partial L/\partial a^{(l)}$. Then
-$$
-\frac{\partial L}{\partial W^{(l)}}=
-\delta^{(l)}(h^{(l-1)})^\top,
-\qquad
-\delta^{(l-1)}=(W^{(l)})^\top\delta^{(l)}\odot\phi'(a^{(l-1)}).
-$$
+`δ(l)=((W(l+1))ᵀδ(l+1))⊙φ'(z(l))`; `∂L/∂W(l)=δ(l)(a(l−1))ᵀ`; `∂L/∂b(l)=δ(l)`.
 
-### 3. Worked reasoning example
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-For a one-hidden-unit network $h=\sigma(wx)$ and output $\hat y=vh$, the derivative of squared error is a product of local derivatives: $\partial L/\partial v=(\hat y-y)h$ and $\partial L/\partial w=(\hat y-y)v h(1-h)x$.
+## 6. Worked numerical reasoning
 
-### 4. Conceptual flow
+For a single neuron ŷ=wx+b and L=½(ŷ−y)², gradients are (ŷ−y)x and (ŷ−y). With x=2,w=1,b=0,y=5, gradients are −6 and −3.
+
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
-flowchart LR
-  A[Input] --> B[Hidden layer 1]
-  B --> C[Hidden layer 2]
-  C --> D[Output and loss]
-  D -. backward gradients .-> C
-  C -. chain rule .-> B
-  B -. chain rule .-> A
+flowchart TD
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Implement a tiny network using NumPy and compare each parameter gradient against PyTorch autograd and finite differences. Test batch and single-example cases separately.
+Implement a two-layer MLP in NumPy with explicit caches and backward equations. Compare each parameter gradient with finite differences, then reproduce with PyTorch using identical weights.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-Backpropagation is a gradient-computation algorithm, not an optimizer. Gradients must be accumulated correctly across a batch. In-place operations can invalidate saved tensors. A wrong reduction (sum versus mean) changes gradient scale.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-07-Implementation-Roadmap) for a module-specific progression.
 
-Study computational graphs, checkpointing, reverse-mode autodiff, residual networks and gradient accumulation for large batches.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+Common errors include transposed matrices, wrong batch reduction, missing activation derivatives, stale gradients and in-place mutation of cached values. Use tiny deterministic float64 tests.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study vector-Jacobian products, custom autograd, gradient checkpointing, higher-order derivatives and distributed training.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-07-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-07-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-07-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-07-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 08: Deep Network Optimization and Loss Landscapes](Module-08) — see how this concept is used in a later architecture or research setting.
+- [Module 11: Convolutional Neural Networks and Advanced CNN Architectures](Module-11) — see how this concept is used in a later architecture or research setting.
+- [Module 12: Recurrent Neural Networks, LSTM and GRU](Module-12) — see how this concept is used in a later architecture or research setting.
+- [Module 14: Transformer Architecture and Attention Mechanisms](Module-14) — see how this concept is used in a later architecture or research setting.
+- [Module 16: Autoencoders and Representation Learning](Module-16) — see how this concept is used in a later architecture or research setting.
+- [Module 18: Variational Autoencoders and Probabilistic Generative Models](Module-18) — see how this concept is used in a later architecture or research setting.
+- [Module 19: Generative Adversarial Networks and Variants](Module-19) — see how this concept is used in a later architecture or research setting.
+- [Module 20: Diffusion Models and Denoising Diffusion Probabilistic Models](Module-20) — see how this concept is used in a later architecture or research setting.
+- [Module 21: Graph Neural Networks and Graph Convolutional Networks](Module-21) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). Learning representations by back-propagating errors. *Nature*, 323, 533–536.
+- Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep Learning*. MIT Press. Chapter 6.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-07-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

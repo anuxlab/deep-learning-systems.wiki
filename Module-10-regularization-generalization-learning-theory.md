@@ -12,16 +12,16 @@ Build a principled understanding of regularization, generalization and learning 
 - Explain the conceptual role and limitations of capacity measures.
 
 ## Detailed topic and subtopic checklist
-- [ ] Train/validation/test splits and data leakage
-- [ ] Underfitting, overfitting and generalization gap
-- [ ] Bias–variance trade-off
-- [ ] L1/L2 penalties and weight decay
-- [ ] Dropout and stochastic regularization
-- [ ] Geometric, colour, noise and elastic augmentation
-- [ ] Label smoothing, input noise and parameter sharing
-- [ ] Early stopping and ensembles
-- [ ] Mixup, CutMix, RandAugment, AutoAugment and DropPath
-- [ ] ERM, model capacity, VC dimension (conceptual), overparameterization and double descent
+- Train/validation/test splits and data leakage
+- Underfitting, overfitting and generalization gap
+- Bias–variance trade-off
+- L1/L2 penalties and weight decay
+- Dropout and stochastic regularization
+- Geometric, colour, noise and elastic augmentation
+- Label smoothing, input noise and parameter sharing
+- Early stopping and ensembles
+- Mixup, CutMix, RandAugment, AutoAugment and DropPath
+- ERM, model capacity, VC dimension (conceptual), overparameterization and double descent
 
 ## Mathematical study requirements
 For every central equation:
@@ -54,11 +54,11 @@ PAC-Bayes, margin theory and implicit regularization.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

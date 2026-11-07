@@ -1,152 +1,124 @@
 # Module 18: Variational Autoencoders and Probabilistic Generative Models
 
-**Level:** Advanced  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Representation and Generative Learning  
+**Study level:** Advanced  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+VAEs combine neural representation learning with latent-variable probability models and optimize a tractable lower bound on log-likelihood.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-A variational autoencoder learns a probability distribution over latent variables rather than only a deterministic code. The encoder approximates a posterior, the decoder models observations conditioned on latent samples, and the objective balances reconstruction with regularization toward a prior.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Review latent-variable models and marginal likelihood. Derive the evidence lower bound, identify reconstruction and KL terms, and explain the reparameterization trick. Inspect prior sampling, posterior collapse and the reconstruction-diversity trade-off.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Modules 03, 06, 07 and 16.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Explain intractable marginal likelihood.
-- Derive ELBO conceptually and algebraically.
-- Explain reparameterization and gradient flow.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+The model defines p(x,z)=p(z)p(x|z), but marginal likelihood integrates over latent z and is often intractable. The encoder q(z|x) approximates the posterior. Jensen's inequality gives the ELBO: expected reconstruction log-likelihood minus KL divergence to the prior. Reparameterization expresses z=μ+σ⊙ε, ε~N(0,I), allowing gradients through Gaussian sampling. Decoder likelihood determines the reconstruction term. β-VAE changes the KL weight and trades reconstruction against regularization.
 
-Modules 03, 06 and 16 provide probability, likelihood objectives and encoder–decoder foundations.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-03|Module 03: Probability and Information Theory]]
-- [[Module-06|Module 06: Probabilistic Objectives]]
-- [[Module-16|Module 16: Autoencoders]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-19|Module 19: Generative Adversarial Networks]]
-- [[Module-20|Module 20: Diffusion Models]]
-- [[Module-23|Module 23: Multimodal Learning]]
-
-## Navigation
-- [[Module-18-Lesson-Map|Lesson Map]]
-- [[Module-18-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-18-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-18-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-18-Research-Extensions|Research Extensions]]
-- [[Module-18-variational-autoencoders-probabilistic-generative-models|Master curriculum module specification]]
-
-## Topic-wise lessons
-1. [[Module-18-Lesson-01|Generative/discriminative and supervised/unsupervised learning]]
-2. [[Module-18-Lesson-02|Bayes rule and latent-variable models]]
-3. [[Module-18-Lesson-03|Prior, likelihood, posterior and approximate posterior]]
-4. [[Module-18-Lesson-04|Encoder parameterization]]
-5. [[Module-18-Lesson-05|Reparameterization trick]]
-6. [[Module-18-Lesson-06|Maximum likelihood and intractable marginal likelihood]]
-7. [[Module-18-Lesson-07|KL divergence and reconstruction term]]
-8. [[Module-18-Lesson-08|ELBO derivation and interpretation]]
-9. [[Module-18-Lesson-09|Fully connected VAE and latent sampling]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Technical chapter
-
-### 1. Why this area matters
-
-A variational autoencoder is a probabilistic latent-variable model. The encoder approximates a posterior distribution over latent variables; the decoder defines a likelihood. The evidence lower bound makes learning tractable when marginal likelihood integration is difficult.
-
-### 2. Core mathematical formulation
-
-The marginal likelihood is
 $$
-\log p_\theta(x)=\log\int p_\theta(x\mid z)p(z)\,dz.
+\mathcal{L}_{\mathrm{ELBO}}=\mathbb{E}_{q_\phi(z|x)}[\log p_\theta(x|z)]-D_{\mathrm{KL}}(q_\phi(z|x)\|p(z))
 $$
 
-The ELBO is
-$$
-\mathcal{L}_{ELBO}=
-\mathbb{E}_{q_\phi(z\mid x)}[\log p_\theta(x\mid z)]
--D_{KL}(q_\phi(z\mid x)\|p(z)).
-$$
+`ELBO=E_q[log pθ(x|z)]−D_KL(qφ(z|x)||p(z))`. For diagonal Gaussian q and standard normal p, KL=`½Σ(μ²+σ²−logσ²−1)`.
 
-The reparameterization trick uses $z=\mu_\phi(x)+\sigma_\phi(x)\odot\epsilon$, with $\epsilon\sim\mathcal N(0,I)$.
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-### 3. Worked reasoning example
+## 6. Worked numerical reasoning
 
-For a one-dimensional Gaussian posterior with mean 0.5 and standard deviation 0.2, sample epsilon=1 to obtain z=0.7. The random variable epsilon is independent of model parameters, allowing gradients to flow through mu and sigma.
+For one latent coordinate μ=0.5 and σ=1, KL to standard normal is ½(0.25+1−0−1)=0.125.
 
-### 4. Conceptual flow
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
-flowchart LR
-  A[Input x] --> B[Encoder]
-  B --> C[Mean and log variance]
-  C --> D[Reparameterize z]
-  D --> E[Decoder]
-  E --> F[Likelihood / reconstruction]
-  C --> G[KL to prior]
-  F --> H[ELBO objective]
-  G --> H
+flowchart TD
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Implement the encoder outputs as mu and logvar; sample with the reparameterization trick; compute reconstruction and KL terms separately; monitor both terms during training.
+Implement a small VAE. Predict μ and log-variance, sample using reparameterization, and track reconstruction and KL separately. Generate samples from prior z, not only reconstructions.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-The KL term is not simply an arbitrary penalty; it regularizes the approximate posterior toward the prior. Posterior collapse can occur when the decoder ignores z. The ELBO sign convention varies between loss minimization and bound maximization.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-18-Implementation-Roadmap) for a module-specific progression.
 
-Study beta-VAE, hierarchical VAEs, normalizing flows, vector quantization, posterior collapse mitigation and likelihood evaluation.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+ELBO is a lower bound, not exact log-likelihood. Posterior collapse can occur when the decoder ignores z. Decoder variance assumptions affect reconstruction scaling.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study hierarchical VAEs, normalizing flows, discrete latents, IWAE, β-TCVAE and posterior-collapse remedies.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-18-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-18-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-18-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-18-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 19: Generative Adversarial Networks and Variants](Module-19) — see how this concept is used in a later architecture or research setting.
+- [Module 20: Diffusion Models and Denoising Diffusion Probabilistic Models](Module-20) — see how this concept is used in a later architecture or research setting.
+- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Kingma, D. P., & Welling, M. (2014). Auto-encoding variational Bayes. ICLR.
+- Rezende, D. J., Mohamed, S., & Wierstra, D. (2014). Stochastic backpropagation and approximate inference in deep generative models. ICML.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-18-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

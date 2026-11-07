@@ -12,15 +12,15 @@ Build a principled understanding of linear algebra, vector spaces and tensor mat
 - Explain why rank, norms and SVD matter.
 
 ## Detailed topic and subtopic checklist
-- [ ] Scalars, vectors, matrices and tensors; dimensions, shapes, indexing and broadcasting
-- [ ] Vector operations, dot/inner products and matrix multiplication
-- [ ] L1, L2 and Frobenius norms; distances, orthogonality and projections
-- [ ] Linear independence, span, basis, rank, null space and column space
-- [ ] Linear transformations, composition and change of basis
-- [ ] Eigenvalues, eigenvectors, diagonalization and spectral intuition
-- [ ] SVD and low-rank approximation
-- [ ] Positive-definite and positive-semidefinite matrices
-- [ ] Tensor contractions and neural-network tensor layouts
+- Scalars, vectors, matrices and tensors; dimensions, shapes, indexing and broadcasting
+- Vector operations, dot/inner products and matrix multiplication
+- L1, L2 and Frobenius norms; distances, orthogonality and projections
+- Linear independence, span, basis, rank, null space and column space
+- Linear transformations, composition and change of basis
+- Eigenvalues, eigenvectors, diagonalization and spectral intuition
+- SVD and low-rank approximation
+- Positive-definite and positive-semidefinite matrices
+- Tensor contractions and neural-network tensor layouts
 
 ## Mathematical study requirements
 For every central equation:
@@ -53,11 +53,11 @@ Matrix calculus, spectral normalization, low-rank adapters and tensor decomposit
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

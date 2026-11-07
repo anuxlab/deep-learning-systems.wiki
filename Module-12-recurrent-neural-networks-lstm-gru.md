@@ -12,17 +12,17 @@ Build a principled understanding of recurrent neural networks, lstm and gru thro
 - Compare LSTM and GRU gates.
 
 ## Detailed topic and subtopic checklist
-- [ ] Sequential data, temporal dependence and variable length
-- [ ] Parameter sharing across time
-- [ ] Vanilla RNN equations and unrolled graph
-- [ ] Many-to-one, one-to-many and many-to-many
-- [ ] Character-level language modelling
-- [ ] Sequence loss and teacher forcing (extension)
-- [ ] BPTT and truncated BPTT
-- [ ] Vanishing/exploding gradients and clipping
-- [ ] Bidirectional and stacked RNNs
-- [ ] LSTM cell/hidden state and forget/input/output gates
-- [ ] GRU update/reset gates and LSTM comparison
+- Sequential data, temporal dependence and variable length
+- Parameter sharing across time
+- Vanilla RNN equations and unrolled graph
+- Many-to-one, one-to-many and many-to-many
+- Character-level language modelling
+- Sequence loss and teacher forcing (extension)
+- BPTT and truncated BPTT
+- Vanishing/exploding gradients and clipping
+- Bidirectional and stacked RNNs
+- LSTM cell/hidden state and forget/input/output gates
+- GRU update/reset gates and LSTM comparison
 
 ## Mathematical study requirements
 For every central equation:
@@ -55,11 +55,11 @@ State-space models and modern recurrent alternatives.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

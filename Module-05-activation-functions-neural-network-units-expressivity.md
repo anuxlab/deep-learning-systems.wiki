@@ -12,15 +12,15 @@ Build a principled understanding of activation functions, neural network units a
 - State what universal approximation does and does not guarantee.
 
 ## Detailed topic and subtopic checklist
-- [ ] Linear, step and sigmoid units
-- [ ] Tanh, ReLU, Leaky ReLU, PReLU, ELU, GELU, SiLU/Swish and Mish
-- [ ] Softmax and probabilistic outputs
-- [ ] Pre-activation and post-activation
-- [ ] Derivatives and saturation
-- [ ] Composition of nonlinear functions
-- [ ] Decision regions from hidden layers
-- [ ] Universal approximation theorem: statement, intuition and limitations
-- [ ] Depth versus width and representation capacity
+- Linear, step and sigmoid units
+- Tanh, ReLU, Leaky ReLU, PReLU, ELU, GELU, SiLU/Swish and Mish
+- Softmax and probabilistic outputs
+- Pre-activation and post-activation
+- Derivatives and saturation
+- Composition of nonlinear functions
+- Decision regions from hidden layers
+- Universal approximation theorem: statement, intuition and limitations
+- Depth versus width and representation capacity
 
 ## Mathematical study requirements
 For every central equation:
@@ -53,11 +53,11 @@ Expressivity bounds, neural tangent kernel intuition and piecewise-linear region
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

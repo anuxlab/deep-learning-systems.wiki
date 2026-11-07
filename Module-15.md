@@ -1,147 +1,124 @@
 # Module 15: Positional Encoding and Modern Attention Variants
 
-**Level:** Advanced  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Core Neural Network Architectures  
+**Study level:** Advanced  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+Positional methods supply order or distance information that self-attention alone does not encode.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-Self-attention alone does not encode sequence order: permuting tokens permutes the outputs in the same way. Positional information supplies order or relative displacement. Different positional schemes make different trade-offs in extrapolation, efficiency and representation.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Compare learned and sinusoidal absolute positions with relative biases and rotary position embeddings. Understand how position affects queries, keys or attention logits. Consider long-context behaviour and the distinction between absolute and relative position.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Module 14: scaled dot-product and multi-head attention.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Explain why position is needed.
-- Derive sinusoidal encoding.
-- Compare absolute and relative positions.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+Absolute methods attach a vector to each position: learned embeddings are flexible; sinusoidal encodings use multiple frequencies. Relative methods encode displacement between query and key positions, sometimes through attention biases or relative key/value terms. RoPE rotates query/key coordinate pairs so their dot products depend on relative displacement. ALiBi adds distance-dependent biases to attention logits. These methods alter different parts of the model and their length extrapolation must be measured.
 
-Read Module 14 first for scaled dot-product and multi-head attention; this module focuses on position and attention variants.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-14|Module 14: Transformer Architecture and Attention]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-23|Module 23: Large Language Models]]
-- [[Module-24|Module 24: Evaluation and Efficient Deep Learning]]
-
-## Navigation
-- [[Module-15-Lesson-Map|Lesson Map]]
-- [[Module-15-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-15-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-15-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-15-Research-Extensions|Research Extensions]]
-- [[Module-15-positional-encoding-modern-attention-variants|Master curriculum module specification]]
-
-## Topic-wise lessons
-1. [[Module-15-Lesson-01|Why content-only self-attention lacks sequence order]]
-2. [[Module-15-Lesson-02|Constant and one-hot positional representations]]
-3. [[Module-15-Lesson-03|Learned positional embeddings]]
-4. [[Module-15-Lesson-04|Sinusoidal encoding and frequency interpretation]]
-5. [[Module-15-Lesson-05|Relative positions: Transformer-XL and Shaw]]
-6. [[Module-15-Lesson-06|T5 relative position bias]]
-7. [[Module-15-Lesson-07|DeBERTa disentangled attention]]
-8. [[Module-15-Lesson-08|RoPE]]
-9. [[Module-15-Lesson-09|ALiBi]]
-10. [[Module-15-Lesson-10|Context length and position extrapolation]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Technical chapter
-
-### 1. Why this area matters
-
-Self-attention alone does not encode token order. Positional methods inject sequence position or relative displacement into the representation or attention computation. Different schemes trade off learned flexibility, extrapolation and compatibility with attention variants.
-
-### 2. Core mathematical formulation
-
-Sinusoidal positional encoding:
 $$
-PE(pos,2i)=\sin\left(pos/10000^{2i/d}\right),
-$$
-$$
-PE(pos,2i+1)=\cos\left(pos/10000^{2i/d}\right).
+PE(pos,2i)=\sin\left(\frac{pos}{10000^{2i/d}}\right)
 $$
 
-Rotary embeddings rotate query/key coordinate pairs by position-dependent angles before their dot product.
+`PE(pos,2i)=sin(pos/10000^(2i/d))`; `PE(pos,2i+1)=cos(pos/10000^(2i/d))`. Relative logits may use `q_iᵀk_j/√d+b_(i−j)`.
 
-### 3. Worked reasoning example
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-For two tokens with identical embeddings but different positions, adding distinct positional vectors makes their input representations different. Relative schemes instead make attention depend explicitly on the displacement between positions.
+## 6. Worked numerical reasoning
 
-### 4. Conceptual flow
+For one sinusoidal frequency, advancing from p to p+Δ adds a phase shift determined by Δ. Dot products can therefore encode relative offsets even though vectors are assigned at absolute positions.
+
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
 flowchart TD
-  A[Token embeddings] --> B{Position strategy}
-  B --> C[Absolute: add position vector]
-  B --> D[Relative: modify attention score]
-  B --> E[RoPE: rotate Q and K]
-  B --> F[ALiBi: add distance bias]
-  C --> G[Attention layers]
-  D --> G
-  E --> G
-  F --> G
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Visualize positional vectors and pairwise attention biases for a short sequence. Test behaviour on sequence lengths longer than the training context and report extrapolation limitations.
+Plot positional vectors and frequency bands. Train at a fixed context length and evaluate longer contexts. Keep tokenizer, architecture and data fixed when comparing methods.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-Position encoding is not the same as token embedding. Learned absolute embeddings may be tied to a fixed context length. RoPE and ALiBi are not interchangeable; they modify attention in different ways.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-15-Implementation-Roadmap) for a module-specific progression.
 
-Study RoPE scaling, YaRN, NTK-aware scaling, relative bias, ALiBi, position interpolation and long-context evaluation.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+A configured larger context does not ensure long-context retrieval. RoPE scaling variants change frequency behaviour and must be recorded. Relative-bias tables may bucket large distances.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study RoPE scaling, YaRN, XPos, T5 bias, DeBERTa disentangled attention, ALiBi and position interpolation.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-15-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-15-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-15-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-15-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 14: Transformer Architecture and Attention Mechanisms](Module-14) — see how this concept is used in a later architecture or research setting.
+- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Shaw, P., Uszkoreit, J., & Vaswani, A. (2018). Self-attention with relative position representations. NAACL.
+- Su, J., et al. (2021). RoFormer: enhanced transformer with rotary position embedding. arXiv:2104.09864.
+- Press, O., Smith, N. A., & Lewis, M. (2022). Train short, test long: attention with linear biases enables input length extrapolation. ICLR.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-15-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

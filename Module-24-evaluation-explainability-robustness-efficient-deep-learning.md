@@ -12,18 +12,18 @@ Build a principled understanding of evaluation, explainability, robustness and e
 - Distinguish robustness, calibration, explainability and efficiency.
 
 ## Detailed topic and subtopic checklist
-- [ ] Splits, leakage prevention and dataset documentation
-- [ ] Classification: accuracy, precision, recall, F1, ROC-AUC, PR-AUC
-- [ ] Regression: MAE, MSE, RMSE and R-squared
-- [ ] Confusion matrix, thresholds and imbalance
-- [ ] Calibration and uncertainty
-- [ ] Baselines, ablations and statistical variability
-- [ ] Saliency, Grad-CAM, Integrated Gradients and SHAP
-- [ ] Adversarial examples and adversarial training
-- [ ] Distribution shift and OOD detection
-- [ ] Parameters, FLOPs/MACs, latency, throughput and memory
-- [ ] Mixed precision, accumulation and checkpointing
-- [ ] Pruning, quantization, distillation and deployment
+- Splits, leakage prevention and dataset documentation
+- Classification: accuracy, precision, recall, F1, ROC-AUC, PR-AUC
+- Regression: MAE, MSE, RMSE and R-squared
+- Confusion matrix, thresholds and imbalance
+- Calibration and uncertainty
+- Baselines, ablations and statistical variability
+- Saliency, Grad-CAM, Integrated Gradients and SHAP
+- Adversarial examples and adversarial training
+- Distribution shift and OOD detection
+- Parameters, FLOPs/MACs, latency, throughput and memory
+- Mixed precision, accumulation and checkpointing
+- Pruning, quantization, distillation and deployment
 
 ## Mathematical study requirements
 For every central equation:
@@ -56,11 +56,11 @@ Fairness, privacy, monitoring and ML lifecycle governance.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

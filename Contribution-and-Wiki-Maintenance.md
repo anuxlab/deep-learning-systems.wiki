@@ -12,11 +12,11 @@
 `curriculum`, `mathematical-foundation`, `implementation`, `experiment`, `bug`, `documentation`, `research-extension`, `needs-validation`.
 
 ## Pull request checklist
-- [ ] Scope label and prerequisites are clear.
-- [ ] Equations define symbols and dimensions.
-- [ ] Code runs from a clean environment.
-- [ ] Tests or numerical checks are included.
-- [ ] Dataset source and license are documented.
-- [ ] Results are reproducible and unaltered.
-- [ ] Limitations and deviations are reported.
-- [ ] References are included.
+- Scope label and prerequisites are clear.
+- Equations define symbols and dimensions.
+- Code runs from a clean environment.
+- Tests or numerical checks are included.
+- Dataset source and license are documented.
+- Results are reproducible and unaltered.
+- Limitations and deviations are reported.
+- References are included.

@@ -12,16 +12,16 @@ Build a principled understanding of positional encoding and modern attention var
 - Compare absolute and relative positions.
 
 ## Detailed topic and subtopic checklist
-- [ ] Why content-only self-attention lacks sequence order
-- [ ] Constant and one-hot positional representations
-- [ ] Learned positional embeddings
-- [ ] Sinusoidal encoding and frequency interpretation
-- [ ] Relative positions: Transformer-XL and Shaw
-- [ ] T5 relative position bias
-- [ ] DeBERTa disentangled attention
-- [ ] RoPE
-- [ ] ALiBi
-- [ ] Context length and position extrapolation
+- Why content-only self-attention lacks sequence order
+- Constant and one-hot positional representations
+- Learned positional embeddings
+- Sinusoidal encoding and frequency interpretation
+- Relative positions: Transformer-XL and Shaw
+- T5 relative position bias
+- DeBERTa disentangled attention
+- RoPE
+- ALiBi
+- Context length and position extrapolation
 
 ## Mathematical study requirements
 For every central equation:
@@ -54,11 +54,11 @@ Long-context scaling and position extrapolation research.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

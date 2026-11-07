@@ -12,18 +12,18 @@ Build a principled understanding of generative adversarial networks and variants
 - Describe mode collapse and Wasserstein motivation.
 
 ## Detailed topic and subtopic checklist
-- [ ] Generator and discriminator/critic
-- [ ] Minimax objective and alternating updates
-- [ ] Non-saturating generator objective
-- [ ] Optimal discriminator and density-ratio intuition
-- [ ] JS/KL divergence connections
-- [ ] Vanishing gradients and instability
-- [ ] DC-GAN: convolution, transposed convolution and normalization
-- [ ] ReLU, LeakyReLU and Tanh
-- [ ] Mode collapse and non-convergence
-- [ ] Minibatch discrimination and Unrolled GAN
-- [ ] Wasserstein objective and gradient penalty
-- [ ] Conditional GAN and label-conditioned generation
+- Generator and discriminator/critic
+- Minimax objective and alternating updates
+- Non-saturating generator objective
+- Optimal discriminator and density-ratio intuition
+- JS/KL divergence connections
+- Vanishing gradients and instability
+- DC-GAN: convolution, transposed convolution and normalization
+- ReLU, LeakyReLU and Tanh
+- Mode collapse and non-convergence
+- Minibatch discrimination and Unrolled GAN
+- Wasserstein objective and gradient penalty
+- Conditional GAN and label-conditioned generation
 
 ## Mathematical study requirements
 For every central equation:
@@ -56,11 +56,11 @@ Spectral normalization, StyleGAN and generative-model comparisons.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

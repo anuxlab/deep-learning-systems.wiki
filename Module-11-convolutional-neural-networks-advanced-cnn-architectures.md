@@ -12,19 +12,19 @@ Build a principled understanding of convolutional neural networks and advanced c
 - Compare plain and residual networks.
 
 ## Detailed topic and subtopic checklist
-- [ ] Fully connected versus convolutional models
-- [ ] Image grids, channels, filters and feature maps
-- [ ] 1D, 2D and 3D convolution
-- [ ] Kernel size, stride, padding, dilation and output sizes
-- [ ] Receptive field and parameter count
-- [ ] Max/average pooling and downsampling
-- [ ] Flattening and classification heads
-- [ ] Convolution backprop and shared-filter gradient accumulation
-- [ ] Locality, weight sharing and translation equivariance
-- [ ] LeNet-5, AlexNet, VGG, Inception, ResNet, DenseNet and EfficientNet
-- [ ] Depthwise separable convolution, MobileNet, ShuffleNet and ConvNeXt
-- [ ] 1D signals and 3D video/volumetric data
-- [ ] MNIST, CIFAR-10/100, ImageNet, COCO and PASCAL VOC
+- Fully connected versus convolutional models
+- Image grids, channels, filters and feature maps
+- 1D, 2D and 3D convolution
+- Kernel size, stride, padding, dilation and output sizes
+- Receptive field and parameter count
+- Max/average pooling and downsampling
+- Flattening and classification heads
+- Convolution backprop and shared-filter gradient accumulation
+- Locality, weight sharing and translation equivariance
+- LeNet-5, AlexNet, VGG, Inception, ResNet, DenseNet and EfficientNet
+- Depthwise separable convolution, MobileNet, ShuffleNet and ConvNeXt
+- 1D signals and 3D video/volumetric data
+- MNIST, CIFAR-10/100, ImageNet, COCO and PASCAL VOC
 
 ## Mathematical study requirements
 For every central equation:
@@ -57,11 +57,11 @@ Detection/segmentation backbones, deformable convolution and vision foundation m
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

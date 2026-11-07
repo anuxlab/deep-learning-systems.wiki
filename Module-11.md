@@ -1,158 +1,126 @@
 # Module 11: Convolutional Neural Networks and Advanced CNN Architectures
 
-**Level:** Intermediate  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Core Neural Network Architectures  
+**Study level:** Intermediate  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+CNNs exploit spatial locality and weight sharing. A filter detects local patterns and reuses parameters across spatial positions.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-Convolutional networks exploit local connectivity and shared filters to process grid-structured data such as images. Convolution produces feature maps; stacking layers builds increasingly broad receptive fields and hierarchical features.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Learn convolution indexing, channels, padding, stride and output dimensions. Calculate receptive fields and pooling effects. Then compare LeNet, AlexNet, VGG, Inception, ResNet, DenseNet and EfficientNet, focusing on their architectural motivations.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Modules 01, 05–10.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Calculate output shapes and parameter counts.
-- Explain receptive field and weight sharing.
-- Compare plain and residual networks.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+A convolution combines a local spatial patch across input channels. Many libraries implement cross-correlation but call it convolution. Padding controls border handling; stride changes resolution; dilation expands receptive field. Pooling or strided convolution downsamples. Weight sharing reduces parameters and gives translation equivariance away from boundaries, not full translation invariance. The receptive field is the input region influencing an output. LeNet, AlexNet, VGG, Inception, ResNet, DenseNet and EfficientNet illustrate architectural progress in depth, parallel branches, skip connections, dense connectivity and scaling.
 
-Modules 01, 05–10 provide the tensor, activation, training and regularization foundations used by CNNs.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-01|Module 01: Tensor Mathematics]]
-- [[Module-05|Module 05: Activation Functions]]
-- [[Module-07|Module 07: Backpropagation]]
-- [[Module-09|Module 09: Normalization]]
-- [[Module-10|Module 10: Regularization]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-12|Module 12: Recurrent Neural Networks]]
-- [[Module-14|Module 14: Transformers and Vision Models]]
-- [[Module-21|Module 21: Graph Neural Networks]]
-
-## Navigation
-- [[Module-11-Lesson-Map|Lesson Map]]
-- [[Module-11-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-11-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-11-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-11-Research-Extensions|Research Extensions]]
-- [[Module-11-convolutional-neural-networks-advanced-cnn-architectures|Master curriculum module specification]]
-
-## Topic-wise lessons
-1. [[Module-11-Lesson-01|Fully connected versus convolutional models]]
-2. [[Module-11-Lesson-02|Image grids, channels, filters and feature maps]]
-3. [[Module-11-Lesson-03|1D, 2D and 3D convolution]]
-4. [[Module-11-Lesson-04|Kernel size, stride, padding, dilation and output sizes]]
-5. [[Module-11-Lesson-05|Receptive field and parameter count]]
-6. [[Module-11-Lesson-06|Max/average pooling and downsampling]]
-7. [[Module-11-Lesson-07|Flattening and classification heads]]
-8. [[Module-11-Lesson-08|Convolution backprop and shared-filter gradient accumulation]]
-9. [[Module-11-Lesson-09|Locality, weight sharing and translation equivariance]]
-10. [[Module-11-Lesson-10|LeNet-5, AlexNet, VGG, Inception, ResNet, DenseNet and EfficientNet]]
-11. [[Module-11-Lesson-11|Depthwise separable convolution, MobileNet, ShuffleNet and ConvNeXt]]
-12. [[Module-11-Lesson-12|1D signals and 3D video/volumetric data]]
-13. [[Module-11-Lesson-13|MNIST, CIFAR-10/100, ImageNet, COCO and PASCAL VOC]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Independent deep-dive
-
-- [[Module-11A-CNN-Architecture-Families|CNN Architecture Families]]
-
-## Technical chapter
-
-### 1. Why this area matters
-
-CNNs exploit local connectivity and shared filters. Convolution layers learn spatial feature detectors; pooling or strided operations reduce resolution; deeper layers combine local patterns into larger receptive fields. Architectures such as LeNet, AlexNet, VGG, Inception, ResNet, DenseNet and EfficientNet make different trade-offs in depth, width, connectivity and compute.
-
-### 2. Core mathematical formulation
-
-For a 2-D convolution with input channels C_in and output channels C_out:
 $$
-Y_{n,o,i,j}=\sum_{c=1}^{C_{in}}\sum_{u,v}
-W_{o,c,u,v}X_{n,c,i+u,j+v}.
+H_{\mathrm{out}}=\left\lfloor\frac{H+2P-D(k-1)-1}{S}+1\right\rfloor
 $$
 
-Output height:
-$$
-H_{out}=\left\lfloor\frac{H+2P-D(K-1)-1}{S}\right\rfloor+1.
-$$
+`H_out=floor((H+2P−D(k−1)−1)/S+1)`. Parameters=`C_out(C_in·k_H·k_W+1)` including bias.
 
-A residual block computes $y=F(x)+x$ (or a projection when shapes differ).
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-### 3. Worked reasoning example
+## 6. Worked numerical reasoning
 
-For input height 32, kernel 3, padding 1, stride 1 and dilation 1, output height is 32. With stride 2, it becomes 16. Always compute spatial dimensions before implementing a stack.
+For 32×32 input, 3×3 kernel, stride 1 and padding 1, output remains 32×32. With 3 input and 16 output channels, parameters are 16(3×3×3+1)=448.
 
-### 4. Conceptual flow
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
-flowchart LR
-  A[Image tensor] --> B[Convolution + activation]
-  B --> C[Pooling or strided convolution]
-  C --> D[Deeper feature maps]
-  D --> E[Global pooling / classifier]
-  E --> F[Class scores]
+flowchart TD
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Implement a small convolution manually for a tiny array, then compare with `torch.nn.Conv2d`. Verify padding, stride, channel order and parameter count. Use hooks to inspect intermediate feature-map shapes.
+Implement one cross-correlation output by hand and compare with a framework. Print shapes after each block. Compare parameter counts with a dense layer and train a small CNN on MNIST or CIFAR.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-Convolution libraries often implement cross-correlation rather than mathematically flipped convolution. Padding conventions differ. Pooling is not equivalent to convolution. Translation equivariance is not full translation invariance.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-11-Implementation-Roadmap) for a module-specific progression.
 
-Study depthwise separable convolution, grouped convolution, feature pyramids, ConvNeXt, vision transformers and neural architecture scaling.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+Padding and stride alter output size. A CNN is not automatically translation invariant. Flattening too early destroys spatial structure and may greatly increase parameters.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study depthwise/grouped/dilated/deformable convolution, feature pyramids, modern ConvNets and residual design.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-11-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-11-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-11-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-11-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 16: Autoencoders and Representation Learning](Module-16) — see how this concept is used in a later architecture or research setting.
+- [Module 17: Self-Supervised, Contrastive and Metric Learning](Module-17) — see how this concept is used in a later architecture or research setting.
+- [Module 22: Transfer Learning, Domain Adaptation and Foundation Models](Module-22) — see how this concept is used in a later architecture or research setting.
+- [Module 24: Evaluation, Explainability, Robustness and Efficient Deep Learning](Module-24) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- LeCun, Y., et al. (1998). Gradient-based learning applied to document recognition. *Proceedings of the IEEE*, 86(11), 2278–2324.
+- Krizhevsky, A., Sutskever, I., & Hinton, G. (2012). ImageNet classification with deep convolutional neural networks. NeurIPS.
+- He, K., et al. (2016). Deep residual learning for image recognition. CVPR.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-11-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

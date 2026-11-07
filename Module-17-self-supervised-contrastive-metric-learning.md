@@ -12,15 +12,15 @@ Build a principled understanding of self-supervised, contrastive and metric lear
 - Explain positives, negatives and temperature.
 
 ## Detailed topic and subtopic checklist
-- [ ] Supervised, unsupervised and self-supervised distinctions
-- [ ] Pretext tasks and proxy objectives
-- [ ] Positive/negative pairs and similarity functions
-- [ ] Embedding normalization and temperature
-- [ ] Contrastive loss and InfoNCE
-- [ ] Siamese/twin-tower networks
-- [ ] Triplet loss, anchor/positive/negative and margin
-- [ ] SimCLR and MoCo mechanisms
-- [ ] Linear-probe and kNN-probe evaluation
+- Supervised, unsupervised and self-supervised distinctions
+- Pretext tasks and proxy objectives
+- Positive/negative pairs and similarity functions
+- Embedding normalization and temperature
+- Contrastive loss and InfoNCE
+- Siamese/twin-tower networks
+- Triplet loss, anchor/positive/negative and margin
+- SimCLR and MoCo mechanisms
+- Linear-probe and kNN-probe evaluation
 
 ## Mathematical study requirements
 For every central equation:
@@ -53,11 +53,11 @@ BYOL, DINO, masked prediction and multimodal contrastive learning.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

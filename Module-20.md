@@ -1,165 +1,124 @@
-# Module 20: Diffusion Models and DDPM
+# Module 20: Diffusion Models and Denoising Diffusion Probabilistic Models
 
-**Level:** Advanced  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Representation and Generative Learning  
+**Study level:** Advanced  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+Diffusion models learn to reverse gradual Gaussian corruption. Training predicts noise or another parameterization at sampled timesteps.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-Diffusion models learn to reverse a gradual corruption process. A forward Markov chain adds noise to data; a neural denoiser learns to predict noise or another parameterization at different timesteps. Sampling iteratively transforms noise into a structured sample.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Study the forward transition and closed-form noisy sample, then derive the reverse denoising objective. Understand beta schedules, timestep embeddings and U-Net conditioning. Separate training-time noising from inference-time sampling.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Modules 02, 03, 07, 09, 11 and 14.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Derive the forward marginal.
-- Explain noise prediction objective.
-- Distinguish training noising from reverse sampling.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+The forward process adds Gaussian noise with schedule β_t; α_t=1−β_t and α-bar is the cumulative product. A closed-form marginal permits sampling x_t directly from x_0. The reverse model learns to denoise one step at a time and is conditioned on timestep embeddings. A common U-Net has down/up paths, skip connections and attention at selected resolutions. Linear and cosine schedules distribute corruption differently. EMA can stabilize sampling. DDPM sampling is stochastic; DDIM and related methods can reduce steps. Latent diffusion performs the process in a compressed representation.
 
-Modules 02, 03, 06–09 provide the calculus, Gaussian probability, noise-prediction objective and U-Net training foundations.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-02|Module 02: Calculus]]
-- [[Module-03|Module 03: Probability Distributions]]
-- [[Module-06|Module 06: Loss Functions]]
-- [[Module-07|Module 07: Backpropagation]]
-- [[Module-09|Module 09: Normalization]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-18|Module 18: Variational Autoencoders]]
-- [[Module-19|Module 19: Generative Adversarial Networks]]
-- [[Module-23|Module 23: Multimodal Learning]]
-
-## Navigation
-- [[Module-20-Lesson-Map|Lesson Map]]
-- [[Module-20-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-20-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-20-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-20-Research-Extensions|Research Extensions]]
-- [[Module-20-diffusion-models-ddpm|Master curriculum module specification]]
-
-## Topic-wise lessons
-1. [[Module-20-Lesson-01|Generative modelling and denoising viewpoint]]
-2. [[Module-20-Lesson-02|Forward noising Markov chain]]
-3. [[Module-20-Lesson-03|Gaussian transition kernels]]
-4. [[Module-20-Lesson-04|Variance-preserving process and beta schedule]]
-5. [[Module-20-Lesson-05|Alpha and cumulative alpha products]]
-6. [[Module-20-Lesson-06|Closed-form q(x_t|x_0) and reparameterization]]
-7. [[Module-20-Lesson-07|Linear and cosine schedules]]
-8. [[Module-20-Lesson-08|Reverse Gaussian transitions]]
-9. [[Module-20-Lesson-09|Noise prediction epsilon_theta and MSE objective]]
-10. [[Module-20-Lesson-10|Training versus sampling algorithms]]
-11. [[Module-20-Lesson-11|Timestep embeddings and time-conditioned U-Net]]
-12. [[Module-20-Lesson-12|Skip connections and low-resolution attention]]
-13. [[Module-20-Lesson-13|EMA and applications]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Focused process reference
-
-- [[Module-20A-Diffusion-Forward-and-Reverse-Processes|20A — Diffusion: Forward Noising and Reverse Denoising]]
-
-## Technical chapter
-
-### 1. Why this area matters
-
-Diffusion models define a forward process that gradually corrupts data with noise and learn a reverse process that denoises. DDPM training can be reduced to predicting the noise added at a randomly selected timestep. Sampling iteratively applies learned reverse transitions.
-
-### 2. Core mathematical formulation
-
-Let $\alpha_t=1-\beta_t$ and $\bar\alpha_t=\prod_{s=1}^{t}\alpha_s$. The forward marginal is
 $$
-q(x_t\mid x_0)=
-\mathcal N(\sqrt{\bar\alpha_t}x_0,(1-\bar\alpha_t)I),
-$$
-or
-$$
-x_t=\sqrt{\bar\alpha_t}x_0+
-\sqrt{1-\bar\alpha_t}\epsilon,\quad \epsilon\sim\mathcal N(0,I).
+x_t=\sqrt{\bar{\alpha}_t}x_0+\sqrt{1-\bar{\alpha}_t}\epsilon,\qquad \epsilon\sim\mathcal{N}(0,I)
 $$
 
-Noise-prediction objective:
-$$
-L_{simple}=\mathbb E_{x_0,t,\epsilon}
-\left[\|\epsilon-\epsilon_\theta(x_t,t)\|_2^2\right].
-$$
+`q(x_t|x_0)=N(√ᾱ_t x_0,(1−ᾱ_t)I)`, so `x_t=√ᾱ_t x_0+√(1−ᾱ_t)ε`. Noise objective `E[||ε−εθ(x_t,t)||²]`.
 
-### 3. Worked reasoning example
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-Given x0=0.8, alpha_bar=0.396 and epsilon=-0.5, x_t=sqrt(0.396)*0.8+sqrt(0.604)*(-0.5) approximately 0.115. If the model predicts -0.3, squared noise-prediction error is (-0.5+0.3)^2=0.04.
+## 6. Worked numerical reasoning
 
-### 4. Conceptual flow
+If α-bar at t is 0.25, x_t=0.5x_0+√0.75 ε. Signal amplitude is halved while noise standard deviation is about 0.866 per normalized coordinate.
+
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
 flowchart TD
-  A[Clean sample x0] --> B[Forward noising q]
-  B --> C[Noisy sample xt]
-  C --> D[Noise predictor epsilon-theta]
-  E[Timestep t] --> D
-  D --> F[Compare predicted and true noise]
-  F --> G[Update denoiser]
-  H[Random Gaussian xT] --> I[Reverse sampling]
-  I --> J[Generated sample x0]
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Implement the forward marginal first and verify empirical mean/variance across timesteps. Then train a timestep-conditioned denoiser and implement reverse sampling with a fixed noise schedule.
+First visualize forward corruption across timesteps. Then train a small time-conditioned U-Net. Track held-out noise-prediction loss, save EMA checkpoints and use a consistent schedule at sampling.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-Training and sampling are different algorithms. The network receives noisy samples and timestep, not the original clean sample at inference. Schedule conventions and variance parameterizations differ between implementations.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-20-Implementation-Roadmap) for a module-specific progression.
 
-Study improved DDPM, DDIM, score matching, classifier-free guidance, latent diffusion, consistency models and accelerated samplers.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+Do not confuse β_t, α_t and α-bar. Forward process is fixed; reverse model is approximate. Low noise loss alone does not prove perceptual quality. Sampling quality depends on schedule, steps and guidance.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study DDIM, score SDEs, classifier-free guidance, latent diffusion, consistency models, flow matching and rectified flows.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-20-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-20-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-20-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-20-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
+- [Module 24: Evaluation, Explainability, Robustness and Efficient Deep Learning](Module-24) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.
+- Song, Y., et al. (2021). Score-based generative modeling through stochastic differential equations. ICLR.
+- Rombach, R., et al. (2022). High-resolution image synthesis with latent diffusion models. CVPR.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-20-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

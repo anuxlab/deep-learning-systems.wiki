@@ -1,154 +1,125 @@
 # Module 17: Self-Supervised, Contrastive and Metric Learning
 
-**Level:** Advanced  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Representation and Generative Learning  
+**Study level:** Advanced  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+Self-supervised learning derives training signals from data structure; contrastive and metric objectives shape representation geometry.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-Self-supervised learning creates supervisory signals from the data itself, reducing dependence on manual labels. Contrastive objectives shape an embedding space by bringing related views together and separating unrelated examples. Sampling strategy and augmentation strongly affect what is learned.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Define positive and negative pairs, similarity functions and temperature-scaled objectives. Compare contrastive and triplet losses, inspect batch composition, and discuss false negatives and representation collapse. Evaluate embeddings with retrieval or linear-probe tasks.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Modules 03, 06, 07, 10 and 14.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Explain self-generated supervision.
-- Derive a contrastive objective.
-- Explain positives, negatives and temperature.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+Positive pairs may be two augmentations of one example; other examples provide negatives. InfoNCE compares positive similarity against a denominator of alternatives. Temperature controls distribution sharpness. Triplet loss uses anchor, positive and negative examples with a margin. False negatives occur when semantically similar examples are treated as negatives. Augmentation policy defines which transformations the representation is encouraged to ignore. Evaluate representations using linear probes, retrieval, clustering and fine-tuning.
 
-Modules 03, 06, 10 and 16 provide information theory, objectives, regularization and representation-learning foundations.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-03|Module 03: Information Theory]]
-- [[Module-06|Module 06: Loss Functions]]
-- [[Module-10|Module 10: Regularization]]
-- [[Module-16|Module 16: Autoencoders]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-22|Module 22: Transfer Learning]]
-- [[Module-23|Module 23: Foundation Models and LLMs]]
-- [[Module-24|Module 24: Evaluation]]
-
-## Navigation
-- [[Module-17-Lesson-Map|Lesson Map]]
-- [[Module-17-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-17-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-17-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-17-Research-Extensions|Research Extensions]]
-- [[Module-17-self-supervised-contrastive-metric-learning|Master curriculum module specification]]
-
-## Topic-wise lessons
-1. [[Module-17-Lesson-01|Supervised, unsupervised and self-supervised distinctions]]
-2. [[Module-17-Lesson-02|Pretext tasks and proxy objectives]]
-3. [[Module-17-Lesson-03|Positive/negative pairs and similarity functions]]
-4. [[Module-17-Lesson-04|Embedding normalization and temperature]]
-5. [[Module-17-Lesson-05|Contrastive loss and InfoNCE]]
-6. [[Module-17-Lesson-06|Siamese/twin-tower networks]]
-7. [[Module-17-Lesson-07|Triplet loss, anchor/positive/negative and margin]]
-8. [[Module-17-Lesson-08|SimCLR and MoCo mechanisms]]
-9. [[Module-17-Lesson-09|Linear-probe and kNN-probe evaluation]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Focused learning reference
-
-- [[Module-17A-Contrastive-and-Metric-Learning|17A — Contrastive Learning and Metric Learning Objectives]]
-
-## Technical chapter
-
-### 1. Why this area matters
-
-Self-supervised learning creates training targets from the data itself. Contrastive learning pulls representations of related views together and separates unrelated examples; metric learning shapes distances to support retrieval, clustering or verification.
-
-### 2. Core mathematical formulation
-
-A common InfoNCE loss for anchor i and positive j is
 $$
-L_i=-\log
-\frac{\exp(\operatorname{sim}(z_i,z_j)/\tau)}
-{\sum_{k\ne i}\exp(\operatorname{sim}(z_i,z_k)/\tau)}.
+\mathcal{L}_{i}=-\log\frac{\exp(\operatorname{sim}(z_i,z_i^+)/\tau)}{\sum_j\exp(\operatorname{sim}(z_i,z_j)/\tau)}
 $$
 
-Triplet loss:
-$$
-L=\max(0,d(a,p)-d(a,n)+m).
-$$
+`L_i=−log[exp(sim(z_i,z_i⁺)/τ)/Σ_j exp(sim(z_i,z_j)/τ)]`. Triplet loss=`max(0,d(a,p)−d(a,n)+m)`.
 
-### 3. Worked reasoning example
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-A positive pair should have higher similarity than negatives by a margin controlled by temperature tau. Lower tau sharpens the softmax distribution and increases sensitivity to hard negatives.
+## 6. Worked numerical reasoning
 
-### 4. Conceptual flow
+If an anchor's positive similarity is 0.8 and negatives are 0.2 and 0.1 at τ=0.1, the positive logit dominates. Lower temperature sharpens the distribution and emphasizes hard comparisons.
+
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
 flowchart TD
-  A[Unlabelled example] --> B[Augmentation view 1]
-  A --> C[Augmentation view 2]
-  B --> D[Shared encoder]
-  C --> D
-  D --> E[Projection head]
-  E --> F[Contrastive objective]
-  F --> G[Transfer representation]
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Create two stochastic views per image, normalize embeddings, compute pairwise similarities and implement InfoNCE. Check that positive indices and negative masks are correct.
+Create two independent views per image, normalize embeddings, compute pairwise similarity and verify positive indices. Evaluate frozen features with a linear probe and nearest-neighbour retrieval.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-False negatives can push semantically similar examples apart. Augmentation choice defines what invariances the representation learns. Large batches change the negative set and can affect comparisons.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-17-Implementation-Roadmap) for a module-specific progression.
 
-Study SimCLR, MoCo, BYOL, SimSiam, DINO, masked prediction, hard-negative mining and supervised contrastive learning.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+Exclude self-similarity from the denominator where appropriate. False negatives and batch size affect training. Augmentations may erase task-relevant information.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study SimCLR, MoCo, BYOL, SimSiam, DINO, masked autoencoding and CLIP-style image-text learning.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-17-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-17-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-17-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-17-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 22: Transfer Learning, Domain Adaptation and Foundation Models](Module-22) — see how this concept is used in a later architecture or research setting.
+- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
+- [Module 24: Evaluation, Explainability, Robustness and Efficient Deep Learning](Module-24) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Chen, T., et al. (2020). A simple framework for contrastive learning of visual representations. ICML.
+- He, K., et al. (2020). Momentum contrast for unsupervised visual representation learning. CVPR.
+- Grill, J.-B., et al. (2020). Bootstrap your own latent: a new approach to self-supervised learning. NeurIPS.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-17-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

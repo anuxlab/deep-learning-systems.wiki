@@ -12,17 +12,17 @@ Build a principled understanding of graph neural networks and graph convolutiona
 - Derive normalized GCN propagation.
 
 ## Detailed topic and subtopic checklist
-- [ ] Nodes, edges, directed/undirected and weighted graphs
-- [ ] Adjacency, degree and node features
-- [ ] Node-, edge- and graph-level tasks
-- [ ] Permutation invariance/equivariance
-- [ ] Limitations of flattening graph structure
-- [ ] Message passing: message, aggregation and update
-- [ ] Sum, mean and max aggregation
-- [ ] K-hop neighbourhood
-- [ ] Basic GNN layer
-- [ ] GCN self-loops and degree normalization
-- [ ] Numerical GCN example and applications
+- Nodes, edges, directed/undirected and weighted graphs
+- Adjacency, degree and node features
+- Node-, edge- and graph-level tasks
+- Permutation invariance/equivariance
+- Limitations of flattening graph structure
+- Message passing: message, aggregation and update
+- Sum, mean and max aggregation
+- K-hop neighbourhood
+- Basic GNN layer
+- GCN self-loops and degree normalization
+- Numerical GCN example and applications
 
 ## Mathematical study requirements
 For every central equation:
@@ -55,11 +55,11 @@ GraphSAGE, GAT, GIN, temporal GNNs and graph transformers.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

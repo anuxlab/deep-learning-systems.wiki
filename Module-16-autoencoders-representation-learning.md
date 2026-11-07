@@ -12,16 +12,16 @@ Build a principled understanding of autoencoders and representation learning thr
 - Explain why low reconstruction error need not imply useful features.
 
 ## Detailed topic and subtopic checklist
-- [ ] Encoder, latent representation and decoder
-- [ ] Undercomplete and overcomplete autoencoders
-- [ ] MSE and BCE reconstruction losses
-- [ ] Bottleneck dimension and capacity
-- [ ] L2 regularization and tied weights
-- [ ] Denoising autoencoders
-- [ ] Gaussian and salt-and-pepper corruption
-- [ ] Sparse autoencoders and average activation
-- [ ] Target sparsity and KL penalty
-- [ ] Reconstruction quality versus semantic usefulness
+- Encoder, latent representation and decoder
+- Undercomplete and overcomplete autoencoders
+- MSE and BCE reconstruction losses
+- Bottleneck dimension and capacity
+- L2 regularization and tied weights
+- Denoising autoencoders
+- Gaussian and salt-and-pepper corruption
+- Sparse autoencoders and average activation
+- Target sparsity and KL penalty
+- Reconstruction quality versus semantic usefulness
 
 ## Mathematical study requirements
 For every central equation:
@@ -54,11 +54,11 @@ Contractive AE, VQ-VAE and masked autoencoders.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

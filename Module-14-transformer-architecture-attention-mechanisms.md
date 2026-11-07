@@ -12,17 +12,17 @@ Build a principled understanding of transformer architecture and attention mecha
 - Explain masks, residuals and feed-forward layers.
 
 ## Detailed topic and subtopic checklist
-- [ ] Tokenization overview and embeddings
-- [ ] Queries, keys and values
-- [ ] Scaled dot-product self-attention
-- [ ] Attention scores and softmax
-- [ ] Permutation equivariance without positional information
-- [ ] Causal and padding masks
-- [ ] Multi-head attention: split, parallel heads, concatenate, output projection
-- [ ] Position-wise feed-forward network
-- [ ] Residual connections and normalization
-- [ ] Encoder/decoder blocks and cross-attention
-- [ ] Autoregressive versus bidirectional patterns
+- Tokenization overview and embeddings
+- Queries, keys and values
+- Scaled dot-product self-attention
+- Attention scores and softmax
+- Permutation equivariance without positional information
+- Causal and padding masks
+- Multi-head attention: split, parallel heads, concatenate, output projection
+- Position-wise feed-forward network
+- Residual connections and normalization
+- Encoder/decoder blocks and cross-attention
+- Autoregressive versus bidirectional patterns
 
 ## Mathematical study requirements
 For every central equation:
@@ -55,11 +55,11 @@ Pre/post-norm, KV cache, sparse attention and FlashAttention.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

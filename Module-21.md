@@ -1,166 +1,125 @@
 # Module 21: Graph Neural Networks and Graph Convolutional Networks
 
-**Level:** Advanced  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Specialized and Modern Deep Learning  
+**Study level:** Advanced  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+GNNs model relational data where examples are nodes, edges or whole graphs. Message passing aggregates information from neighbours.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-Graphs represent entities and relationships without requiring a regular grid. A graph neural network updates node representations by collecting and aggregating information from neighbours. Graph convolution is one important family, with normalization choices that control how messages are combined.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Review adjacency matrices, degree and node features. Define message, aggregation and update functions, then derive a simple GCN layer. Explore node, edge and graph-level tasks, permutation equivariance and oversmoothing.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Modules 01–03, 06–09 and basic graph theory.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Explain graph permutation equivariance.
-- Write message-passing update.
-- Derive normalized GCN propagation.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+A graph G=(V,E) has nodes, edges and optional features. Tasks include node classification, link prediction and graph classification. Graphs have no canonical node order. A message-passing layer forms neighbour messages, aggregates with a permutation-invariant function such as sum/mean/max, then updates node state. A k-layer model receives information from at most k-hop neighbourhoods. GCN adds self-loops and degree normalization. Deep message passing can oversmooth node representations.
 
-Modules 01–03 and 06–08 provide tensor operations, graph-related linear algebra, learning objectives and optimization foundations.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-01|Module 01: Linear Algebra and Tensor Operations]]
-- [[Module-03|Module 03: Probability and Statistics]]
-- [[Module-06|Module 06: Loss Functions]]
-- [[Module-07|Module 07: Backpropagation]]
-- [[Module-08|Module 08: Optimization]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-17|Module 17: Representation Learning]]
-- [[Module-22|Module 22: Transfer Learning]]
-- [[Module-23|Module 23: Graph-Based Multimodal Applications]]
-
-## Navigation
-- [[Module-21-Lesson-Map|Lesson Map]]
-- [[Module-21-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-21-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-21-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-21-Research-Extensions|Research Extensions]]
-- [[Module-21-graph-neural-networks-graph-convolutional-networks|Master curriculum module specification]]
-
-## Topic-wise lessons
-1. [[Module-21-Lesson-01|Nodes, edges, directed/undirected and weighted graphs]]
-2. [[Module-21-Lesson-02|Adjacency, degree and node features]]
-3. [[Module-21-Lesson-03|Node-, edge- and graph-level tasks]]
-4. [[Module-21-Lesson-04|Permutation invariance/equivariance]]
-5. [[Module-21-Lesson-05|Limitations of flattening graph structure]]
-6. [[Module-21-Lesson-06|Message passing: message, aggregation and update]]
-7. [[Module-21-Lesson-07|Sum, mean and max aggregation]]
-8. [[Module-21-Lesson-08|K-hop neighbourhood]]
-9. [[Module-21-Lesson-09|Basic GNN layer]]
-10. [[Module-21-Lesson-10|GCN self-loops and degree normalization]]
-11. [[Module-21-Lesson-11|Numerical GCN example and applications]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Focused subtopics
-
-This subject is intentionally split into independent learning units because graph representation, message passing, GCN mathematics and advanced graph tasks require different prerequisites and evaluation methods.
-
-- [[Module-21A-Graph-Foundations|21A — Graph Foundations: Data Models, Matrices and Learning Tasks]]
-- [[Module-21B-Message-Passing-and-GCN|21B — Message Passing and Graph Convolutional Networks]]
-- [[Module-21C-Advanced-GNNs-and-Graph-Tasks|21C — Advanced GNNs, Graph Tasks and Limitations]]
-
-## Technical chapter
-
-### 1. Why this area matters
-
-A graph is a set of nodes and edges, often represented by an adjacency matrix A and node-feature matrix X. GNNs learn node representations by repeatedly aggregating information from neighbours. Graph-level and edge-level tasks require different readout or prediction heads.
-
-### 2. Core mathematical formulation
-
-A common GCN layer is
 $$
-H^{(l+1)}=\sigma\left(
-\tilde D^{-1/2}\tilde A\tilde D^{-1/2}
-H^{(l)}W^{(l)}
-\right),
-$$
-where $\tilde A=A+I$ adds self-loops and $\tilde D_{ii}=\sum_j\tilde A_{ij}$.
-
-A message-passing layer has the general form
-$$
-m_v^{(l)}=\operatorname{AGG}_{u\in\mathcal N(v)}
-\phi(h_v^{(l)},h_u^{(l)},e_{uv}),
-\quad
-h_v^{(l+1)}=\psi(h_v^{(l)},m_v^{(l)}).
+H^{(l+1)}=\sigma(\widetilde{D}^{-1/2}\widetilde{A}\widetilde{D}^{-1/2}H^{(l)}W^{(l)})
 $$
 
-### 3. Worked reasoning example
+`Ã=A+I`, `D̃_ii=Σ_j Ã_ij`; GCN `H^(l+1)=σ(D̃^(−1/2)ÃD̃^(−1/2)H^lW^l)`.
 
-For an undirected three-node path, the middle node has degree 2 and each endpoint degree 1. Adding self-loops gives degrees 2, 3 and 2. Normalization prevents high-degree nodes from dominating solely because they have many neighbours.
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-### 4. Conceptual flow
+## 6. Worked numerical reasoning
+
+If two neighbours have scalar features 2 and 4, mean aggregation gives 3 and sum gives 6. They encode different degree sensitivity. Self-loops allow a node's own feature to contribute.
+
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
 flowchart TD
-  A[Graph: nodes, edges, features] --> B[Neighbourhood aggregation]
-  B --> C[Node representation update]
-  C --> D[Repeat K layers]
-  D --> E{Prediction task}
-  E --> F[Node classification]
-  E --> G[Link prediction]
-  E --> H[Graph classification]
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Start with a tiny graph and compute the normalized adjacency by hand. Compare a NumPy GCN forward pass with PyTorch Geometric or DGL. Test permutation equivariance by reordering nodes and consistently reordering A and X.
+Compute normalized adjacency for a three-node graph by hand. Test permutation equivariance by relabeling nodes. Use graph-level splits where shared nodes could leak across train/test.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-A GNN is not simply an MLP over node features; topology changes message flow. Oversmoothing can make node embeddings indistinguishable with depth. Oversquashing compresses information from large receptive fields. The adjacency convention (row/column source) must be explicit.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-21-Implementation-Roadmap) for a module-specific progression.
 
-Study GraphSAGE, GAT, GIN, heterogeneous graphs, temporal graphs, positional/structural encodings, graph transformers and expressivity limits.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+Random node splits can leak graph structure. Self-loop and normalization conventions matter. Message passing has expressivity limits and can oversmooth or oversquash information.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study GraphSAGE, GAT, GIN, heterogeneous and temporal GNNs, graph transformers and structural encodings.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-21-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-21-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-21-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-21-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 22: Transfer Learning, Domain Adaptation and Foundation Models](Module-22) — see how this concept is used in a later architecture or research setting.
+- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
+- [Module 24: Evaluation, Explainability, Robustness and Efficient Deep Learning](Module-24) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Kipf, T. N., & Welling, M. (2017). Semi-supervised classification with graph convolutional networks. ICLR.
+- Gilmer, J., et al. (2017). Neural message passing for quantum chemistry. ICML.
+- Xu, K., et al. (2019). How powerful are graph neural networks? ICLR.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-21-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

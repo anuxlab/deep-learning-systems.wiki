@@ -12,15 +12,15 @@ Build a principled understanding of transfer learning, domain adaptation and fou
 - Explain catastrophic forgetting.
 
 ## Detailed topic and subtopic checklist
-- [ ] Pretraining and downstream adaptation
-- [ ] Feature extraction versus fine-tuning
-- [ ] Frozen layers and gradual unfreezing
-- [ ] Domain shift and source/target distributions
-- [ ] Catastrophic forgetting
-- [ ] Linear probing and few-shot evaluation
-- [ ] Foundation model concept and broad pretraining
-- [ ] Adapters, LoRA and QLoRA
-- [ ] Data, compute and evaluation considerations
+- Pretraining and downstream adaptation
+- Feature extraction versus fine-tuning
+- Frozen layers and gradual unfreezing
+- Domain shift and source/target distributions
+- Catastrophic forgetting
+- Linear probing and few-shot evaluation
+- Foundation model concept and broad pretraining
+- Adapters, LoRA and QLoRA
+- Data, compute and evaluation considerations
 
 ## Mathematical study requirements
 For every central equation:
@@ -53,11 +53,11 @@ Continual learning, test-time adaptation and model merging.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

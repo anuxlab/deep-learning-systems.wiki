@@ -1,146 +1,123 @@
 # Module 13: Sequence-to-Sequence Learning and Attention Mechanisms
 
-**Level:** Intermediate–Advanced  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Core Neural Network Architectures  
+**Study level:** Intermediate  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+Encoder–decoder models map one sequence to another; attention removes the fixed-vector bottleneck by allowing access to different encoder states at each output step.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-Sequence-to-sequence models map an input sequence to an output sequence, often of a different length. Encoder-decoder models provide a general framework for translation and captioning. Attention allows a decoder to select relevant encoder information at each output step.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Understand encoder states, decoder states and teacher forcing. Identify the information bottleneck in a fixed context vector. Derive attention scores, normalized weights and context vectors, and inspect how attention changes the information path.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Modules 07 and 12; probability from Module 03.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Explain the fixed-context bottleneck.
-- Calculate attention weights and context.
-- Explain content-dependent alignment.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+The encoder creates source representations; the decoder generates target tokens autoregressively. Early models compressed the source into a single context vector. Attention scores decoder state against encoder states, normalizes scores and forms a weighted context. Additive attention uses a learned scoring network; dot-product attention uses inner products. Teacher forcing supplies gold previous tokens during training, whereas inference consumes generated tokens. Greedy decoding selects locally best tokens; beam search maintains multiple partial sequences.
 
-Module 12 introduces recurrent sequence models; this module develops encoder–decoder learning and attention.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-12|Module 12: Recurrent Neural Networks, LSTM and GRU]]
-- [[Module-06|Module 06: Loss Functions]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-14|Module 14: Transformer Architecture]]
-- [[Module-15|Module 15: Positional Encoding]]
-- [[Module-23|Module 23: LLMs and Multimodal Learning]]
-
-## Navigation
-- [[Module-13-Lesson-Map|Lesson Map]]
-- [[Module-13-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-13-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-13-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-13-Research-Extensions|Research Extensions]]
-- [[Module-13-sequence-to-sequence-learning-attention-mechanisms|Master curriculum module specification]]
-
-## Topic-wise lessons
-1. [[Module-13-Lesson-01|Encoder–decoder architecture and fixed-context bottleneck]]
-2. [[Module-13-Lesson-02|Variable-length input/output sequences]]
-3. [[Module-13-Lesson-03|Machine translation pipeline]]
-4. [[Module-13-Lesson-04|Teacher forcing and inference decoding]]
-5. [[Module-13-Lesson-05|Greedy decoding and beam search (extension)]]
-6. [[Module-13-Lesson-06|Attention scores, alignment weights and context vectors]]
-7. [[Module-13-Lesson-07|Additive and dot-product attention]]
-8. [[Module-13-Lesson-08|RNN attention and image captioning with attention]]
-9. [[Module-13-Lesson-09|Alternative image-captioning modelling choices]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Technical chapter
-
-### 1. Why this area matters
-
-Sequence-to-sequence models map an input sequence to an output sequence, often with different lengths. An encoder produces contextual representations; a decoder generates outputs conditionally. Attention lets the decoder retrieve relevant encoder states instead of relying on a single fixed-size vector.
-
-### 2. Core mathematical formulation
-
-A basic attention score and context are
 $$
-e_{t,i}=s_t^\top h_i,
-\quad
-\alpha_{t,i}=\frac{\exp(e_{t,i})}{\sum_j\exp(e_{t,j})},
-\quad
-c_t=\sum_i\alpha_{t,i}h_i.
+c_t=\sum_i \alpha_{t,i}h_i,\qquad \sum_i\alpha_{t,i}=1
 $$
 
-The decoder predicts $p(y_t\mid y_{<t},x)$.
+`e_(t,i)=score(s_(t−1),h_i)`, `α_(t,i)=softmax_i(e_(t,i))`, `c_t=Σ_i α_(t,i)h_i`.
 
-### 3. Worked reasoning example
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-If attention weights over three encoder states are (0.1, 0.7, 0.2), the context vector is $0.1h_1+0.7h_2+0.2h_3$. The second encoder state contributes most strongly to this decoder step.
+## 6. Worked numerical reasoning
 
-### 4. Conceptual flow
+If attention weights over three encoder states are (0.1,0.7,0.2), context is 0.1h₁+0.7h₂+0.2h₃. The second state contributes most to that context; weights alone do not prove causal explanation.
+
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
-flowchart LR
-  A[Source tokens] --> B[Encoder]
-  B --> C[Encoder states]
-  C --> D[Attention]
-  E[Previous target tokens] --> F[Decoder]
-  D --> F
-  F --> G[Next-token distribution]
+flowchart TD
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Implement teacher forcing during training and autoregressive decoding during inference. Mask padding tokens in attention and compare greedy decoding with beam search.
+Implement additive attention on a toy translation or sequence reversal task. Verify weights sum to one over valid source positions. Compare fixed-context and attention models; inspect decoding errors by sequence length.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-Teacher forcing creates a train/inference mismatch. Attention weights are not automatically faithful explanations. Exposure bias can compound errors during autoregressive generation.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-13-Implementation-Roadmap) for a module-specific progression.
 
-Study coverage mechanisms, monotonic attention, pointer-generator networks, beam-search calibration and retrieval-augmented sequence generation.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+Attention weights are not automatically faithful explanations. Teacher forcing differs from inference. Beam search needs appropriate length handling. Padding positions must be masked.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study coverage, monotonic/local attention, scheduled sampling and non-autoregressive translation.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-13-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-13-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-13-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-13-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 14: Transformer Architecture and Attention Mechanisms](Module-14) — see how this concept is used in a later architecture or research setting.
+- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Sutskever, I., Vinyals, O., & Le, Q. V. (2014). Sequence to sequence learning with neural networks. NeurIPS.
+- Bahdanau, D., Cho, K., & Bengio, Y. (2015). Neural machine translation by jointly learning to align and translate. ICLR.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-13-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

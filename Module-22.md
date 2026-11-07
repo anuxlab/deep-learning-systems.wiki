@@ -1,153 +1,124 @@
 # Module 22: Transfer Learning, Domain Adaptation and Foundation Models
 
-**Level:** Advanced  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Specialized and Modern Deep Learning  
+**Study level:** Advanced  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+Transfer learning reuses representations from a source task. Success depends on source-target similarity, labels, adaptation and deployment constraints.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-Transfer learning reuses representations or parameters learned on one task or dataset. It can reduce data and compute requirements, but source and target distributions may differ. Fine-tuning strategy determines which parameters adapt and how much prior knowledge is retained.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Compare feature extraction and full fine-tuning. Study freezing, learning-rate choices, domain shift and catastrophic forgetting. Evaluate transfer against a target-domain baseline and document data and model provenance.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Modules 06–10, 11, 14 and 24.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Explain why pretrained representations can reduce label needs.
-- Distinguish feature extraction, fine-tuning and domain adaptation.
-- Explain catastrophic forgetting.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+Feature extraction freezes a pretrained backbone and trains a task head; fine-tuning updates some or all pretrained weights. Parameter-efficient tuning adds small trainable components such as low-rank adapters. Domain adaptation handles source-target distribution differences. Covariate shift changes p(x), label shift changes p(y), and concept shift changes p(y|x); these assumptions require scrutiny. Foundation models are broad pretrained models, but scale does not guarantee factuality, fairness or robustness. Provenance, licenses, privacy and intended use matter.
 
-Modules 10, 16 and 17 provide generalization, representation-learning and pretrained-feature foundations.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-10|Module 10: Regularization and Generalization]]
-- [[Module-16|Module 16: Autoencoders and Representation Learning]]
-- [[Module-17|Module 17: Self-Supervised Learning]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-23|Module 23: Large Language Models and Foundation Models]]
-- [[Module-24|Module 24: Evaluation and Robustness]]
-
-## Navigation
-- [[Module-22-Lesson-Map|Lesson Map]]
-- [[Module-22-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-22-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-22-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-22-Research-Extensions|Research Extensions]]
-- [[Module-22-transfer-learning-domain-adaptation-foundation-models|Master curriculum module specification]]
-
-## Topic-wise lessons
-1. [[Module-22-Lesson-01|Pretraining and downstream adaptation]]
-2. [[Module-22-Lesson-02|Feature extraction versus fine-tuning]]
-3. [[Module-22-Lesson-03|Frozen layers and gradual unfreezing]]
-4. [[Module-22-Lesson-04|Domain shift and source/target distributions]]
-5. [[Module-22-Lesson-05|Catastrophic forgetting]]
-6. [[Module-22-Lesson-06|Linear probing and few-shot evaluation]]
-7. [[Module-22-Lesson-07|Foundation model concept and broad pretraining]]
-8. [[Module-22-Lesson-08|Adapters, LoRA and QLoRA]]
-9. [[Module-22-Lesson-09|Data, compute and evaluation considerations]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Technical chapter
-
-### 1. Why this area matters
-
-Transfer learning reuses knowledge learned from a source task or domain. Domain adaptation addresses distribution differences between source and target. Foundation models are pretrained on broad data and adapted to downstream tasks, often with parameter-efficient methods.
-
-### 2. Core mathematical formulation
-
-A simple distribution-shift view distinguishes
 $$
-P_s(X,Y)\ne P_t(X,Y).
+W'=W+BA
 $$
 
-Empirical target risk is
-$$
-R_t(f)=\mathbb E_{(x,y)\sim P_t}[\ell(f(x),y)].
-$$
+Source risk `R_s=E_{P_s}[ℓ]` may differ from target risk `R_t=E_{P_t}[ℓ]`. LoRA uses `W'=W+BA`, often scaled by α/r, where A and B are low-rank trainable matrices.
 
-A low-rank adaptation update can be parameterized as
-$$
-W'=W+\Delta W,\qquad \Delta W=BA,
-$$
-where the rank of BA is much smaller than the dimensions of W.
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-### 3. Worked reasoning example
+## 6. Worked numerical reasoning
 
-Freeze a pretrained encoder and train a small classification head. Then unfreeze the final block and compare validation performance, training cost and overfitting. This isolates the benefit of transferred representations.
+A pretrained image backbone may help a small plant-disease dataset. If target images come from different cameras, lighting or geography, domain shift can undermine apparent validation performance.
 
-### 4. Conceptual flow
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
 flowchart TD
-  A[Pretrained source model] --> B[Choose target task]
-  B --> C{Adaptation strategy}
-  C --> D[Feature extraction]
-  C --> E[Full fine-tuning]
-  C --> F[PEFT: LoRA / adapters]
-  D --> G[Validate on target data]
-  E --> G
-  F --> G
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Record the exact checkpoint, tokenizer, preprocessing, frozen parameters, trainable parameter count and data split. Compare linear probing, partial fine-tuning and LoRA under the same evaluation protocol.
+Compare from-scratch, frozen-backbone and fine-tuned baselines. Record checkpoint provenance, trainable parameter count, data split, compute and LoRA rank/target modules.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-Source and target domains may differ. Fine-tuning can cause catastrophic forgetting. Test data must not be used for model selection. A pretrained checkpoint's license and data provenance matter.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-22-Implementation-Roadmap) for a module-specific progression.
 
-Study domain generalization, continual learning, adapters, prompt tuning, LoRA/QLoRA, model merging and data-efficient adaptation.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+Fine-tuning every layer on tiny data can overfit. Benchmark contamination invalidates claims. Model licenses may restrict use. Domain adaptation fails if label semantics differ.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study LoRA/QLoRA, adapters, prompt tuning, test-time adaptation, continual learning, model merging and foundation-model evaluation.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-22-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-22-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-22-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-22-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
+- [Module 24: Evaluation, Explainability, Robustness and Efficient Deep Learning](Module-24) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Yosinski, J., et al. (2014). How transferable are features in deep neural networks? NeurIPS.
+- Ganin, Y., et al. (2016). Domain-adversarial training of neural networks. *Journal of Machine Learning Research*, 17(59), 1–35.
+- Hu, E. J., et al. (2022). LoRA: low-rank adaptation of large language models. ICLR.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-22-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

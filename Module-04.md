@@ -1,155 +1,123 @@
 # Module 04: Biological Neurons, MP Neurons and Perceptrons
 
-**Level:** Beginner  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Mathematical and Theoretical Foundations  
+**Study level:** Foundational  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+The MP neuron models threshold logic; the perceptron introduces learnable weights and bias, making a linear decision boundary adaptable from data.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-Artificial neural networks take inspiration from biological information processing but use simplified mathematical units. The McCulloch–Pitts neuron models thresholded Boolean computation; the perceptron introduces adjustable weights and a learnable linear decision boundary.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Understand inputs, weights, thresholds and activation first. Then represent AND, OR and related Boolean functions geometrically. Study the perceptron update and linear separability, using XOR to understand the limitation of a single linear unit.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Basic Boolean logic and coordinate geometry.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Explain threshold units.
-- Derive a linear decision boundary.
-- Explain why one perceptron cannot represent XOR.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+A biological neuron receives signals through dendrites, integrates them in the cell body and transmits signals through an axon. This is inspiration, not a faithful simulation. An MP neuron aggregates binary excitatory and inhibitory inputs and compares the result with a threshold. It can represent Boolean functions such as AND and OR. A perceptron extends the model to real-valued inputs with z=wᵀx+b and a step output. Its decision boundary is wᵀx+b=0. The bias shifts the boundary away from the origin. The perceptron convergence theorem applies to finite linearly separable datasets; XOR is not linearly separable and cannot be solved by a single perceptron.
 
-Modules 01–03 provide useful mathematical preparation, but this module can also be read as an intuitive starting point.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-01|Module 01: Linear Algebra and Tensor Mathematics]]
-- [[Module-03|Module 03: Probability and Statistics]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-05|Module 05: Activation Functions and Expressivity]]
-- [[Module-07|Module 07: Feedforward Networks and Backpropagation]]
-
-## Navigation
-- [[Module-04-Lesson-Map|Lesson Map]]
-- [[Module-04-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-04-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-04-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-04-Research-Extensions|Research Extensions]]
-- [[Module-04-biological-neurons-mp-neurons-perceptrons|Master curriculum module specification]]
-
-## Focused submodules and topic extensions
-
-The pages below provide focused treatments of substantial concepts that benefit from a separate explanation.
-
-- [[Module-04A-Biological-and-MP-Neuron-Models|04A — Biological Neuron Analogy and McCulloch–Pitts Threshold Neuron]] — Explains biological inspiration and the McCulloch–Pitts threshold model.
-- [[Module-04B-Perceptron-Geometry-and-Learning|04B — Perceptron, Linear Separability, Decision Geometry and XOR]] — Studies linear decision boundaries, perceptron learning and XOR.
-
-## Topic-wise lessons
-1. [[Module-04-Lesson-01|Biological neuron: dendrites, soma, axon and synapse]]
-2. [[Module-04-Lesson-02|Excitatory and inhibitory inputs]]
-3. [[Module-04-Lesson-03|McCulloch–Pitts threshold neuron]]
-4. [[Module-04-Lesson-04|Boolean functions AND, OR, NOT, NAND and NOR]]
-5. [[Module-04-Lesson-05|Geometric decision boundaries and hyperplanes]]
-6. [[Module-04-Lesson-06|Perceptron with real-valued inputs, weights and bias]]
-7. [[Module-04-Lesson-07|Perceptron learning algorithm]]
-8. [[Module-04-Lesson-08|Linear separability and single-perceptron limitations]]
-9. [[Module-04-Lesson-09|XOR as a non-linearly separable example]]
-10. [[Module-04-Lesson-10|Vector form of input, weights and bias]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Technical chapter
-
-### 1. Why this area matters
-
-The biological neuron analogy motivates artificial threshold units but should not be mistaken for a faithful model of neurobiology. The McCulloch–Pitts neuron computes a thresholded weighted input. The perceptron learns a linear decision boundary and introduces an error-driven update rule.
-
-### 2. Core mathematical formulation
-
-A threshold unit is
 $$
-y=\mathbb{1}\left[\sum_{i=1}^{d}w_ix_i+b\geq0\right].
+\hat{y}=\begin{cases}1,&w^\top x+b\geq 0\\0,&w^\top x+b<0\end{cases}
 $$
 
-For a misclassified example, a perceptron update is
-$$
-w\leftarrow w+\eta(y-\hat y)x,
-\qquad
-b\leftarrow b+\eta(y-\hat y).
-$$
+`z=wᵀx+b`; `ŷ=1` if z≥0, else 0. With labels y∈{−1,+1}, a misclassified example updates `w←w+ηyx`, `b←b+ηy`.
 
-A linear decision boundary satisfies $w^\top x+b=0$.
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-### 3. Worked reasoning example
+## 6. Worked numerical reasoning
 
-For AND on binary inputs, choose $w=(1,1)$ and threshold 1.5: only input (1,1) crosses the threshold. A single perceptron cannot represent XOR because XOR is not linearly separable in the original two-dimensional input space.
+For OR, w=(1,1), b=−0.5 yields scores −0.5,0.5,0.5,1.5 for inputs (0,0),(1,0),(0,1),(1,1), giving outputs 0,1,1,1. XOR requires a nonlinear feature map or hidden layer.
 
-### 4. Conceptual flow
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
 flowchart TD
-  A[Input features x] --> B[Weighted sum w dot x]
-  C[Bias b] --> B
-  B --> D{Sum >= threshold?}
-  D -->|Yes| E[Output 1]
-  D -->|No| F[Output 0]
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Enumerate all Boolean input combinations and verify the truth table. Plot the decision boundary for two features. For XOR, show that no single straight line separates positive and negative examples.
+Enumerate Boolean truth tables, plot points and decision boundaries, and implement the perceptron update. Compare separable data with XOR; then solve XOR using a two-layer network.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-A threshold unit and a differentiable sigmoid unit are different models. Perceptron convergence requires linearly separable training data. The biological analogy is conceptual; real neurons have temporal dynamics, complex dendritic computation and biochemical processes.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-04-Implementation-Roadmap) for a module-specific progression.
 
-Study kernel perceptrons, margin-based classifiers, support vector machines and the relationship between linear separability and feature representations.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+A perceptron is not probabilistic; its step output is not a calibrated probability. Bias is generally necessary. The convergence theorem does not apply to non-separable data. Stacking linear layers without nonlinearities remains a linear map.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study margin perceptrons, SVMs, kernel methods, logistic regression and multilayer expressivity.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-04-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-04-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-04-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-04-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 05: Activation Functions, Neural Network Units and Expressivity](Module-05) — see how this concept is used in a later architecture or research setting.
+- [Module 07: Feedforward Neural Networks and Backpropagation](Module-07) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- McCulloch, W. S., & Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. *Bulletin of Mathematical Biophysics*, 5, 115–133.
+- Rosenblatt, F. (1958). The perceptron: a probabilistic model for information storage and organization in the brain. *Psychological Review*, 65(6), 386–408.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-04-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

@@ -65,14 +65,14 @@ KL divergence is non-negative but generally asymmetric.
 - Reproducibility limitations across hardware and libraries.
 
 ## Mastery checklist
-- [ ] Track every tensor shape in a model.
-- [ ] Distinguish derivative, gradient, Jacobian and Hessian.
-- [ ] Derive gradients for elementary computational graphs.
-- [ ] Compute expectation and variance for simple distributions.
-- [ ] Derive binary and categorical cross-entropy.
-- [ ] Explain why KL divergence is asymmetric.
-- [ ] Explain numerical instability in softmax and logarithms.
-- [ ] Verify an analytical gradient numerically.
+- Track every tensor shape in a model.
+- Distinguish derivative, gradient, Jacobian and Hessian.
+- Derive gradients for elementary computational graphs.
+- Compute expectation and variance for simple distributions.
+- Derive binary and categorical cross-entropy.
+- Explain why KL divergence is asymmetric.
+- Explain numerical instability in softmax and logarithms.
+- Verify an analytical gradient numerically.
 
 
 ## Focused topic navigation

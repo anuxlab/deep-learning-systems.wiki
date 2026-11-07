@@ -62,11 +62,11 @@ Study forward-mode autodiff, reverse-mode autodiff, JVP/VJP, checkpointing and i
 
 ## Completion checklist
 
-- [ ] Explain the concept and its assumptions.
-- [ ] Derive or interpret the main equation.
-- [ ] Reproduce the worked example independently.
-- [ ] Trace dimensions and tensor shapes.
-- [ ] Implement or numerically verify the method.
-- [ ] Explain at least one limitation and one extension.
+- Explain the concept and its assumptions.
+- Derive or interpret the main equation.
+- Reproduce the worked example independently.
+- Trace dimensions and tensor shapes.
+- Implement or numerically verify the method.
+- Explain at least one limitation and one extension.
 
 > **Scope note:** Course-core labels identify material represented in the course coverage baseline. Foundation labels identify prerequisite mathematical or conceptual material. Advanced-extension labels identify material added to broaden the learning path; they should not be mistaken for a claim that the topic was explicitly taught in the course.

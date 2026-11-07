@@ -12,15 +12,15 @@ Build a principled understanding of sequence-to-sequence learning and attention 
 - Explain content-dependent alignment.
 
 ## Detailed topic and subtopic checklist
-- [ ] Encoder–decoder architecture and fixed-context bottleneck
-- [ ] Variable-length input/output sequences
-- [ ] Machine translation pipeline
-- [ ] Teacher forcing and inference decoding
-- [ ] Greedy decoding and beam search (extension)
-- [ ] Attention scores, alignment weights and context vectors
-- [ ] Additive and dot-product attention
-- [ ] RNN attention and image captioning with attention
-- [ ] Alternative image-captioning modelling choices
+- Encoder–decoder architecture and fixed-context bottleneck
+- Variable-length input/output sequences
+- Machine translation pipeline
+- Teacher forcing and inference decoding
+- Greedy decoding and beam search (extension)
+- Attention scores, alignment weights and context vectors
+- Additive and dot-product attention
+- RNN attention and image captioning with attention
+- Alternative image-captioning modelling choices
 
 ## Mathematical study requirements
 For every central equation:
@@ -53,11 +53,11 @@ Coverage and monotonic attention.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

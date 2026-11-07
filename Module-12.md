@@ -1,152 +1,125 @@
 # Module 12: Recurrent Neural Networks, LSTM and GRU
 
-**Level:** Intermediate  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Core Neural Network Architectures  
+**Study level:** Intermediate  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+RNNs reuse a transition across time; hidden states summarize sequence context. BPTT differentiates through the unrolled temporal computation.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-Recurrent networks process sequences by updating a hidden state over time while reusing the same parameters at each step. This provides a mechanism for temporal context, but long dependency paths can cause vanishing or exploding gradients. LSTM and GRU gates regulate information flow.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Unroll a vanilla RNN over a short sequence and calculate its hidden states. Study many-to-one and many-to-many layouts, BPTT and gradient clipping. Then examine LSTM cell state and gates, followed by the GRU simplification.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Modules 01, 02, 05–10; sequence-data basics.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Unroll an RNN and derive recurrent gradients.
-- Explain long-range dependency difficulties.
-- Compare LSTM and GRU gates.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+A vanilla RNN updates hidden state from current input and previous state. Architectures include many-to-one, one-to-many and many-to-many. BPTT applies the chain rule backward through time. Repeated Jacobian multiplication can cause vanishing or exploding gradients. LSTM adds a cell state with forget, input and output gates; GRU uses update and reset gates. Bidirectional RNNs use past and future context and therefore are not strictly causal for streaming.
 
-Modules 01–03 and 05–10 provide the tensor, calculus, sequence-loss and optimization foundations for recurrent models.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-01|Module 01: Tensor Mathematics]]
-- [[Module-02|Module 02: Calculus and Chain Rule]]
-- [[Module-06|Module 06: Loss Functions]]
-- [[Module-08|Module 08: Optimization]]
-- [[Module-09|Module 09: Gradient Flow]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-13|Module 13: Sequence-to-Sequence and Attention]]
-- [[Module-14|Module 14: Transformer Architecture]]
-- [[Module-23|Module 23: Large Language Models]]
-
-## Navigation
-- [[Module-12-Lesson-Map|Lesson Map]]
-- [[Module-12-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-12-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-12-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-12-Research-Extensions|Research Extensions]]
-- [[Module-12-recurrent-neural-networks-lstm-gru|Master curriculum module specification]]
-
-## Topic-wise lessons
-1. [[Module-12-Lesson-01|Sequential data, temporal dependence and variable length]]
-2. [[Module-12-Lesson-02|Parameter sharing across time]]
-3. [[Module-12-Lesson-03|Vanilla RNN equations and unrolled graph]]
-4. [[Module-12-Lesson-04|Many-to-one, one-to-many and many-to-many]]
-5. [[Module-12-Lesson-05|Character-level language modelling]]
-6. [[Module-12-Lesson-06|Sequence loss and teacher forcing (extension)]]
-7. [[Module-12-Lesson-07|BPTT and truncated BPTT]]
-8. [[Module-12-Lesson-08|Vanishing/exploding gradients and clipping]]
-9. [[Module-12-Lesson-09|Bidirectional and stacked RNNs]]
-10. [[Module-12-Lesson-10|LSTM cell/hidden state and forget/input/output gates]]
-11. [[Module-12-Lesson-11|GRU update/reset gates and LSTM comparison]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Technical chapter
-
-### 1. Why this area matters
-
-RNNs process ordered sequences by reusing the same transition parameters at each time step. Hidden state carries information forward. BPTT differentiates through the unrolled computation graph; long products of Jacobians can cause vanishing or exploding gradients. LSTM and GRU introduce gates to control information flow.
-
-### 2. Core mathematical formulation
-
-Vanilla RNN:
 $$
-h_t=\phi(W_{xh}x_t+W_{hh}h_{t-1}+b_h),
-\qquad y_t=g(W_{hy}h_t+b_y).
+h_t=\phi(W_{xh}x_t+W_{hh}h_{t-1}+b_h)
 $$
 
-LSTM cell:
-$$
-c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,
-\qquad h_t=o_t\odot\tanh(c_t).
-$$
+`h_t=φ(W_xx x_t+W_hh h_(t−1)+b)`. LSTM: `c_t=f_t⊙c_(t−1)+i_t⊙ĉ_t`; `h_t=o_t⊙tanh(c_t)`.
 
-### 3. Worked reasoning example
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-A sequence of length T reuses W_hh at each step. Backpropagation therefore accumulates contributions to the same parameter from every time step. Truncated BPTT limits the backward horizon, trading memory and compute for a shorter gradient path.
+## 6. Worked numerical reasoning
 
-### 4. Conceptual flow
+For recurrence h_t=0.5h_(t−1), a gradient propagated 10 steps is scaled by 0.5^10≈0.00098. With multiplier 1.5 it grows by 1.5^10≈57.7. This illustrates vanishing and exploding behaviour.
+
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
-flowchart LR
-  X1[x1] --> H1[h1]
-  H0[h0] --> H1
-  X2[x2] --> H2[h2]
-  H1 --> H2
-  X3[x3] --> H3[h3]
-  H2 --> H3
+flowchart TD
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Build a character-level next-token model and print each tensor shape. Compare vanilla RNN, GRU and LSTM on a long-range dependency task; track gradient norms over time.
+Implement a vanilla cell and character-level sequence model. Plot gradient norm by time distance. Compare RNN, LSTM and GRU with matched hidden sizes and report sequence lengths and truncation.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-Gradient clipping mitigates exploding gradients but does not restore information lost to vanishing gradients. Truncated BPTT changes the gradient horizon. Padding and masking are required for variable-length batches.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-12-Implementation-Roadmap) for a module-specific progression.
 
-Study bidirectional RNNs, sequence packing, attention-based sequence models, state-space models and recurrent alternatives for long contexts.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+BPTT is not itself a cure for vanishing gradients. Truncated BPTT limits memory but truncates long-range credit assignment. Padding must be excluded from loss; bidirectional models use future information.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study recurrent dropout, attention-augmented RNNs, teacher forcing, exposure bias and state-space sequence models.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-12-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-12-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-12-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-12-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+- [Module 13: Sequence-to-Sequence Learning and Attention Mechanisms](Module-13) — see how this concept is used in a later architecture or research setting.
+- [Module 14: Transformer Architecture and Attention Mechanisms](Module-14) — see how this concept is used in a later architecture or research setting.
+- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Elman, J. L. (1990). Finding structure in time. *Cognitive Science*, 14(2), 179–211.
+- Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. *Neural Computation*, 9(8), 1735–1780.
+- Cho, K., et al. (2014). Learning phrase representations using RNN encoder–decoder for statistical machine translation. EMNLP.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-12-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

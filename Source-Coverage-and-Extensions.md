@@ -1,18 +1,33 @@
 # Source Coverage and Extensions
 
-## Course coverage baseline
-The curriculum preserves the concepts represented in the supplied mid-term and end-term course materials. The original course files are not included in this Wiki package.
+The two supplied course PDFs are the primary source for the course-specific topic scope. The Wiki adds prerequisite mathematics needed to understand those topics and selected modern extensions to support further study.
 
-## Explicit mid-term coverage
-Biological neuron analogy; MP neuron; excitatory/inhibitory inputs; Boolean gates; perceptron; vectors and dot products; linear decision boundaries and XOR; linear/sigmoid units; gradient descent and learning rate; 0–1 loss, MSE, MAE, BCE and categorical cross-entropy; feedforward networks and backpropagation; optimization difficulties; batch/SGD/mini-batch; Momentum, Nesterov, AdaGrad, RMSProp, Adam and AdamW; recent optimizers Lion, Sophia and Muon; initialization as self-study; regularization, dropout, augmentation, label smoothing, parameter sharing, early stopping and ensembles; BatchNorm and LayerNorm; CNN operations, dimensions, padding, stride, receptive field, pooling, backpropagation and architectures LeNet-5, AlexNet, VGG, Inception, ResNet, DenseNet and EfficientNet; RNN, BPTT, gradient issues, clipping, bidirectional/deep RNN and LSTM.
+## Course-derived topic groups
 
-## Explicit end-term coverage
-RNN/LSTM/GRU; encoder–decoder, machine translation and image captioning; attention; token embeddings; Q/K/V and self-attention; permutation equivariance; positional encodings (constant, one-hot, learned, sinusoidal, relative, T5, DeBERTa, RoPE and ALiBi); multi-head attention; autoencoders (under/overcomplete, reconstruction losses, L2, tied weights, denoising, sparse); generative/discriminative learning and Bayes rule; VAE, latent variables, prior/posterior, sampling, MLE, KL and ELBO; GAN, minimax/non-saturating objectives, optimal discriminator, JS/KL, DC-GAN, instability, mode collapse, minibatch discrimination, Unrolled GAN, Wasserstein losses and cGAN; DDPM forward/reverse process, Markov chain, Gaussian noise, schedules, noise prediction, U-Net, timestep embedding, EMA and applications; GNN/GCN, graph tasks, permutation equivariance, message passing, aggregation, K-hop neighbourhoods, self-loops and degree normalization.
+- Neural foundations: biological neuron, MP neuron, Boolean logic, perceptron, decision boundaries and XOR limitation.
+- Learning foundations: linear units, sigmoid, loss functions, gradient descent, feedforward networks, chain rule and backpropagation.
+- Optimization and generalization: convexity, non-convex landscapes, batch/SGD/mini-batch methods, Momentum, Nesterov, AdaGrad, RMSProp, Adam/AdamW, regularization, augmentation, normalization and initialization.
+- CNNs: convolution, filters, channels, padding, stride, pooling, receptive field, backpropagation and major CNN families.
+- Sequence models: RNN, BPTT, vanishing/exploding gradients, clipping, bidirectional/deep RNN, LSTM and GRU.
+- Attention and Transformers: encoder–decoder, attention, Q/K/V, positional methods and multi-head attention.
+- Representation and generation: autoencoders, denoising/sparse variants, VAE, GAN/DCGAN and training stability.
+- Additional modern topics in the updated end-term scope: diffusion/DDPM and graph neural networks/GCN.
 
-## Essential foundations added
-Detailed linear algebra, tensor mathematics, multivariable and matrix calculus, Jacobians/Hessians, probability distributions, information theory, expressivity, empirical risk minimization, learning theory, numerical stability, contrastive learning, complete Transformer blocks and modern evaluation.
+## Foundational additions
 
-## Advanced extensions added
-MobileNet, ShuffleNet, ConvNeXt, ViT, SimCLR, MoCo, domain adaptation, catastrophic forgetting, LoRA/QLoRA, efficient attention, multimodal learning, adversarial robustness, distribution shift, quantization, pruning and knowledge distillation.
+Linear algebra, matrix calculus, probability, statistics and information theory are expanded so readers can follow the derivations rather than memorize formulas.
 
-**Rule:** Every future page/notebook must identify its provenance as `Course Core`, `Essential Foundation` or `Advanced Extension`. Do not attribute extension topics to the lecture PDFs.
+## Selected extensions
+
+Modern positional methods, contrastive learning, advanced generative methods, foundation models, LLM systems, multimodal learning, efficiency and robust evaluation extend beyond the minimum lecture outline. They are included as further-study material and should not be mistaken for a claim that each item was covered in the lectures.
+
+## Editorial rule
+
+A concept should have one authoritative explanation. Cross-module pages link to that explanation and focus on use, assumptions and differences in the consuming architecture.
+
+## Primary course sources
+
+- `DL_1_8_MID.pdf` — mid-term lecture material covering neuron models, perceptrons, mathematical foundations, learning, optimization, regularization, normalization, CNNs and recurrent networks.
+- `DL_9_15_END.pdf` — end-term lecture material covering sequence models, attention, Transformers, autoencoders, VAEs, GANs, diffusion models and graph neural networks.
+
+The repository should preserve the course terminology when explaining these topics. Where a detail is not specified in the lecture material, it is presented as a prerequisite explanation or a further-study extension rather than attributed to the lectures.

@@ -1,160 +1,123 @@
 # Module 24: Evaluation, Explainability, Robustness and Efficient Deep Learning
 
-**Level:** Cross-cutting  
-**Status:** Introductory technical chapter with supporting lessons and learning resources
+**Curriculum part:** Practical and Research Practice  
+**Study level:** Advanced  
+**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
 
-## Module purpose
-This module is a self-contained learning unit within the larger Deep Learning curriculum. Its purpose is to build understanding from motivation and prerequisites through mathematical reasoning, implementation and critical evaluation.
+## 1. Why this module matters
 
+Evaluation determines whether a model is useful and reliable in its intended setting. Accuracy alone is rarely sufficient.
 
-## Introduction and conceptual foundation
+## 2. Learning objectives
 
-A credible model assessment must measure more than training accuracy. Evaluation design addresses data splits, metrics, uncertainty and statistical variability. Explainability, robustness and efficiency answer different questions about trustworthiness and deployment suitability.
+After studying this module, you should be able to:
 
-### How the ideas develop
+- Explain the central problem and assumptions of the methods covered.
+- Interpret the principal mathematical objects, equations and tensor dimensions.
+- Work through a small numerical example without relying on a framework.
+- Implement or verify the central operation using NumPy or PyTorch.
+- Identify failure modes and select appropriate follow-up material.
 
-Begin with leakage-safe splits and task-appropriate metrics. Study calibration, baselines and ablations, then attribution and adversarial robustness. Measure latency, throughput, memory and model size under reproducible conditions.
+## 3. Prerequisites and connections
 
-### What the reader should be able to explain
+**Prerequisites:** Modules 03, 06–10 and relevant architecture modules.
 
-By the end of this module, a reader should be able to define its central objects, explain the motivation behind its main methods, interpret the governing equations, work through a small example, and identify assumptions and limitations. The goal is understanding the mechanism—not memorizing a list of terms.
+The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
 
-## Learning outcomes
-- Choose metrics for task and class balance.
-- Explain why one score is insufficient.
-- Distinguish robustness, calibration, explainability and efficiency.
+## 4. Core concepts and theory
 
-## Prerequisites and connections
+Classification metrics include precision, recall, F1, ROC-AUC and PR-AUC; regression uses MAE and RMSE. Calibration compares confidence with empirical correctness. Validation supports model selection; test data estimates final performance after decisions are frozen. Grouped or temporal splits prevent leakage. Explainability methods include saliency, integrated gradients, occlusion, counterfactuals and example-based explanations; they are method-dependent and need faithfulness tests. Robustness includes corruptions, adversarial perturbations, distribution shift and worst-group performance. Efficiency includes latency, throughput, memory, energy and cost. Reproducibility requires versioned data, code, configuration, environment, seeds and evaluation scripts.
 
-This module draws on the training, representation and architecture concepts developed throughout Modules 01–23.
+## 5. Mathematical formulation
 
-**Useful background**
-- [[Module-08|Module 08: Optimization and Training Diagnostics]]
-- [[Module-10|Module 10: Generalization]]
-- [[Module-17|Module 17: Representation Learning]]
-- [[Module-22|Module 22: Transfer Learning]]
-- [[Module-23|Module 23: LLMs and Multimodal Learning]]
+A compact form of the central operation is:
 
-**Where these ideas are used next**
-- [[Module-11|Module 11: CNN Architectures]]
-- [[Module-14|Module 14: Transformers]]
-- [[Module-18|Module 18: VAEs]]
-- [[Module-20|Module 20: Diffusion Models]]
-- [[Module-21|Module 21: GNNs]]
-
-## Navigation
-- [[Module-24-Lesson-Map|Lesson Map]]
-- [[Module-24-Important-Lessons|Important Lessons and Formula Checklist]]
-- [[Module-24-Numericals-and-Exercises|Numericals and Exercises]]
-- [[Module-24-Implementation-Roadmap|Implementation Roadmap]]
-- [[Module-24-Research-Extensions|Research Extensions]]
-- [[Module-24-evaluation-explainability-robustness-efficient-deep-learning|Master curriculum module specification]]
-
-## Topic-wise lessons
-1. [[Module-24-Lesson-01|Splits, leakage prevention and dataset documentation]]
-2. [[Module-24-Lesson-02|Classification: accuracy, precision, recall, F1, ROC-AUC, PR-AUC]]
-3. [[Module-24-Lesson-03|Regression: MAE, MSE, RMSE and R-squared]]
-4. [[Module-24-Lesson-04|Confusion matrix, thresholds and imbalance]]
-5. [[Module-24-Lesson-05|Calibration and uncertainty]]
-6. [[Module-24-Lesson-06|Baselines, ablations and statistical variability]]
-7. [[Module-24-Lesson-07|Saliency, Grad-CAM, Integrated Gradients and SHAP]]
-8. [[Module-24-Lesson-08|Adversarial examples and adversarial training]]
-9. [[Module-24-Lesson-09|Distribution shift and OOD detection]]
-10. [[Module-24-Lesson-10|Parameters, FLOPs/MACs, latency, throughput and memory]]
-11. [[Module-24-Lesson-11|Mixed precision, accumulation and checkpointing]]
-12. [[Module-24-Lesson-12|Pruning, quantization, distillation and deployment]]
-
-## How to complete this module
-1. Study the lessons in prerequisite order.
-2. Write a notation sheet and derive central equations.
-3. Solve at least one hand-worked example per major mechanism.
-4. Implement core operations where appropriate.
-5. Verify outputs and gradients.
-6. Complete conceptual and coding exercises.
-7. Record limitations and research extensions.
-
-## Completion status
-- [ ] Conceptual understanding
-- [ ] Mathematical derivations
-- [ ] Worked numerical examples
-- [ ] NumPy implementation (where applicable)
-- [ ] PyTorch implementation (where applicable)
-- [ ] Tests and numerical verification
-- [ ] Experiments and interpretation
-- [ ] Revision and self-assessment
-
-
-## Technical chapter
-
-### 1. Why this area matters
-
-Evaluation must match the task, data distribution and deployment risk. Explainability methods probe model behaviour; robustness tests sensitivity to perturbations and shifts; efficiency measures compute, memory and latency. Reproducibility requires documenting the entire experimental protocol.
-
-### 2. Core mathematical formulation
-
-Classification accuracy:
 $$
-\mathrm{Accuracy}=\frac{TP+TN}{TP+TN+FP+FN}.
+F_1=\frac{2\,\mathrm{precision}\,\mathrm{recall}}{\mathrm{precision}+\mathrm{recall}}
 $$
 
-Precision and recall:
-$$
-P=\frac{TP}{TP+FP},
-\qquad R=\frac{TP}{TP+FN}.
-$$
+Precision=TP/(TP+FP); recall=TP/(TP+FN); F1=2PR/(P+R). RMSE=`√[(1/n)Σ(ŷ−y)²]`. Calibration error depends on binning and should be reported with its protocol.
 
-F1 score:
-$$
-F_1=2\frac{PR}{P+R}.
-$$
+The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
-### 3. Worked reasoning example
+## 6. Worked numerical reasoning
 
-For TP=80, FP=20 and FN=10, precision=0.8, recall approximately 0.889 and F1 approximately 0.842. The appropriate threshold depends on the relative cost of false positives and false negatives.
+In a dataset with 990 negatives and 10 positives, predicting every example negative yields 99% accuracy but zero positive recall. Metric choice must reflect class balance and error costs.
 
-### 4. Conceptual flow
+Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
+
+## 7. Computational workflow
 
 ```mermaid
 flowchart TD
-  A[Define task and risk] --> B[Choose metrics]
-  B --> C[Create leakage-safe splits]
-  C --> D[Train and tune]
-  D --> E[Evaluate overall]
-  E --> F[Slice / subgroup analysis]
-  F --> G[Robustness and efficiency tests]
-  G --> H[Report uncertainty and limitations]
+    A[Define the problem and data] --> B[Identify mathematical objects]
+    B --> C[Write equations and tensor shapes]
+    C --> D[Work through a small numerical case]
+    D --> E[Implement the operation]
+    E --> F[Verify outputs and gradients]
+    F --> G[Evaluate limitations and connect to later modules]
 ```
 
-### 5. Implementation and verification
+## 8. Implementation and verification
 
-Report confusion matrix, class-wise metrics, calibration, confidence intervals, latency, peak memory and model size. Use multiple seeds where feasible and preserve configurations and logs.
+Define protocol before training. Report split strategy, baseline, primary metric, uncertainty, subgroup results and compute. Benchmark latency after warm-up at target batch size and hardware.
 
-### 6. Common failure modes and misconceptions
+A good implementation sequence is:
 
-Accuracy can hide minority-class failure. Feature attribution is not causal proof. Robustness on one perturbation set does not imply broad robustness. Comparing models on different splits or budgets is misleading.
+1. Write the operation in plain mathematical notation.
+2. Calculate a tiny example by hand.
+3. Implement the operation with NumPy.
+4. Compare against a trusted PyTorch operation.
+5. Add shape and numerical assertions.
+6. Only then run a larger experiment.
 
-### 7. Advanced and research directions
+See the [implementation roadmap](Module-24-Implementation-Roadmap) for a module-specific progression.
 
-Study calibration, OOD detection, counterfactual explanations, adversarial robustness, fairness, energy-aware inference, pruning, quantization and distillation.
+## 9. Common misconceptions and failure modes
 
-### 8. Suggested practical assignment
+Repeated test tuning leaks information. AUC does not define a deployment threshold. Saliency can look plausible but be unstable. Average metrics can hide minority-group failures. Throughput differs from latency.
 
-1. Reproduce the smallest mathematical example by hand.
-2. Implement the central operation using NumPy.
-3. Implement the same operation using PyTorch.
-4. Compare outputs and gradients with numerical tolerances.
-5. Change one assumption or hyperparameter and document what changes.
-6. Record environment, random seed, data split, compute budget and limitations.
+## 10. Advanced directions
 
-### 9. Completion criteria
+Study conformal prediction, selective classification, uncertainty, fairness, adversarial evaluation, carbon accounting, quantization-aware benchmarking and monitoring.
 
-- [ ] Explain the motivation and assumptions without notes.
-- [ ] Derive the principal equations and define every symbol.
-- [ ] Complete at least one worked numerical example.
-- [ ] Trace tensor shapes through the computation.
-- [ ] Implement and test the central mechanism.
-- [ ] Explain at least two failure modes.
-- [ ] Read one primary paper and summarize its contribution and limitations.
+These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
 
+## 11. Focused pages and practice
 
-> **Content status:** This page now contains a technical chapter and a practical learning specification. The linked lesson pages provide focused subtopic treatment; experiments are not claimed complete until their result logs are added.
+This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
+
+- [Lesson map](Module-24-Lesson-Map) — recommended reading order.
+- [Numerical exercises and practice](Module-24-Numericals-and-Exercises) — problems to test understanding.
+- [Implementation roadmap](Module-24-Implementation-Roadmap) — coding progression.
+- [Research extensions](Module-24-Research-Extensions) — selected directions beyond the core.
+
+## 12. Where this concept is used
+
+This is the final cross-cutting module; its evaluation principles apply to all preceding architecture and learning modules.
+
+## 13. Scope and content provenance
+
+The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
+
+## 15. Selected references
+
+These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
+
+- Guo, C., et al. (2017). On calibration of modern neural networks. ICML.
+- Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). Why should I trust you? Explaining the predictions of any classifier. KDD.
+- Sundararajan, M., Taly, A., & Yan, Q. (2017). Axiomatic attribution for deep networks. ICML.
+
+## 16. Completion criteria
+
+- Explain the main ideas in your own words.
+- Re-derive the central equations and check dimensions.
+- Solve the worked example independently.
+- Complete at least one numerical exercise.
+- Implement and verify the central operation.
+- Explain at least two limitations or failure modes.
+- Follow the cross-module links relevant to your learning path.
+
+---
+
+**Next:** Continue to the [lesson map](Module-24-Lesson-Map) or return to the [curriculum map](Curriculum-Map).

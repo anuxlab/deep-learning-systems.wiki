@@ -12,15 +12,15 @@ Build a principled understanding of feedforward neural networks and backpropagat
 - Distinguish forward and backward computations.
 
 ## Detailed topic and subtopic checklist
-- [ ] Layers, neurons, weights, biases and hidden representations
-- [ ] Forward propagation: scalar and vectorized
-- [ ] Computational graphs and chain-rule derivation
-- [ ] Backpropagation for single and multilayer networks
-- [ ] Gradients for weights, biases and activations
-- [ ] Batch vectorization and matrix-form derivation
-- [ ] XOR with hidden layers
-- [ ] Regression and classification output layers
-- [ ] Training loop and gradient checking
+- Layers, neurons, weights, biases and hidden representations
+- Forward propagation: scalar and vectorized
+- Computational graphs and chain-rule derivation
+- Backpropagation for single and multilayer networks
+- Gradients for weights, biases and activations
+- Batch vectorization and matrix-form derivation
+- XOR with hidden layers
+- Regression and classification output layers
+- Training loop and gradient checking
 
 ## Mathematical study requirements
 For every central equation:
@@ -53,11 +53,11 @@ Residual MLPs and initialization-depth interaction.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

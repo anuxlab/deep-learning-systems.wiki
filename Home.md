@@ -1,55 +1,46 @@
 # Deep Learning Wiki
-
 ## From Mathematical Foundations to Advanced Research
 
-This wiki is a structured roadmap for learning deep learning from first principles. It combines the topics represented in the course material with prerequisite mathematics and selected advanced extensions.
+This Wiki is a structured learning resource for deep learning, beginning with mathematical foundations and progressing through optimization, neural architectures, generative learning, modern systems and research practice.
 
-### Learning philosophy
-Study every method through: **problem and motivation → mathematical formulation → architecture and data flow → implementation → experiments → limitations and research directions**.
+## Learning philosophy
 
-### Six parts, 24 modules
-1. **Mathematical and theoretical foundations:** linear algebra; calculus; probability and information theory; biological/MP neurons and perceptrons; activations and expressivity.
-2. **Learning and optimization:** losses and ERM; feedforward networks and backpropagation; optimization and loss landscapes; initialization and normalization; regularization and generalization.
-3. **Core architectures:** CNNs; RNN/LSTM/GRU; sequence-to-sequence and attention; Transformers; positional encoding.
-4. **Representation and generation:** autoencoders; self-supervised/contrastive learning; VAEs; GANs; diffusion/DDPM.
-5. **Specialized modern learning:** GNN/GCN; transfer learning and foundation models; LLMs and multimodal learning.
-6. **Research practice:** evaluation, explainability, robustness and efficiency.
+Study each method through: **problem and motivation → mathematical formulation → architecture and data flow → small numerical example → implementation → evaluation → limitations and research directions**.
 
+## Six parts, 24 modules
 
-### How to use
-Start with [[Curriculum-Map|Curriculum Map]], [[Cross-Module-Concept-Map|Cross-Module Concept Map]], then [[Learning-Path|Learning Path]] and [[Mathematical-Foundations|Mathematical Foundations]]. Each module page contains a detailed checklist, learning outcomes, mathematical expectations, implementation ideas and completion criteria.
+1. Mathematical and theoretical foundations — Modules 01–05.
+2. Learning and optimization — Modules 06–10.
+3. Core neural network architectures — Modules 11–15.
+4. Representation and generative learning — Modules 16–20.
+5. Specialized and modern deep learning — Modules 21–23.
+6. Practical and research practice — Module 24.
 
-> This is the initial documentation/wiki layer. It is not a claim that all notebooks, experiments, proofs or trained models have already been implemented.
+Start with the [Curriculum Map](Curriculum-Map), [Cross-Module Concept Map](Cross-Module-Concept-Map), [Learning Path](Learning-Path) and [Mathematical Foundations](Mathematical-Foundations).
 
+## How the Wiki is organized
 
+The 24 primary module pages are the authoritative explanations for their concepts. Focused submodules are retained only where a topic is substantial enough to justify a separate treatment. Lesson maps, exercises, implementation roadmaps and research-extension pages support the main chapters; they should not repeat the same theory.
 
-## How the documentation is organized
-
-The 24 module pages are the primary explanations and the source of truth for their concepts. Focused submodules are retained only when a substantial topic benefits from a separate treatment. Other pages support the modules through exercises, implementation guidance, research directions and references.
-
-**Write once, reference everywhere:** when a mathematical or technical concept is explained in one module, other modules link to that explanation and focus on its application rather than repeating the full derivation. Module pages include prerequisite and onward-connection links to support this.
-
-## Technical depth and navigation
-
-The 24 curriculum modules now include mathematical formulations, worked reasoning examples, implementation guidance, failure modes, research directions and Mermaid flowcharts. Topic-specific pages are split out where the scope is broad enough to justify an independent treatment. In particular, Graph Neural Networks and LLMs have dedicated subtopic pages.
+**Write once, reference everywhere:** a concept has one primary explanation. Other modules link to it and focus on the concept's application in their own setting. Use prerequisite links before a module and onward links after it.
 
 ## Reading mathematics and diagrams
 
-- Use `$...$` for inline mathematics and `$$...$$` for display equations.
-- Use fenced `mermaid` blocks for flowcharts, sequence diagrams and architecture diagrams.
-- Use fenced code blocks with a language label for code.
-- See [[Visual-Resources-and-Diagram-Standards]] for rendering and attribution rules.
+- Inline mathematics uses `$...$`; display equations use `$$...$$`.
+- Flowcharts use fenced `mermaid` blocks.
+- Code examples use language-labelled fenced blocks.
+- See [Visual Resources and Diagram Standards](Visual-Resources-and-Diagram-Standards) for diagram and attribution guidance.
 
 ## Content status
 
-The Wiki is a detailed technical learning resource and authoring base. It does not claim that every implementation, benchmark, trained model or experimental result has already been completed. Practical work should be marked complete only after code, tests, configuration and results are committed.
+The primary modules contain substantive introductory theory, equations, worked numerical reasoning, implementation guidance and limitations. Supporting exercises and roadmaps are learning plans unless explicitly marked as completed. This Wiki does not claim that all notebooks, experiments, benchmarks or trained models have already been completed.
 
+## Focused study paths
 
-## Focused study paths for the first ten modules
+- [Foundations Submodule Index](Foundations-Submodule-Index)
+- [Learning and Optimization Submodule Index](Learning-Optimization-Submodule-Index)
+- [Cross-Module Concept Map](Cross-Module-Concept-Map)
 
-The first two curriculum parts now have additional topic-specific pages so readers can enter directly at the concept they want to study:
+## Contributing
 
-- [[Foundations-Submodule-Index|Mathematical & Theoretical Foundations — focused submodule index]]
-- [[Learning-Optimization-Submodule-Index|Learning & Optimization — focused submodule index]]
-
-Each submodule title identifies its subject explicitly. The parent modules remain the main curriculum structure; the new pages provide deeper, more focused navigation.
+Prefer improving the authoritative module over creating another page about the same concept. Add a new focused page only when it provides a distinct derivation, substantial method, numerical treatment or implementation that would make the parent chapter unwieldy.

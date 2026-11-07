@@ -12,16 +12,16 @@ Build a principled understanding of biological neurons, mp neurons and perceptro
 - Explain why one perceptron cannot represent XOR.
 
 ## Detailed topic and subtopic checklist
-- [ ] Biological neuron: dendrites, soma, axon and synapse
-- [ ] Excitatory and inhibitory inputs
-- [ ] McCulloch–Pitts threshold neuron
-- [ ] Boolean functions AND, OR, NOT, NAND and NOR
-- [ ] Geometric decision boundaries and hyperplanes
-- [ ] Perceptron with real-valued inputs, weights and bias
-- [ ] Perceptron learning algorithm
-- [ ] Linear separability and single-perceptron limitations
-- [ ] XOR as a non-linearly separable example
-- [ ] Vector form of input, weights and bias
+- Biological neuron: dendrites, soma, axon and synapse
+- Excitatory and inhibitory inputs
+- McCulloch–Pitts threshold neuron
+- Boolean functions AND, OR, NOT, NAND and NOR
+- Geometric decision boundaries and hyperplanes
+- Perceptron with real-valued inputs, weights and bias
+- Perceptron learning algorithm
+- Linear separability and single-perceptron limitations
+- XOR as a non-linearly separable example
+- Vector form of input, weights and bias
 
 ## Mathematical study requirements
 For every central equation:
@@ -53,11 +53,11 @@ Perceptron convergence, margins and kernel methods.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.

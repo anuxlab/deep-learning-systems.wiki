@@ -12,15 +12,15 @@ Build a principled understanding of weight initialization, normalization and gra
 - Compare normalization axes and behaviour.
 
 ## Detailed topic and subtopic checklist
-- [ ] Zero/random initialization and symmetry breaking
-- [ ] Xavier/Glorot, He/Kaiming and LeCun initialization
-- [ ] Forward activation and backward gradient variance
-- [ ] Vanishing/exploding signal propagation
-- [ ] BatchNorm: batch statistics, running statistics, gamma and beta
-- [ ] LayerNorm and normalization axes
-- [ ] GroupNorm, InstanceNorm and RMSNorm
-- [ ] Train/evaluation behaviour and small-batch issues
-- [ ] Residual connections and identity gradient paths
+- Zero/random initialization and symmetry breaking
+- Xavier/Glorot, He/Kaiming and LeCun initialization
+- Forward activation and backward gradient variance
+- Vanishing/exploding signal propagation
+- BatchNorm: batch statistics, running statistics, gamma and beta
+- LayerNorm and normalization axes
+- GroupNorm, InstanceNorm and RMSNorm
+- Train/evaluation behaviour and small-batch issues
+- Residual connections and identity gradient paths
 
 ## Mathematical study requirements
 For every central equation:
@@ -53,11 +53,11 @@ Weight standardization and normalization-free networks.
 - References to authoritative sources.
 
 ## Completion checklist
-- [ ] I can explain the motivation without code.
-- [ ] I can define the symbols and tensor dimensions.
-- [ ] I can derive or explain the central equations.
-- [ ] I have solved a small numerical example.
-- [ ] I have implemented the core mechanism where appropriate.
-- [ ] I have checked outputs, gradients or invariants.
-- [ ] I have interpreted experiments and limitations.
-- [ ] I have separated course material from extensions.
+- I can explain the motivation without code.
+- I can define the symbols and tensor dimensions.
+- I can derive or explain the central equations.
+- I have solved a small numerical example.
+- I have implemented the core mechanism where appropriate.
+- I have checked outputs, gradients or invariants.
+- I have interpreted experiments and limitations.
+- I have separated course material from extensions.
