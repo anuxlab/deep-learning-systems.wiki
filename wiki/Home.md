@@ -24,3 +24,8 @@ Study every method through: **problem and motivation → mathematical formulatio
 Start with [Curriculum Map](Curriculum-Map.md), then [Learning Path](Learning-Path.md) and [Mathematical Foundations](Mathematical-Foundations.md). Each module page contains a detailed checklist, learning outcomes, mathematical expectations, implementation ideas and completion criteria.
 
 > This is the initial documentation/wiki layer. It is not a claim that all notebooks, experiments, proofs or trained models have already been implemented.
+
+
+## Module-wise navigation
+
+See the [Module-wise Wiki Navigation](../module-wikis/README.md) for 24 dedicated module landing pages and their navigation structures.

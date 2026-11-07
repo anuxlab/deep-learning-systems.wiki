@@ -37,3 +37,8 @@ Scope labels:
 - Course Core — explicitly represented in the supplied lecture PDFs.
 - Essential Foundation — added prerequisite or explanatory material.
 - Advanced Extension — broader research/modern material.
+
+
+## Module-wise navigation expansion
+
+The `module-wikis/` directory adds 24 module-specific navigation structures. Each module includes a landing page, `_Sidebar.md` navigation definition, lesson map, important-lessons checklist, numericals/exercises, implementation roadmap, research extensions and individual topic lesson stubs.
