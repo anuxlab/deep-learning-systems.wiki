@@ -1,102 +1,67 @@
-[[Module-01|Module 01 home]] | [[Module-01-Lesson-02|Next lesson →]]
-
 # Lesson 01: Scalars, vectors, matrices and tensors; dimensions, shapes, indexing and broadcasting
 
-**Parent module:** Module 01 — Linear Algebra, Vector Spaces and Tensor Mathematics  
+**Parent module:** [[Module-01|Module 01 home]]  
+**Reading sequence:** [[Module-01-Lesson-02|Next lesson]]
 
-## Introduction: Scalars, vectors, matrices and tensors; dimensions, shapes, indexing and broadcasting
+## 1. Learning purpose
 
-This lesson examines **Scalars, vectors, matrices and tensors; dimensions, shapes, indexing and broadcasting** as a building block of linear algebra, vector spaces and tensor mathematics. The central question is what problem this idea solves, what information it operates on, and how its mathematical or computational mechanism produces the desired result. In a deep-learning workflow, the topic should be understood at three levels: the conceptual purpose, the formal representation, and the behaviour observed in an implementation.
+This lesson focuses on **Scalars, vectors, matrices and tensors; dimensions, shapes, indexing and broadcasting**. Begin with the object being modelled, the assumptions under which the method is valid, and the exact input/output shapes. Then connect the local idea to the parent module rather than treating the equation as an isolated formula.
 
-Start by identifying the inputs, outputs, assumptions and dimensions involved. Work through a small example by hand before relying on a library implementation. When the topic involves learning, distinguish the model's forward computation from the objective and the parameter update; when it involves an architecture, trace the information flow and tensor shapes. Finally, consider when the method may fail and which later topics build on it.
+By the end of the lesson, you should be able to:
 
-## Learning purpose
-Begin with the motivation and prerequisites introduced in the lesson-specific introduction. Identify the inputs, outputs and assumptions before studying the formal details.
+- Define the concept precisely and identify its assumptions.
+- Explain the mathematical operation and the role of each symbol.
+- Work through a small example and check dimensions or probability constraints.
+- Implement a minimal version and compare it with a trusted library operation.
+- Identify at least one limitation and a relevant extension.
 
-## What to learn
-- Precise definition and terminology.
-- Motivation: what problem does this concept address?
-- Assumptions and where the concept applies.
-- Mathematical formulation, with every symbol defined.
-- Tensor shapes and computational interpretation, where relevant.
-- A small worked example.
-- Common misconceptions and failure cases.
-- Connections to earlier and later lessons.
+## 2. Conceptual explanation
 
-## Mathematical treatment
-Use the equations and mechanism described in the technical explanation below as a starting point. Define every symbol, check dimensions, and work through a small example that can be verified independently.
+The topic belongs to Module 01, so interpret it in the context of that module's central problem. Distinguish the mathematical object from its implementation: a tensor is data with named axes; a model is a composition of operations; an objective defines what is optimized; and an optimizer specifies how parameters are updated. For architecture topics, trace the information path from inputs to outputs. For learning topics, separate the forward computation, loss calculation, gradient computation and parameter update. For probabilistic topics, state the sample space and conditioning assumptions.
 
-## Implementation and verification
-Where applicable:
-- Build a minimal NumPy implementation.
-- Reproduce the operation in PyTorch.
-- Test shapes, boundary cases and numerical stability.
-- Compare outputs or gradients against an independent calculation.
+## 3. Mathematical connection
 
-## Check your understanding
-1. State the concept in your own words.
-2. What assumptions does it make?
-3. How does it connect to the other lessons in this module?
-4. What would fail if one of its assumptions were violated?
+For a batch matrix $X\in\mathbb{R}^{B\times d_{in}}$ and weights $W\in\mathbb{R}^{d_{in}\times d_{out}}$, a dense transformation is $Y=XW+b$. The inner dimensions must agree.
 
-## Further study
-Use the module reference list to identify a textbook treatment or original paper. Record which claims are supported by the source and which observations come from your own implementation.
+The expression is a module-level anchor. Apply only the parts relevant to this lesson. Define dimensions and conventions before manipulating it; do not infer tensor shape from a variable name. If a quantity is averaged, identify the reduction axis and denominator.
 
+## 4. Worked reasoning
+
+Construct the smallest non-trivial case that exposes the mechanism. Write each intermediate quantity, preserve its shape, and perform the arithmetic in a fixed order. Check invariants such as normalized probabilities, compatible matrix dimensions, non-negative variances, or a valid graph degree. Compare the hand calculation with a short numerical implementation. If the result differs, inspect conventions (batch-first versus sequence-first, logits versus probabilities, sum versus mean, padding and masking) before changing the mathematics.
+
+## 5. Implementation and verification
+
+Check a small matrix product by hand, then compare NumPy `X @ W` with the framework layer after accounting for weight-layout conventions.
+
+A reliable verification sequence is:
+
+1. Create a tiny deterministic input with known dimensions.
+2. Compute the result manually or with a short NumPy reference.
+3. Run the corresponding PyTorch operation.
+4. Compare values with a numerical tolerance appropriate to the dtype.
+5. Test a boundary case and an invalid-shape or invalid-parameter case.
+6. Record the library version and all relevant conventions.
+
+## 6. Common failure modes
+
+- Using an equation without checking its assumptions or dimensions.
+- Confusing a mathematical definition with one library's storage convention.
+- Reporting a result without its reduction, normalization or masking convention.
+- Validating only on a large dataset, where small implementation errors are difficult to isolate.
+- Treating a training metric as evidence of generalization without held-out evaluation.
+
+## 7. Exercises
+
+1. Define **Scalars, vectors, matrices and tensors; dimensions, shapes, indexing and broadcasting** in your own words and identify its inputs and outputs.
+2. State the assumptions and derive or explain the relevant equation.
+3. Work a small numerical example by hand.
+4. Implement the operation and verify it independently.
+5. Give one failure case and explain how you would detect it.
+
+## 8. Further reading and provenance
+
+Use the parent module's selected references and the course source-coverage map. Distinguish material directly covered by the course PDFs from prerequisite mathematics and advanced extensions. Do not describe an extension as a lecture topic unless the source explicitly supports that attribution.
 
 ---
 
-[[Module-01|Module 01 home]] | [[Module-01-Lesson-02|Next lesson →]]
-
-
-## Focused technical explanation
-
-### Concept and role
-
-**Scalars, vectors, matrices and tensors; dimensions, shapes, indexing and broadcasting** should be understood in relation to the central problem of Module 01: Linear algebra is the language used to represent data, parameters and transformations in neural networks. A vector may represent one example, a matrix a batch or a learned linear map, and a higher-order tensor a batch of images, sequences or feature maps. Shape discipline is not cosmetic: most implementation bugs in deep learning are dimension, broadcasting or layout errors.
-
-### Mathematical connection
-
-The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
-
-A dense layer for a batch of B examples is commonly written as
-
-$$
-Y = XW + \mathbf{1}b^\top,
-\qquad X\in\mathbb{R}^{B\times d_{\mathrm{in}}},
-\quad W\in\mathbb{R}^{d_{\mathrm{in}}\times d_{\mathrm{out}}}.
-$$
-
-The Euclidean norm and Frobenius norm are
-
-$$
-\|x\|_2 = \sqrt{\sum_i x_i^2},
-\qquad
-\|A\|_F = \sqrt{\sum_{i,j} A_{ij}^2}.
-$$
-
-A rank-r approximation from the singular value decomposition is
-$A=U\Sigma V^\top$ and $A_r=U_r\Sigma_rV_r^\top$.
-
-### How to reason through the topic
-
-Let a batch contain 32 vectors with 10 features and let a layer produce 4 outputs. Then X has shape (32, 10), W has shape (10, 4), and b has shape (4,). The result has shape (32, 4). A transpose error such as using W with shape (4, 10) should be caught before training.
-
-### Practical verification
-
-In NumPy, assert `X.shape[1] == W.shape[0]` before multiplication. In PyTorch, inspect `.shape`, `.dtype`, `.device`, and use `torch.testing.assert_close` to compare a hand calculation with the framework result.
-
-### Misconceptions to avoid
-
-Do not confuse a tensor's rank (number of axes) with matrix rank (dimension of its column space). Broadcasting can silently produce a valid but unintended shape. A transpose changes orientation; it is not a general substitute for reshaping. Eigenvectors are useful for square operators, while SVD applies to rectangular matrices as well.
-
-### Exercises
-
-1. Give a precise definition of **Scalars, vectors, matrices and tensors; dimensions, shapes, indexing and broadcasting** and state its assumptions.
-2. Construct a minimal numerical example and solve it by hand.
-3. Implement the operation for a small input and print every intermediate tensor shape.
-4. Compare the implementation against an independent calculation.
-5. Describe one failure mode and one research-level extension.
-
-### Reading and provenance
-
-This lesson belongs to the Module 01 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.
+[[Module-01|Module 01 home]]

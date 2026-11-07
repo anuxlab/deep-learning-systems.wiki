@@ -36,7 +36,7 @@ $$
 c_t=\sum_i \alpha_{t,i}h_i,\qquad \sum_i\alpha_{t,i}=1
 $$
 
-`e_(t,i)=score(s_(t−1),h_i)`, `α_(t,i)=softmax_i(e_(t,i))`, `c_t=Σ_i α_(t,i)h_i`.
+$e_(t,i)=score(s_(t−1),h_i)$, $α_(t,i)=softmax_i(e_(t,i))$, $c_t=Σ_i α_(t,i)h_i$.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

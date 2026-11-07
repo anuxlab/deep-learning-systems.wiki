@@ -36,7 +36,7 @@ $$
 \operatorname{softmax}(z_i)=\frac{e^{z_i}}{\sum_j e^{z_j}}
 $$
 
-`σ(z)=1/(1+e^(−z))`, `σ'=σ(1−σ)`; `tanh'=1−tanh²`; `ReLU(z)=max(0,z)`. `softmax(zᵢ)=e^{zᵢ}/Σⱼe^{zⱼ}`.
+`σ(z)=1/(1+e^(−z))`, `σ'=σ(1−σ)`; $tanh'=1−tanh²$; $ReLU(z)=max(0,z)$. `softmax(zᵢ)=e^{zᵢ}/Σⱼe^{zⱼ}`.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

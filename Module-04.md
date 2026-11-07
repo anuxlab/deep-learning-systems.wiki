@@ -36,7 +36,7 @@ $$
 \hat{y}=\begin{cases}1,&w^\top x+b\geq 0\\0,&w^\top x+b<0\end{cases}
 $$
 
-`z=wᵀx+b`; `ŷ=1` if z≥0, else 0. With labels y∈{−1,+1}, a misclassified example updates `w←w+ηyx`, `b←b+ηy`.
+$z=wᵀx+b$; `ŷ=1` if z≥0, else 0. With labels y∈{−1,+1}, a misclassified example updates `w←w+ηyx`, `b←b+ηy`.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

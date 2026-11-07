@@ -36,7 +36,7 @@ $$
 h_{l+1}=h_l+F(h_l)
 $$
 
-Glorot uniform bound `√(6/(fan_in+fan_out))`; He normal variance `2/fan_in`. Residual block `h_(l+1)=h_l+F(h_l)` when shapes agree.
+Glorot uniform bound `√(6/(fan_in+fan_out))`; He normal variance `2/fan_in`. Residual block $h_(l+1)=h_l+F(h_l)$ when shapes agree.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

@@ -36,7 +36,7 @@ $$
 Y = XW + b
 $$
 
-`Y=XW+b`, with X∈R^(B×d_in), W∈R^(d_in×d_out), b∈R^d_out and Y∈R^(B×d_out). `||x||₂=√(Σxᵢ²)`; `cos(x,y)=xᵀy/(||x||₂||y||₂)`; `A=UΣVᵀ`.
+$Y=XW+b$, with X∈R^(B×d_in), W∈R^(d_in×d_out), b∈R^d_out and Y∈R^(B×d_out). $\mid\midx\mid\mid₂=√(Σxᵢ²)$; `cos(x,y)=xᵀy/(||x||₂||y||₂)`; $A=UΣVᵀ$.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

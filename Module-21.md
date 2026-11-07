@@ -36,7 +36,7 @@ $$
 H^{(l+1)}=\sigma(\widetilde{D}^{-1/2}\widetilde{A}\widetilde{D}^{-1/2}H^{(l)}W^{(l)})
 $$
 
-`Ã=A+I`, `D̃_ii=Σ_j Ã_ij`; GCN `H^(l+1)=σ(D̃^(−1/2)ÃD̃^(−1/2)H^lW^l)`.
+$Ã=A+I$, $D̃_ii=Σ_j Ã_ij$; GCN `H^(l+1)=σ(D̃^(−1/2)ÃD̃^(−1/2)H^lW^l)`.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

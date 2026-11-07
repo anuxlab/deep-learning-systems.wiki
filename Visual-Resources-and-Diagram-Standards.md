@@ -23,7 +23,7 @@ GitHub documents Mermaid rendering in Wiki pages and Markdown files:
 ## 2. Mathematical notation
 
 Use GitHub-supported MathJax delimiters:
-- Inline: `$f(x)=Wx+b$`
+- Inline: $$f(x)=Wx+b$$
 - Display:
 
 $$

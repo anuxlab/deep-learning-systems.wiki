@@ -36,7 +36,7 @@ $$
 x_t=\sqrt{\bar{\alpha}_t}x_0+\sqrt{1-\bar{\alpha}_t}\epsilon,\qquad \epsilon\sim\mathcal{N}(0,I)
 $$
 
-`q(x_t|x_0)=N(√ᾱ_t x_0,(1−ᾱ_t)I)`, so `x_t=√ᾱ_t x_0+√(1−ᾱ_t)ε`. Noise objective `E[||ε−εθ(x_t,t)||²]`.
+$q(x_t\midx_0)=N(√ᾱ_t x_0,(1−ᾱ_t)I)$, so $x_t=√ᾱ_t x_0+√(1−ᾱ_t)ε$. Noise objective $E[\mid\midε−εθ(x_t,t)\mid\mid²]$.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

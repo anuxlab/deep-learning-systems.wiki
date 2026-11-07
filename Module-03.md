@@ -36,7 +36,7 @@ $$
 D_{\mathrm{KL}}(P\|Q)=\sum_i p_i\log\frac{p_i}{q_i}
 $$
 
-`P(A|B)=P(A∩B)/P(B)`; `P(θ|D)∝P(D|θ)P(θ)`. `H(P)=−Σp log p`; `H(P,Q)=−Σp log q`; `D_KL(P||Q)=Σp log(p/q)`. For one-hot class k, cross-entropy is `−log q_k`.
+`P(A|B)=P(A∩B)/P(B)`; $P(θ\midD)∝P(D\midθ)P(θ)$. $H(P)=−Σp log p$; $H(P,Q)=−Σp log q$; `D_KL(P||Q)=Σp log(p/q)`. For one-hot class k, cross-entropy is `−log q_k`.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

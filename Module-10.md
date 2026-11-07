@@ -36,7 +36,7 @@ $$
 \mathcal{L}_{\mathrm{total}}=\mathcal{L}_{\mathrm{data}}+\lambda\Omega(\theta)
 $$
 
-`L_total=L_data+λΩ(θ)`. Mixup: `x̃=λx_i+(1−λ)x_j`, `ỹ=λy_i+(1−λ)y_j`. Generalization gap is `R_test−R_train`.
+$L_total=L_data+λΩ(θ)$. Mixup: $x̃=λx_i+(1−λ)x_j$, $ỹ=λy_i+(1−λ)y_j$. Generalization gap is `R_test−R_train`.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

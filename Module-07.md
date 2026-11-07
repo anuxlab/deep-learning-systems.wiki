@@ -36,7 +36,7 @@ $$
 \frac{\partial L}{\partial W^{(l)}}=\delta^{(l)}(a^{(l-1)})^\top
 $$
 
-`δ(l)=((W(l+1))ᵀδ(l+1))⊙φ'(z(l))`; `∂L/∂W(l)=δ(l)(a(l−1))ᵀ`; `∂L/∂b(l)=δ(l)`.
+$δ(l)=((W(l+1))ᵀδ(l+1))⊙φ'(z(l))$; `∂L/∂W(l)=δ(l)(a(l−1))ᵀ`; `∂L/∂b(l)=δ(l)`.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

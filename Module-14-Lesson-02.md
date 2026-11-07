@@ -1,91 +1,67 @@
-[[Module-14|Module 14 home]] | [[Module-14-Lesson-01|← Previous lesson]] | [[Module-14-Lesson-03|Next lesson →]]
-
 # Lesson 02: Queries, keys and values
 
-**Parent module:** Module 14 — Transformer Architecture and Attention Mechanisms  
+**Parent module:** [[Module-14|Module 14 home]]  
+**Reading sequence:** [[Module-14-Lesson-01|Previous lesson]] · [[Module-14-Lesson-03|Next lesson]]
 
-## Introduction: Queries, keys and values
+## 1. Learning purpose
 
-This lesson examines **Queries, keys and values** as a building block of transformer architecture and attention mechanisms. The central question is what problem this idea solves, what information it operates on, and how its mathematical or computational mechanism produces the desired result. In a deep-learning workflow, the topic should be understood at three levels: the conceptual purpose, the formal representation, and the behaviour observed in an implementation.
+This lesson focuses on **Queries, keys and values**. Begin with the object being modelled, the assumptions under which the method is valid, and the exact input/output shapes. Then connect the local idea to the parent module rather than treating the equation as an isolated formula.
 
-Start by identifying the inputs, outputs, assumptions and dimensions involved. Work through a small example by hand before relying on a library implementation. When the topic involves learning, distinguish the model's forward computation from the objective and the parameter update; when it involves an architecture, trace the information flow and tensor shapes. Finally, consider when the method may fail and which later topics build on it.
+By the end of the lesson, you should be able to:
 
-## Learning purpose
-Begin with the motivation and prerequisites introduced in the lesson-specific introduction. Identify the inputs, outputs and assumptions before studying the formal details.
+- Define the concept precisely and identify its assumptions.
+- Explain the mathematical operation and the role of each symbol.
+- Work through a small example and check dimensions or probability constraints.
+- Implement a minimal version and compare it with a trusted library operation.
+- Identify at least one limitation and a relevant extension.
 
-## What to learn
-- Precise definition and terminology.
-- Motivation: what problem does this concept address?
-- Assumptions and where the concept applies.
-- Mathematical formulation, with every symbol defined.
-- Tensor shapes and computational interpretation, where relevant.
-- A small worked example.
-- Common misconceptions and failure cases.
-- Connections to earlier and later lessons.
+## 2. Conceptual explanation
 
-## Mathematical treatment
-Use the equations and mechanism described in the technical explanation below as a starting point. Define every symbol, check dimensions, and work through a small example that can be verified independently.
+The topic belongs to Module 14, so interpret it in the context of that module's central problem. Distinguish the mathematical object from its implementation: a tensor is data with named axes; a model is a composition of operations; an objective defines what is optimized; and an optimizer specifies how parameters are updated. For architecture topics, trace the information path from inputs to outputs. For learning topics, separate the forward computation, loss calculation, gradient computation and parameter update. For probabilistic topics, state the sample space and conditioning assumptions.
 
-## Implementation and verification
-Where applicable:
-- Build a minimal NumPy implementation.
-- Reproduce the operation in PyTorch.
-- Test shapes, boundary cases and numerical stability.
-- Compare outputs or gradients against an independent calculation.
+## 3. Mathematical connection
 
-## Check your understanding
-1. State the concept in your own words.
-2. What assumptions does it make?
-3. How does it connect to the other lessons in this module?
-4. What would fail if one of its assumptions were violated?
+Scaled dot-product attention is $\operatorname{Attention}(Q,K,V)=\operatorname{softmax}(QK^\top/\sqrt{d_k}+M)V$.
 
-## Further study
-Use the module reference list to identify a textbook treatment or original paper. Record which claims are supported by the source and which observations come from your own implementation.
+The expression is a module-level anchor. Apply only the parts relevant to this lesson. Define dimensions and conventions before manipulating it; do not infer tensor shape from a variable name. If a quantity is averaged, identify the reduction axis and denominator.
 
+## 4. Worked reasoning
+
+Construct the smallest non-trivial case that exposes the mechanism. Write each intermediate quantity, preserve its shape, and perform the arithmetic in a fixed order. Check invariants such as normalized probabilities, compatible matrix dimensions, non-negative variances, or a valid graph degree. Compare the hand calculation with a short numerical implementation. If the result differs, inspect conventions (batch-first versus sequence-first, logits versus probabilities, sum versus mean, padding and masking) before changing the mathematics.
+
+## 5. Implementation and verification
+
+Print Q, K, V and attention-score shapes. Test a causal mask by verifying that future positions receive zero probability.
+
+A reliable verification sequence is:
+
+1. Create a tiny deterministic input with known dimensions.
+2. Compute the result manually or with a short NumPy reference.
+3. Run the corresponding PyTorch operation.
+4. Compare values with a numerical tolerance appropriate to the dtype.
+5. Test a boundary case and an invalid-shape or invalid-parameter case.
+6. Record the library version and all relevant conventions.
+
+## 6. Common failure modes
+
+- Using an equation without checking its assumptions or dimensions.
+- Confusing a mathematical definition with one library's storage convention.
+- Reporting a result without its reduction, normalization or masking convention.
+- Validating only on a large dataset, where small implementation errors are difficult to isolate.
+- Treating a training metric as evidence of generalization without held-out evaluation.
+
+## 7. Exercises
+
+1. Define **Queries, keys and values** in your own words and identify its inputs and outputs.
+2. State the assumptions and derive or explain the relevant equation.
+3. Work a small numerical example by hand.
+4. Implement the operation and verify it independently.
+5. Give one failure case and explain how you would detect it.
+
+## 8. Further reading and provenance
+
+Use the parent module's selected references and the course source-coverage map. Distinguish material directly covered by the course PDFs from prerequisite mathematics and advanced extensions. Do not describe an extension as a lecture topic unless the source explicitly supports that attribution.
 
 ---
 
-[[Module-14|Module 14 home]] | [[Module-14-Lesson-01|← Previous lesson]] | [[Module-14-Lesson-03|Next lesson →]]
-
-
-## Focused technical explanation
-
-### Concept and role
-
-**Queries, keys and values** should be understood in relation to the central problem of Module 14: The Transformer replaces recurrent sequence transitions with attention and position-wise feedforward layers. Multi-head self-attention lets each token aggregate information from other tokens. Residual connections, normalization and positional information make the stack trainable and order-aware.
-
-### Mathematical connection
-
-The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
-
-Scaled dot-product attention:
-$$
-\operatorname{Attention}(Q,K,V)=
-\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V.
-$$
-
-For one head, $Q=XW_Q$, $K=XW_K$, $V=XW_V$. Multi-head attention concatenates head outputs and applies $W_O$.
-
-### How to reason through the topic
-
-With token representations X of shape (B,T,d_model), projections produce Q,K,V of shape (B,h,T,d_k), where $d_k=d_{model}/h$. The attention matrix per head has shape (B,h,T,T). A causal mask prevents position t from attending to future positions.
-
-### Practical verification
-
-Build a single attention head with explicit tensor shapes before using `nn.MultiheadAttention`. Test causal masking, padding masks, attention dimensions and residual shape compatibility.
-
-### Misconceptions to avoid
-
-Self-attention is permutation equivariant without positional information. The standard attention matrix costs O(T^2) memory and compute in sequence length. Encoder self-attention, decoder causal self-attention and cross-attention are distinct.
-
-### Exercises
-
-1. Give a precise definition of **Queries, keys and values** and state its assumptions.
-2. Construct a minimal numerical example and solve it by hand.
-3. Implement the operation for a small input and print every intermediate tensor shape.
-4. Compare the implementation against an independent calculation.
-5. Describe one failure mode and one research-level extension.
-
-### Reading and provenance
-
-This lesson belongs to the Module 14 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.
+[[Module-14|Module 14 home]]

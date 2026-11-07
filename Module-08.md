@@ -36,7 +36,7 @@ $$
 \theta_t=\theta_{t-1}-\eta\,\widehat{m}_t/(\sqrt{\widehat{v}_t}+\epsilon)
 $$
 
-`L(θ+Δ)≈L(θ)+gᵀΔ+½ΔᵀHΔ`. Momentum: `v_t=βv_{t−1}+g_t`, `θ_t=θ_{t−1}−ηv_t`. Global clipping scales g by `min(1,c/||g||₂)`.
+`L(θ+Δ)≈L(θ)+gᵀΔ+½ΔᵀHΔ`. Momentum: $v_t=βv_{t−1}+g_t$, $θ_t=θ_{t−1}−ηv_t$. Global clipping scales g by `min(1,c/||g||₂)`.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

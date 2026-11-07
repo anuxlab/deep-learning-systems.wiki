@@ -36,7 +36,7 @@ $$
 W'=W+BA
 $$
 
-Source risk `R_s=E_{P_s}[ℓ]` may differ from target risk `R_t=E_{P_t}[ℓ]`. LoRA uses `W'=W+BA`, often scaled by α/r, where A and B are low-rank trainable matrices.
+Source risk $R_s=E_{P_s}[ℓ]$ may differ from target risk $R_t=E_{P_t}[ℓ]$. LoRA uses $W'=W+BA$, often scaled by α/r, where A and B are low-rank trainable matrices.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

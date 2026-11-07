@@ -36,7 +36,7 @@ $$
 \mathcal{L}_{\mathrm{LM}}(\theta)=-\sum_t\log p_\theta(x_t|x_{<t})
 $$
 
-`L=−Σ_t log pθ(x_t|x_<t)`. Temperature sampling `p=softmax(z/T)`. Lower T sharpens the distribution; higher T flattens it.
+$L=−Σ_t log pθ(x_t\midx_<t)$. Temperature sampling `p=softmax(z/T)`. Lower T sharpens the distribution; higher T flattens it.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

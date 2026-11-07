@@ -36,7 +36,7 @@ $$
 \mathcal{L}_{\mathrm{ELBO}}=\mathbb{E}_{q_\phi(z|x)}[\log p_\theta(x|z)]-D_{\mathrm{KL}}(q_\phi(z|x)\|p(z))
 $$
 
-`ELBO=E_q[log pθ(x|z)]−D_KL(qφ(z|x)||p(z))`. For diagonal Gaussian q and standard normal p, KL=`½Σ(μ²+σ²−logσ²−1)`.
+$ELBO=E_q[log pθ(x\midz)]−D_KL(qφ(z\midx)\mid\midp(z))$. For diagonal Gaussian q and standard normal p, KL=$½Σ(μ²+σ²−logσ²−1)$.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

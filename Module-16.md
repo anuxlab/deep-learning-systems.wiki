@@ -36,7 +36,7 @@ $$
 \mathcal{L}_{\mathrm{recon}}=\|x-\hat{x}\|_2^2
 $$
 
-`z=fθ(x)`, `x̂=gφ(z)`. MSE=`||x−x̂||²`; denoising objective `E[ℓ(x,g(f(x̃)))]`; sparsity may use `λ||z||₁`.
+$z=fθ(x)$, $x̂=gφ(z)$. MSE=$\mid\midx−x̂\mid\mid²$; denoising objective `E[ℓ(x,g(f(x̃)))]`; sparsity may use $λ\mid\midz\mid\mid₁$.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 

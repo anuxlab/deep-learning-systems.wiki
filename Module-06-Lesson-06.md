@@ -1,98 +1,67 @@
-[[Module-06|Module 06 home]] | [[Module-06-Lesson-05|← Previous lesson]] | [[Module-06-Lesson-07|Next lesson →]]
-
 # Lesson 06: Empirical versus population risk
 
-**Parent module:** Module 06 — Loss Functions, Gradient Descent and Empirical Risk Minimization  
+**Parent module:** [[Module-06|Module 06 home]]  
+**Reading sequence:** [[Module-06-Lesson-05|Previous lesson]] · [[Module-06-Lesson-07|Next lesson]]
 
-## Introduction: Empirical versus population risk
+## 1. Learning purpose
 
-This lesson examines **Empirical versus population risk** as a building block of loss functions, gradient descent and empirical risk minimization. The central question is what problem this idea solves, what information it operates on, and how its mathematical or computational mechanism produces the desired result. In a deep-learning workflow, the topic should be understood at three levels: the conceptual purpose, the formal representation, and the behaviour observed in an implementation.
+This lesson focuses on **Empirical versus population risk**. Begin with the object being modelled, the assumptions under which the method is valid, and the exact input/output shapes. Then connect the local idea to the parent module rather than treating the equation as an isolated formula.
 
-Start by identifying the inputs, outputs, assumptions and dimensions involved. Work through a small example by hand before relying on a library implementation. When the topic involves learning, distinguish the model's forward computation from the objective and the parameter update; when it involves an architecture, trace the information flow and tensor shapes. Finally, consider when the method may fail and which later topics build on it.
+By the end of the lesson, you should be able to:
 
-## Learning purpose
-Begin with the motivation and prerequisites introduced in the lesson-specific introduction. Identify the inputs, outputs and assumptions before studying the formal details.
+- Define the concept precisely and identify its assumptions.
+- Explain the mathematical operation and the role of each symbol.
+- Work through a small example and check dimensions or probability constraints.
+- Implement a minimal version and compare it with a trusted library operation.
+- Identify at least one limitation and a relevant extension.
 
-## What to learn
-- Precise definition and terminology.
-- Motivation: what problem does this concept address?
-- Assumptions and where the concept applies.
-- Mathematical formulation, with every symbol defined.
-- Tensor shapes and computational interpretation, where relevant.
-- A small worked example.
-- Common misconceptions and failure cases.
-- Connections to earlier and later lessons.
+## 2. Conceptual explanation
 
-## Mathematical treatment
-Use the equations and mechanism described in the technical explanation below as a starting point. Define every symbol, check dimensions, and work through a small example that can be verified independently.
+The topic belongs to Module 06, so interpret it in the context of that module's central problem. Distinguish the mathematical object from its implementation: a tensor is data with named axes; a model is a composition of operations; an objective defines what is optimized; and an optimizer specifies how parameters are updated. For architecture topics, trace the information path from inputs to outputs. For learning topics, separate the forward computation, loss calculation, gradient computation and parameter update. For probabilistic topics, state the sample space and conditioning assumptions.
 
-## Implementation and verification
-Where applicable:
-- Build a minimal NumPy implementation.
-- Reproduce the operation in PyTorch.
-- Test shapes, boundary cases and numerical stability.
-- Compare outputs or gradients against an independent calculation.
+## 3. Mathematical connection
 
-## Check your understanding
-1. State the concept in your own words.
-2. What assumptions does it make?
-3. How does it connect to the other lessons in this module?
-4. What would fail if one of its assumptions were violated?
+Empirical risk is $\hat R(\theta)=\frac1N\sum_{i=1}^N\ell(f_\theta(x_i),y_i)$. A gradient step is $\theta_{t+1}=\theta_t-\eta\nabla_\theta\hat R(\theta_t)$.
 
-## Further study
-Use the module reference list to identify a textbook treatment or original paper. Record which claims are supported by the source and which observations come from your own implementation.
+The expression is a module-level anchor. Apply only the parts relevant to this lesson. Define dimensions and conventions before manipulating it; do not infer tensor shape from a variable name. If a quantity is averaged, identify the reduction axis and denominator.
 
+## 4. Worked reasoning
+
+Construct the smallest non-trivial case that exposes the mechanism. Write each intermediate quantity, preserve its shape, and perform the arithmetic in a fixed order. Check invariants such as normalized probabilities, compatible matrix dimensions, non-negative variances, or a valid graph degree. Compare the hand calculation with a short numerical implementation. If the result differs, inspect conventions (batch-first versus sequence-first, logits versus probabilities, sum versus mean, padding and masking) before changing the mathematics.
+
+## 5. Implementation and verification
+
+Compute a loss and one gradient update on a tiny dataset. Make the reduction (sum or mean) and learning-rate convention explicit.
+
+A reliable verification sequence is:
+
+1. Create a tiny deterministic input with known dimensions.
+2. Compute the result manually or with a short NumPy reference.
+3. Run the corresponding PyTorch operation.
+4. Compare values with a numerical tolerance appropriate to the dtype.
+5. Test a boundary case and an invalid-shape or invalid-parameter case.
+6. Record the library version and all relevant conventions.
+
+## 6. Common failure modes
+
+- Using an equation without checking its assumptions or dimensions.
+- Confusing a mathematical definition with one library's storage convention.
+- Reporting a result without its reduction, normalization or masking convention.
+- Validating only on a large dataset, where small implementation errors are difficult to isolate.
+- Treating a training metric as evidence of generalization without held-out evaluation.
+
+## 7. Exercises
+
+1. Define **Empirical versus population risk** in your own words and identify its inputs and outputs.
+2. State the assumptions and derive or explain the relevant equation.
+3. Work a small numerical example by hand.
+4. Implement the operation and verify it independently.
+5. Give one failure case and explain how you would detect it.
+
+## 8. Further reading and provenance
+
+Use the parent module's selected references and the course source-coverage map. Distinguish material directly covered by the course PDFs from prerequisite mathematics and advanced extensions. Do not describe an extension as a lecture topic unless the source explicitly supports that attribution.
 
 ---
 
-[[Module-06|Module 06 home]] | [[Module-06-Lesson-05|← Previous lesson]] | [[Module-06-Lesson-07|Next lesson →]]
-
-
-## Focused technical explanation
-
-### Concept and role
-
-**Empirical versus population risk** should be understood in relation to the central problem of Module 06: Learning is framed as empirical risk minimization: choose parameters that minimize average loss on observed examples. Loss functions encode the task and the optimization objective; gradient descent supplies an iterative method for reducing that objective.
-
-### Mathematical connection
-
-The following equations are the principal mathematical framework for this module. Select the terms that directly apply to this lesson and define all symbols before using them.
-
-Empirical risk:
-$$
-\hat R(\theta)=\frac1N\sum_{i=1}^{N}\ell(f_\theta(x_i),y_i).
-$$
-
-Gradient descent:
-$$
-\theta_{t+1}=\theta_t-\eta\nabla_\theta\hat R(\theta_t).
-$$
-
-Binary cross-entropy for a logit z and label y:
-$$
-\ell(z,y)=-y\log\sigma(z)-(1-y)\log(1-\sigma(z)).
-$$
-
-### How to reason through the topic
-
-For squared error $L(w)=\frac12(w-2)^2$, at w=0 the gradient is -2. With learning rate 0.1, one update gives w=0.2. The objective falls from 2 to 1.62, illustrating a local descent step.
-
-### Practical verification
-
-Compare MSE, MAE, binary cross-entropy and categorical cross-entropy on small hand-computable examples. Plot loss against a scalar parameter and verify the gradient numerically.
-
-### Misconceptions to avoid
-
-The loss function is not the same as the evaluation metric. Learning rate controls step size, not model capacity. A lower training loss does not guarantee better generalization. Class imbalance may require weighting, resampling or a task-specific objective.
-
-### Exercises
-
-1. Give a precise definition of **Empirical versus population risk** and state its assumptions.
-2. Construct a minimal numerical example and solve it by hand.
-3. Implement the operation for a small input and print every intermediate tensor shape.
-4. Compare the implementation against an independent calculation.
-5. Describe one failure mode and one research-level extension.
-
-### Reading and provenance
-
-This lesson belongs to the Module 06 curriculum. Its scope classification on this page distinguishes course-core content from foundations and extensions. Consult the module's reference list and the primary paper for the exact historical formulation.
+[[Module-06|Module 06 home]]

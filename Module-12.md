@@ -36,7 +36,7 @@ $$
 h_t=\phi(W_{xh}x_t+W_{hh}h_{t-1}+b_h)
 $$
 
-`h_t=φ(W_xx x_t+W_hh h_(t−1)+b)`. LSTM: `c_t=f_t⊙c_(t−1)+i_t⊙ĉ_t`; `h_t=o_t⊙tanh(c_t)`.
+$h_t=φ(W_xx x_t+W_hh h_(t−1)+b)$. LSTM: $c_t=f_t⊙c_(t−1)+i_t⊙ĉ_t$; $h_t=o_t⊙tanh(c_t)$.
 
 The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
 
