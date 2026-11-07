@@ -8,3 +8,6 @@
 - `Visual-Resources-and-Diagram-Standards.md` documents GitHub math, Mermaid and image attribution
 - No source PDF files are included
 - No references to the two source PDF filenames remain
+
+- 26 additional focused submodule pages for Modules 01–10
+- `Foundations-Submodule-Index.md` and `Learning-Optimization-Submodule-Index.md` provide early-entry navigation

@@ -40,3 +40,13 @@ The 24 curriculum modules now include mathematical formulations, worked reasonin
 ## Content status
 
 The Wiki is a detailed technical learning resource and authoring base. It does not claim that every implementation, benchmark, trained model or experimental result has already been completed. Practical work should be marked complete only after code, tests, configuration and results are committed.
+
+
+## Focused study paths for the first ten modules
+
+The first two curriculum parts now have additional topic-specific pages so readers can enter directly at the concept they want to study:
+
+- [[Foundations-Submodule-Index|Mathematical & Theoretical Foundations — focused submodule index]]
+- [[Learning-Optimization-Submodule-Index|Learning & Optimization — focused submodule index]]
+
+Each submodule title identifies its subject explicitly. Labels distinguish **Course Core**, **Foundation**, **Implementation Foundation** and **Advanced Extension** material. The parent modules remain the main curriculum structure; the new pages provide deeper, more focused navigation.

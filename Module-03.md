@@ -20,6 +20,14 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [[Module-03-Research-Extensions|Research Extensions]]
 - [[Module-03-probability-statistics-information-theory|Master curriculum module specification]]
 
+## Focused submodules and topic extensions
+
+Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+
+- [[Module-03A-Probability-Distributions-and-Bayes|03A — Probability, Random Variables and Common Distributions]] — [FOUNDATION] [MATHEMATICAL]
+- [[Module-03B-Joint-Conditional-Statistics-and-Estimation|03B — Joint Distributions, Covariance, Sampling and Maximum Likelihood]] — [FOUNDATION] [STATISTICAL]
+- [[Module-03C-Information-Theory-and-Probabilistic-Losses|03C — Entropy, Cross-Entropy, KL Divergence and Mutual Information]] — [FOUNDATION] [CORE MATHEMATICAL]
+
 ## Topic-wise lessons
 1. [[Module-03-Lesson-01|Events, sample spaces, conditional probability and Bayes' theorem]]
 2. [[Module-03-Lesson-02|Discrete/continuous variables; PMF, PDF and CDF]]

@@ -20,6 +20,14 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [[Module-01-Research-Extensions|Research Extensions]]
 - [[Module-01-linear-algebra-vector-spaces-tensor-mathematics|Master curriculum module specification]]
 
+## Focused submodules and topic extensions
+
+Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+
+- [[Module-01A-Vector-Matrix-Tensor-Foundations|01A — Scalars, Vectors, Matrices and Tensors]] — [FOUNDATION] [MATHEMATICAL]
+- [[Module-01B-Linear-Algebra-for-Learning|01B — Linear Algebra: Dot Products, Norms, Geometry and Subspaces]] — [FOUNDATION] [MATHEMATICAL]
+- [[Module-01C-Rank-Eigenvalues-SVD-and-Tensor-Operations|01C — Rank, Eigenvalues, SVD and Tensor Operations]] — [FOUNDATION] [ADVANCED MATHEMATICAL]
+
 ## Topic-wise lessons
 1. [[Module-01-Lesson-01|Scalars, vectors, matrices and tensors; dimensions, shapes, indexing and broadcasting]]
 2. [[Module-01-Lesson-02|Vector operations, dot/inner products and matrix multiplication]]

@@ -16,3 +16,11 @@
 - Mermaid diagrams in this package are original explanatory diagrams.
 - External paper figures are not copied into this package. Use the source paper links and verify reuse terms before embedding any third-party image.
 - Implementations, tests, benchmarks and trained checkpoints must be added and validated separately before being marked complete.
+
+## Foundations and optimization navigation update
+
+- Added 26 independently navigable, explicitly named submodules under Modules 01–10.
+- Split mathematical foundations into tensors/linear algebra, calculus/autodiff, probability/statistics/information theory, neuron/perceptron theory and activation/expressivity topics.
+- Split learning and optimization into loss functions/ERM, gradient descent, forward propagation/backpropagation, loss landscapes, optimizer families, learning-rate schedules, initialization, normalization, regularization, augmentation and generalization.
+- Added `[COURSE CORE]`, `[FOUNDATION]`, `[IMPLEMENTATION]`, `[MATHEMATICAL]`, `[OPTIMIZATION]` and `[ADVANCED ...]` scope labels.
+- Added two section-specific submodule indexes and updated parent-module pages, Home, All-Modules and the global sidebar.

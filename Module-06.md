@@ -20,6 +20,14 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [[Module-06-Research-Extensions|Research Extensions]]
 - [[Module-06-loss-functions-gradient-descent-empirical-risk-minimization|Master curriculum module specification]]
 
+## Focused submodules and topic extensions
+
+Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+
+- [[Module-06A-Loss-Functions-for-Regression-and-Classification|06A — Loss Functions: Regression, Classification and Surrogate Objectives]] — [COURSE CORE] [MATHEMATICAL]
+- [[Module-06B-Empirical-Risk-and-Probabilistic-Objectives|06B — Empirical Risk, Population Risk, Likelihood and ERM]] — [FOUNDATION] [STATISTICAL LEARNING]
+- [[Module-06C-Gradient-Descent-and-Learning-Rate|06C — Batch, Stochastic and Mini-Batch Gradient Descent]] — [COURSE CORE] [OPTIMIZATION]
+
 ## Topic-wise lessons
 1. [[Module-06-Lesson-01|Prediction, target, residual and objective]]
 2. [[Module-06-Lesson-02|0–1 loss and differentiable surrogate losses]]

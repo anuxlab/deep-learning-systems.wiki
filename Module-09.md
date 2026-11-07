@@ -20,6 +20,13 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [[Module-09-Research-Extensions|Research Extensions]]
 - [[Module-09-weight-initialization-normalization-gradient-flow|Master curriculum module specification]]
 
+## Focused submodules and topic extensions
+
+Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+
+- [[Module-09A-Initialization-and-Gradient-Flow|09A — Weight Initialization, Symmetry Breaking and Signal Propagation]] — [COURSE CORE / SELF-STUDY FOUNDATION] [MATHEMATICAL]
+- [[Module-09B-Normalization-and-Residual-Gradient-Paths|09B — BatchNorm, LayerNorm, GroupNorm, RMSNorm and Residual Connections]] — [COURSE CORE + EXTENSIONS] [ARCHITECTURE]
+
 ## Topic-wise lessons
 1. [[Module-09-Lesson-01|Zero/random initialization and symmetry breaking]]
 2. [[Module-09-Lesson-02|Xavier/Glorot, He/Kaiming and LeCun initialization]]

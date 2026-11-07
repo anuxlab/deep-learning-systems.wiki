@@ -20,6 +20,14 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [[Module-02-Research-Extensions|Research Extensions]]
 - [[Module-02-calculus-multivariable-calculus-matrix-differentiation|Master curriculum module specification]]
 
+## Focused submodules and topic extensions
+
+Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+
+- [[Module-02A-Differential-Calculus-and-Chain-Rule|02A — Limits, Derivatives and the Chain Rule]] — [FOUNDATION] [MATHEMATICAL]
+- [[Module-02B-Multivariable-Calculus-Gradient-Jacobian-Hessian|02B — Partial Derivatives, Gradients, Jacobians and Hessians]] — [FOUNDATION] [MATHEMATICAL]
+- [[Module-02C-Automatic-Differentiation-and-Gradient-Checks|02C — Computational Graphs, Automatic Differentiation and Gradient Checks]] — [CORE FOUNDATION] [IMPLEMENTATION]
+
 ## Topic-wise lessons
 1. [[Module-02-Lesson-01|Limits, continuity and differentiability]]
 2. [[Module-02-Lesson-02|Derivative rules and chain rule]]

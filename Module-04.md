@@ -20,6 +20,13 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [[Module-04-Research-Extensions|Research Extensions]]
 - [[Module-04-biological-neurons-mp-neurons-perceptrons|Master curriculum module specification]]
 
+## Focused submodules and topic extensions
+
+Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+
+- [[Module-04A-Biological-and-MP-Neuron-Models|04A — Biological Neuron Analogy and McCulloch–Pitts Threshold Neuron]] — [COURSE CORE] [THEORETICAL FOUNDATION]
+- [[Module-04B-Perceptron-Geometry-and-Learning|04B — Perceptron, Linear Separability, Decision Geometry and XOR]] — [COURSE CORE] [MATHEMATICAL]
+
 ## Topic-wise lessons
 1. [[Module-04-Lesson-01|Biological neuron: dendrites, soma, axon and synapse]]
 2. [[Module-04-Lesson-02|Excitatory and inhibitory inputs]]

@@ -20,6 +20,13 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [[Module-07-Research-Extensions|Research Extensions]]
 - [[Module-07-feedforward-neural-networks-backpropagation|Master curriculum module specification]]
 
+## Focused submodules and topic extensions
+
+Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+
+- [[Module-07A-Feedforward-Networks-and-Forward-Propagation|07A — Feedforward Networks, Layers and Forward Propagation]] — [COURSE CORE] [ARCHITECTURE]
+- [[Module-07B-Backpropagation-and-Gradient-Verification|07B — Backpropagation: Chain Rule, Vectorization and Gradient Checking]] — [COURSE CORE] [MATHEMATICAL IMPLEMENTATION]
+
 ## Topic-wise lessons
 1. [[Module-07-Lesson-01|Layers, neurons, weights, biases and hidden representations]]
 2. [[Module-07-Lesson-02|Forward propagation: scalar and vectorized]]

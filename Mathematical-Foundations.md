@@ -73,3 +73,8 @@ KL divergence is non-negative but generally asymmetric.
 - [ ] Explain why KL divergence is asymmetric.
 - [ ] Explain numerical instability in softmax and logarithms.
 - [ ] Verify an analytical gradient numerically.
+
+
+## Focused topic navigation
+
+[[Foundations-Submodule-Index|Open the focused submodule index]]. The foundational sequence is also divided into named pages for tensor mathematics, linear algebra, calculus, probability, information theory, neuron models, perceptrons, activations and expressivity.

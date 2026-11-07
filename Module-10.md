@@ -20,6 +20,14 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [[Module-10-Research-Extensions|Research Extensions]]
 - [[Module-10-regularization-generalization-learning-theory|Master curriculum module specification]]
 
+## Focused submodules and topic extensions
+
+Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+
+- [[Module-10A-Regularization-Penalties-and-Stochastic-Methods|10A — Regularization: L1, L2, Weight Decay, Dropout and Stochastic Depth]] — [COURSE CORE] [GENERALIZATION]
+- [[Module-10B-Data-Augmentation-and-Training-Strategies|10B — Data Augmentation, Label Smoothing, Mixup, CutMix and Ensembles]] — [COURSE CORE + EXTENSIONS] [GENERALIZATION]
+- [[Module-10C-Generalization-Bias-Variance-and-Evaluation|10C — Generalization, Bias–Variance, Data Leakage and Double Descent]] — [FOUNDATION] [STATISTICAL LEARNING THEORY]
+
 ## Topic-wise lessons
 1. [[Module-10-Lesson-01|Train/validation/test splits and data leakage]]
 2. [[Module-10-Lesson-02|Underfitting, overfitting and generalization gap]]

@@ -33,3 +33,8 @@ Respect dataset licenses. Do not commit credentials, private data or sensitive i
 
 ## Status labels
 Use `Planned`, `In Progress`, `Implemented` or `Validated`. A notebook that runs once is not automatically validated.
+
+
+## Focused optimization and learning navigation
+
+[[Learning-Optimization-Submodule-Index|Open the focused submodule index]]. Learning and optimization topics are separated into focused pages for objectives, ERM, gradient descent, forward/backpropagation, optimizer families, initialization, normalization, regularization and generalization.

@@ -20,6 +20,13 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [[Module-05-Research-Extensions|Research Extensions]]
 - [[Module-05-activation-functions-neural-network-units-expressivity|Master curriculum module specification]]
 
+## Focused submodules and topic extensions
+
+Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+
+- [[Module-05A-Activation-Functions-and-Gradients|05A — Activation Functions, Output Units and Gradient Behaviour]] — [COURSE CORE] [THEORETICAL]
+- [[Module-05B-Nonlinearity-Expressivity-and-Approximation|05B — Nonlinearity, Decision Regions, Universal Approximation and Depth]] — [FOUNDATION] [ADVANCED THEORY]
+
 ## Topic-wise lessons
 1. [[Module-05-Lesson-01|Linear, step and sigmoid units]]
 2. [[Module-05-Lesson-02|Tanh, ReLU, Leaky ReLU, PReLU, ELU, GELU, SiLU/Swish and Mish]]

@@ -20,6 +20,14 @@ This module is a self-contained learning unit within the larger Deep Learning cu
 - [[Module-08-Research-Extensions|Research Extensions]]
 - [[Module-08-deep-network-optimization-loss-landscapes|Master curriculum module specification]]
 
+## Focused submodules and topic extensions
+
+Each page below isolates a specific concept or closely related group of concepts. The labels make its role in the curriculum visible at first glance.
+
+- [[Module-08A-Optimization-Landscapes-and-Conditioning|08A — Optimization Landscapes: Convexity, Saddles, Plateaus and Conditioning]] — [FOUNDATION] [OPTIMIZATION THEORY]
+- [[Module-08B-First-and-Second-Order-Optimizer-Families|08B — Optimizer Families: Momentum, Nesterov, AdaGrad, RMSProp, Adam and AdamW]] — [COURSE CORE] [OPTIMIZATION]
+- [[Module-08C-Learning-Rate-Schedules-and-Training-Diagnostics|08C — Learning-Rate Schedules, Warm-Up, Clipping and Diagnostics]] — [CORE PRACTICE] [OPTIMIZATION]
+
 ## Topic-wise lessons
 1. [[Module-08-Lesson-01|Local/global minima, saddle points, plateaus and cliffs]]
 2. [[Module-08-Lesson-02|Convexity, concavity and non-convex objectives]]
