@@ -1,44 +1,17 @@
-# Deep Learning: From Mathematical Foundations to Advanced Research
+# Deep Learning Wiki — GitHub-native edition
 
-Initial Git repository Wiki documentation package.
+This folder contains pages ready to copy into the cloned GitHub Wiki repository.
 
-## Start here
-- `wiki/Home.md`
-- `wiki/Curriculum-Map.md`
-- `wiki/Learning-Path.md`
-- `wiki/Mathematical-Foundations.md`
-- `wiki/All-Modules.md`
+## Publish
+1. Open the repository Wiki and select **Clone this wiki locally**.
+2. Clone the Wiki Git repository.
+3. Copy every `.md` file in this folder into the cloned Wiki repository root.
+4. Commit and push the changes.
 
-## Contents
-- 24 detailed module pages
-- Master curriculum and learning path
-- Mathematical foundations
-- Source coverage versus extensions
-- Notebook roadmap
-- Implementation and research standards
-- Glossary, references and wiki maintenance guidance
+## Navigation design
+GitHub Wiki supports one shared sidebar per repository. This package uses one global `_Sidebar.md` linking to all 24 module landing pages. Each module has its own landing page and supporting navigation pages. Every lesson has a return-to-module link and previous/next lesson links.
 
-## Suggested repository structure
-```text
-deep-learning-from-scratch/
-├── README.md
-├── wiki/
-├── notebooks/
-├── src/
-├── experiments/
-├── datasets/
-├── reports/
-└── assets/
-```
+Module-specific navigation is therefore embedded in module and lesson pages, rather than implemented as separate active sidebars.
 
-The notebooks, source implementations and experiments are future work. This ZIP is the initial documentation layer, not a claim that every topic is already implemented or validated.
-
-Scope labels:
-- Course Core — explicitly represented in the supplied lecture PDFs.
-- Essential Foundation — added prerequisite or explanatory material.
-- Advanced Extension — broader research/modern material.
-
-
-## Module-wise navigation expansion
-
-The `module-wikis/` directory adds 24 module-specific navigation structures. Each module includes a landing page, `_Sidebar.md` navigation definition, lesson map, important-lessons checklist, numericals/exercises, implementation roadmap, research extensions and individual topic lesson stubs.
+## Scope and status
+This is a structured documentation and lesson-authoring scaffold. Lesson pages specify what should be taught, derived, implemented and tested; they are not represented as fully written textbook chapters or completed experiments.
