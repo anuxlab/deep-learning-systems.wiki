@@ -1,125 +1,218 @@
-# Module 21: Graph Neural Networks and Graph Convolutional Networks
+# Module 21 — Graph Neural Networks and Graph Convolutional Networks
 
-**Curriculum part:** Specialized and Modern Deep Learning  
-**Study level:** Advanced  
-**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
+⬅️ [Module 20](Module-20) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 22](Module-22) ➡️
 
-## 1. Why this module matters
+> **Level:** Advanced · **Prerequisites:** Modules [01](Module-01) (eigendecomposition), [07](Module-07), [14](Module-14) · **Time:** about 8–9 hours
 
-GNNs model relational data where examples are nodes, edges or whole graphs. Message passing aggregates information from neighbours.
-
-## 2. Learning objectives
-
-After studying this module, you should be able to:
-
-- Explain the central problem and assumptions of the methods covered.
-- Interpret the principal mathematical objects, equations and tensor dimensions.
-- Work through a small numerical example without relying on a framework.
-- Implement or verify the central operation using NumPy or PyTorch.
-- Identify failure modes and select appropriate follow-up material.
-
-## 3. Prerequisites and connections
-
-**Prerequisites:** Modules 01–03, 06–09 and basic graph theory.
-
-The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
-
-## 4. Core concepts and theory
-
-A graph G=(V,E) has nodes, edges and optional features. Tasks include node classification, link prediction and graph classification. Graphs have no canonical node order. A message-passing layer forms neighbour messages, aggregates with a permutation-invariant function such as sum/mean/max, then updates node state. A k-layer model receives information from at most k-hop neighbourhoods. GCN adds self-loops and degree normalization. Deep message passing can oversmooth node representations.
-
-## 5. Mathematical formulation
-
-A compact form of the central operation is:
-
-$$
-H^{(l+1)}=\sigma(\widetilde{D}^{-1/2}\widetilde{A}\widetilde{D}^{-1/2}H^{(l)}W^{(l)})
-$$
-
-$Ã=A+I$, $D̃_ii=Σ_j Ã_ij$; GCN `H^(l+1)=σ(D̃^(−1/2)ÃD̃^(−1/2)H^lW^l)`.
-
-The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
-
-## 6. Worked numerical reasoning
-
-If two neighbours have scalar features 2 and 4, mean aggregation gives 3 and sum gives 6. They encode different degree sensitivity. Self-loops allow a node's own feature to contribute.
-
-Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
-
-## 7. Computational workflow
-
-```mermaid
-flowchart TD
-    A[Define the problem and data] --> B[Identify mathematical objects]
-    B --> C[Write equations and tensor shapes]
-    C --> D[Work through a small numerical case]
-    D --> E[Implement the operation]
-    E --> F[Verify outputs and gradients]
-    F --> G[Evaluate limitations and connect to later modules]
-```
-
-## 8. Implementation and verification
-
-Compute normalized adjacency for a three-node graph by hand. Test permutation equivariance by relabeling nodes. Use graph-level splits where shared nodes could leak across train/test.
-
-A good implementation sequence is:
-
-1. Write the operation in plain mathematical notation.
-2. Calculate a tiny example by hand.
-3. Implement the operation with NumPy.
-4. Compare against a trusted PyTorch operation.
-5. Add shape and numerical assertions.
-6. Only then run a larger experiment.
-
-See the [implementation roadmap](Module-21-Implementation-Roadmap) for a module-specific progression.
-
-## 9. Common misconceptions and failure modes
-
-Random node splits can leak graph structure. Self-loop and normalization conventions matter. Message passing has expressivity limits and can oversmooth or oversquash information.
-
-## 10. Advanced directions
-
-Study GraphSAGE, GAT, GIN, heterogeneous and temporal GNNs, graph transformers and structural encodings.
-
-These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
-
-## 11. Focused pages and practice
-
-This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
-
-- [Lesson map](Module-21-Lesson-Map) — recommended reading order.
-- [Numerical exercises and practice](Module-21-Numericals-and-Exercises) — problems to test understanding.
-- [Implementation roadmap](Module-21-Implementation-Roadmap) — coding progression.
-- [Research extensions](Module-21-Research-Extensions) — selected directions beyond the core.
-
-## 12. Where this concept is used
-
-- [Module 22: Transfer Learning, Domain Adaptation and Foundation Models](Module-22) — see how this concept is used in a later architecture or research setting.
-- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
-- [Module 24: Evaluation, Explainability, Robustness and Efficient Deep Learning](Module-24) — see how this concept is used in a later architecture or research setting.
-
-## 13. Scope and content provenance
-
-The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
-
-## 15. Selected references
-
-These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
-
-- Kipf, T. N., & Welling, M. (2017). Semi-supervised classification with graph convolutional networks. ICLR.
-- Gilmer, J., et al. (2017). Neural message passing for quantum chemistry. ICML.
-- Xu, K., et al. (2019). How powerful are graph neural networks? ICLR.
-
-## 16. Completion criteria
-
-- Explain the main ideas in your own words.
-- Re-derive the central equations and check dimensions.
-- Solve the worked example independently.
-- Complete at least one numerical exercise.
-- Implement and verify the central operation.
-- Explain at least two limitations or failure modes.
-- Follow the cross-module links relevant to your learning path.
+**On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
 ---
 
-**Next:** Continue to the [lesson map](Module-21-Lesson-Map) or return to the [curriculum map](Curriculum-Map).
+## Overview and learning goals
+
+Molecules, social networks, road maps, knowledge bases and meshes are **graphs**: entities (nodes) connected by relations (edges), with no fixed ordering or grid. **Graph neural networks (GNNs)** generalise convolution and attention to such data by repeatedly letting each node aggregate information from its neighbours (**message passing**). This module derives the GCN layer from graph signal processing, covers GraphSAGE, GAT and GIN, and explains over-smoothing, expressivity and graph-level readout.
+
+After this module you should be able to:
+
+- represent graphs with adjacency, degree and Laplacian matrices and state invariance/equivariance requirements;
+- derive the GCN propagation rule with self-loops and symmetric normalisation;
+- write the general message-passing framework and the GraphSAGE, GAT and GIN updates;
+- explain over-smoothing and the Weisfeiler–Lehman expressivity limit; pick pooling and tasks.
+
+## Beginner: the big picture
+
+Each node starts with a feature vector. In every layer it *asks its neighbours what they know*, combines the answers with its own state, and updates. After $K$ layers a node's representation depends on its $K$-hop neighbourhood. Crucially, relabelling the nodes must not change the answer: a GNN must be **permutation-equivariant** (node outputs permute with the nodes) or, for whole-graph outputs, **permutation-invariant**.
+
+```mermaid
+flowchart LR
+    N1["Neighbour h_j"] --> M["Message phi(h_i, h_j, e_ij)"]
+    N2["Neighbour h_k"] --> M
+    N3["Neighbour h_l"] --> M
+    M --> AG["Aggregate: sum / mean / max / attention"]
+    S["Self h_i"] --> U["Update psi(h_i, aggregated)"]
+    AG --> U
+    U --> NEW["New h_i"]
+```
+
+## Core concepts and derivations
+
+### Graph notation and tasks
+
+$G=(V,E)$ with adjacency matrix $A\in\{0,1\}^{n\times n}$, degree matrix $D=\operatorname{diag}(A\mathbf{1})$, node features $X\in\mathbb{R}^{n\times d}$. Tasks: **node-level** (classify users), **edge-level** (link prediction, recommendation), **graph-level** (molecular property). Inductive vs transductive settings (unseen graphs vs a fixed graph).
+
+### Permutation equivariance
+
+For a permutation matrix $P$, a layer $F$ is equivariant if $F(PAP^\top,PX)=PF(A,X)$. Sum/mean/max aggregation over neighbours is order-independent, which gives this property automatically; a plain MLP on a flattened adjacency matrix would not.
+
+### Graph Laplacian and spectral view
+
+$L=D-A$ is PSD (Module 01) because $\mathbf{x}^\top L\mathbf{x}=\sum_{(i,j)\in E}(x_i-x_j)^2$ — it measures *non-smoothness* of a node signal. The normalised Laplacian $L_{sym}=I-D^{-1/2}AD^{-1/2}=U\Lambda U^\top$ has eigenvalues in $[0,2]$; the eigenvectors are graph Fourier modes (low eigenvalue = smooth). A spectral filter $g_\theta(L)\mathbf{x}=Ug_\theta(\Lambda)U^\top\mathbf{x}$ is expensive ($O(n^2)$, requires eigendecomposition). **ChebNet** (Defferrard et al. 2016) uses polynomials of $L$, which are $K$-localised and avoid the eigendecomposition.
+
+### GCN: derivation and propagation rule
+
+Kipf & Welling (2017) take a first-order Chebyshev filter ($K=1$) with a single shared parameter, giving $\theta(I+D^{-1/2}AD^{-1/2})\mathbf{x}$. Since $I+D^{-1/2}AD^{-1/2}$ has eigenvalues in $[0,2]$ — repeated application causes exploding/vanishing — they apply the **renormalisation trick**: $\tilde A=A+I$ (self-loops), $\tilde D=\operatorname{diag}(\tilde A\mathbf{1})$,
+
+$$
+H^{(\ell+1)}=\sigma\!\Bigl(\hat A\,H^{(\ell)}W^{(\ell)}\Bigr),\qquad\hat A=\tilde D^{-1/2}\tilde A\tilde D^{-1/2},\quad\text{i.e.}\quad \mathbf{h}_i'=\sigma\Bigl(\sum_{j\in\mathcal{N}(i)\cup\{i\}}\frac{1}{\sqrt{\tilde d_i\tilde d_j}}W^\top\mathbf{h}_j\Bigr).
+$$
+
+Each layer is a feature transform $HW$ (as in an MLP) followed by neighbourhood smoothing $\hat A(\cdot)$. The self-loop lets a node keep its own information; symmetric normalisation stops high-degree nodes from dominating.
+
+### Message passing neural networks
+
+General framework (Gilmer et al. 2017):
+
+$$
+\mathbf{m}_i^{(\ell)}=\operatorname{AGG}_{j\in\mathcal{N}(i)}\ \phi^{(\ell)}\bigl(\mathbf{h}_i^{(\ell)},\mathbf{h}_j^{(\ell)},\mathbf{e}_{ij}\bigr),\qquad\mathbf{h}_i^{(\ell+1)}=\psi^{(\ell)}\bigl(\mathbf{h}_i^{(\ell)},\mathbf{m}_i^{(\ell)}\bigr).
+$$
+
+### GraphSAGE and neighbourhood sampling
+
+GraphSAGE (Hamilton et al. 2017) learns an *inductive* aggregator: $\mathbf{h}_i'=\sigma\bigl(W\,[\mathbf{h}_i\,\Vert\,\operatorname{AGG}_{j\in\mathcal{S}(i)}\mathbf{h}_j]\bigr)$ with mean/LSTM/pooling aggregators over a **sampled** fixed-size neighbour set $\mathcal{S}(i)$, bounding memory for large graphs (mini-batching without loading the whole graph).
+
+### Graph attention networks
+
+GAT (Veličković et al. 2018) learns neighbour weights:
+
+$$
+e_{ij}=\operatorname{LeakyReLU}\bigl(\mathbf{a}^\top[W\mathbf{h}_i\Vert W\mathbf{h}_j]\bigr),\quad\alpha_{ij}=\frac{\exp e_{ij}}{\sum_{k\in\mathcal{N}(i)}\exp e_{ik}},\quad\mathbf{h}_i'=\sigma\Bigl(\sum_{j\in\mathcal{N}(i)}\alpha_{ij}W\mathbf{h}_j\Bigr),
+$$
+
+with multiple heads concatenated/averaged. It is self-attention (Module 14) *masked by the graph*; a Transformer is a GNN on a complete graph.
+
+### Expressivity: GIN and the Weisfeiler–Lehman test
+
+Message-passing GNNs can distinguish graphs no better than the **1-WL colour-refinement test**. **GIN** (Xu et al. 2019) attains this bound with an injective sum aggregator: $\mathbf{h}_i'=\operatorname{MLP}\bigl((1+\epsilon)\mathbf{h}_i+\sum_{j\in\mathcal{N}(i)}\mathbf{h}_j\bigr)$. Mean/max aggregators lose multiset information (e.g. cannot count neighbours). Higher-order GNNs, positional/structural encodings (Laplacian eigenvectors), and graph Transformers go beyond 1-WL.
+
+### Over-smoothing and over-squashing
+
+Repeated $\hat A^K\mathbf{x}$ converges toward the leading eigenspace of $\hat A$ (eigenvalue 1, vector $\propto\tilde D^{1/2}\mathbf{1}$ on a connected graph), so node features become indistinguishable (Li et al. 2018). Remedies: residual/skip connections, normalisation, dropping edges (DropEdge), shallow models with wide neighbourhoods. **Over-squashing**: information from exponentially many distant nodes must pass through fixed-size vectors along bottlenecks.
+
+![Node features before and after repeated GCN propagation (over-smoothing)](images/m21_oversmoothing.png)
+
+*Figure 21.1 — Random features on a 30-node ring with one chord, propagated by $\hat A$ (no weights/nonlinearity). Left: features flatten with more layers. Right: their spread (standard deviation) decays geometrically — over-smoothing. Original figure (`figures/make_figs_2.py`).*
+
+### Pooling, readout and tasks
+
+For graph-level prediction, **readout** $\mathbf{h}_G=\operatorname{READOUT}(\{\mathbf{h}_i\})$ must be permutation-invariant: sum, mean, max, attention (Set2Set), or hierarchical pooling (DiffPool, top-$k$). Link prediction scores node pairs, e.g. $\sigma(\mathbf{h}_i^\top\mathbf{h}_j)$. Applications: molecules and drug discovery, recommender systems, traffic and physics simulation, knowledge graphs (relational GCNs).
+
+## Worked example
+
+Path graph 1–2–3, $A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$. With self-loops the degrees are $\tilde d=(2,3,2)$, so $\hat A_{11}=\tfrac12$, $\hat A_{12}=1/\sqrt6=0.408$, $\hat A_{22}=\tfrac13$, $\hat A_{13}=0$. For scalar features $\mathbf{x}=(1,2,3)$ (take $W=1$):
+
+$(\hat A\mathbf{x})_1=0.5\cdot1+0.408\cdot2=1.316$, $(\hat A\mathbf{x})_2=0.408\cdot1+0.333\cdot2+0.408\cdot3=2.300$, $(\hat A\mathbf{x})_3=0.408\cdot2+0.5\cdot3=2.316$.
+
+Features $(1,2,3)\to(1.32,2.30,2.32)$: the spread has already shrunk — one step of smoothing.
+
+## Implementation
+
+```python
+import numpy as np
+
+def gcn_layer(A, H, W, act=lambda x: np.maximum(0, x)):
+    At = A + np.eye(len(A)); d = At.sum(1)
+    Ahat = At / np.sqrt(np.outer(d, d))               # D^{-1/2} (A+I) D^{-1/2}
+    return act(Ahat @ H @ W)
+
+A = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0.]])
+print(gcn_layer(A, np.array([[1.], [2.], [3.]]), np.array([[1.]])).ravel())   # [1.316 2.300 2.316]
+```
+
+```python
+# PyTorch Geometric
+from torch_geometric.nn import GCNConv, GATConv, global_mean_pool
+conv1, conv2 = GCNConv(in_dim, 64), GCNConv(64, n_classes)
+h = conv2(conv1(x, edge_index).relu(), edge_index)        # node classification
+```
+
+## Advanced topics
+
+- **Graph Transformers** with structural/positional encodings (Laplacian PE, random-walk PE), **GraphGPS**.
+- **Geometric deep learning:** equivariance to rotations/translations (E(n)-GNNs, SchNet, tensor-field networks) for molecules and physics; the unifying "5G" blueprint (Bronstein et al. 2021).
+- **Heterogeneous and temporal graphs**, knowledge-graph embeddings (TransE, R-GCN).
+- **Scalability:** neighbour sampling, Cluster-GCN, GraphSAINT; precomputed propagation (SGC, SIGN).
+- **Self-supervised graph learning** (contrastive on graph views, masked node/edge prediction).
+- **Oversquashing and rewiring** (curvature-based), **long-range benchmarks**.
+
+## Pitfalls and best practices
+
+- Data leakage in link prediction: leaking test edges into message passing; split edges carefully.
+- Using too many GCN layers (over-smoothing) without residuals.
+- Forgetting self-loops or normalisation (feature scale grows with degree).
+- Evaluating on a single random split of small citation graphs (high variance).
+- Mean aggregation when degree/multiset information matters.
+
+## Conceptual questions and answers
+
+<details>
+<summary><b>Q1. Why must GNN layers be permutation-equivariant?</b></summary>
+
+Node ordering is arbitrary; relabelling nodes must only relabel the outputs. Order-independent aggregation guarantees this.
+
+</details>
+
+<details>
+<summary><b>Q2. Why add self-loops and normalise in GCN?</b></summary>
+
+Self-loops include a node's own features in its update and stabilise the spectrum ($\hat A$'s eigenvalues lie in $(-1,1]$); symmetric normalisation prevents high-degree nodes from dominating sums.
+
+</details>
+
+<details>
+<summary><b>Q3. What is the relation between GAT and a Transformer?</b></summary>
+
+GAT is multi-head attention restricted to graph neighbours; a Transformer applies it over a complete graph of tokens.
+
+</details>
+
+<details>
+<summary><b>Q4. Explain over-smoothing.</b></summary>
+
+Repeated neighbourhood averaging acts like low-pass filtering; with many layers all nodes of a connected component converge to nearly identical features, destroying discriminative information.
+
+</details>
+
+<details>
+<summary><b>Q5. What does 1-WL expressivity mean?</b></summary>
+
+Standard message-passing GNNs cannot distinguish graphs that colour refinement cannot, e.g. some regular graphs; GIN with sum aggregation achieves exactly this bound.
+
+</details>
+
+<details>
+<summary><b>Q6. Why does GraphSAGE sample neighbours?</b></summary>
+
+Neighbourhood size grows exponentially with depth; sampling a fixed number bounds memory/compute per node, enabling mini-batch training and inductive generalisation.
+
+</details>
+
+<details>
+<summary><b>Q7. What property must a graph readout satisfy?</b></summary>
+
+Permutation invariance: sum, mean, max or attention-pooling of node embeddings.
+
+</details>
+
+<details>
+<summary><b>Q8. What does the Laplacian quadratic form $\mathbf{x}^\top L\mathbf{x}$ measure?</b></summary>
+
+$\sum_{(i,j)\in E}(x_i-x_j)^2$: total variation of the signal across edges — small for smooth signals.
+
+</details>
+
+## Sources and further reading
+
+- Bruna, J., Zaremba, W., Szlam, A., & LeCun, Y. (2014). Spectral networks and locally connected networks on graphs. *ICLR*.
+- Defferrard, M., Bresson, X., & Vandergheynst, P. (2016). Convolutional neural networks on graphs with fast localized spectral filtering. *NeurIPS*.
+- Kipf, T. N., & Welling, M. (2017). Semi-supervised classification with graph convolutional networks. *ICLR*. arXiv:1609.02907.
+- Gilmer, J., et al. (2017). Neural message passing for quantum chemistry. *ICML*. arXiv:1704.01212.
+- Hamilton, W., Ying, Z., & Leskovec, J. (2017). Inductive representation learning on large graphs. *NeurIPS*.
+- Veličković, P., et al. (2018). Graph attention networks. *ICLR*. arXiv:1710.10903.
+- Xu, K., Hu, W., Leskovec, J., & Jegelka, S. (2019). How powerful are graph neural networks? *ICLR*. arXiv:1810.00826.
+- Li, Q., Han, Z., & Wu, X.-M. (2018). Deeper insights into graph convolutional networks for semi-supervised learning. *AAAI*.
+- Morris, C., et al. (2019). Weisfeiler and Leman go neural: higher-order graph neural networks. *AAAI*.
+- Bronstein, M. M., Bruna, J., Cohen, T., & Veličković, P. (2021). Geometric deep learning: grids, groups, graphs, geodesics, and gauges. arXiv:2104.13478.
+
+---
+
+⬅️ [Module 20](Module-20) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 22](Module-22) ➡️

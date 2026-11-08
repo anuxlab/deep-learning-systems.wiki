@@ -1,123 +1,215 @@
-# Module 04: Biological Neurons, MP Neurons and Perceptrons
+# Module 04 — Biological Neurons, McCulloch–Pitts Neurons and Perceptrons
 
-**Curriculum part:** Mathematical and Theoretical Foundations  
-**Study level:** Foundational  
-**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
+⬅️ [Module 03](Module-03) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 05](Module-05) ➡️
 
-## 1. Why this module matters
+> **Level:** Beginner · **Prerequisites:** [Module 01](Module-01) (dot product, hyperplanes) · **Time:** about 5–6 hours
 
-The MP neuron models threshold logic; the perceptron introduces learnable weights and bias, making a linear decision boundary adaptable from data.
-
-## 2. Learning objectives
-
-After studying this module, you should be able to:
-
-- Explain the central problem and assumptions of the methods covered.
-- Interpret the principal mathematical objects, equations and tensor dimensions.
-- Work through a small numerical example without relying on a framework.
-- Implement or verify the central operation using NumPy or PyTorch.
-- Identify failure modes and select appropriate follow-up material.
-
-## 3. Prerequisites and connections
-
-**Prerequisites:** Basic Boolean logic and coordinate geometry.
-
-The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
-
-## 4. Core concepts and theory
-
-A biological neuron receives signals through dendrites, integrates them in the cell body and transmits signals through an axon. This is inspiration, not a faithful simulation. An MP neuron aggregates binary excitatory and inhibitory inputs and compares the result with a threshold. It can represent Boolean functions such as AND and OR. A perceptron extends the model to real-valued inputs with z=wᵀx+b and a step output. Its decision boundary is wᵀx+b=0. The bias shifts the boundary away from the origin. The perceptron convergence theorem applies to finite linearly separable datasets; XOR is not linearly separable and cannot be solved by a single perceptron.
-
-## 5. Mathematical formulation
-
-A compact form of the central operation is:
-
-$$
-\hat{y}=\begin{cases}1,&w^\top x+b\geq 0\\0,&w^\top x+b<0\end{cases}
-$$
-
-$z=wᵀx+b$; `ŷ=1` if z≥0, else 0. With labels y∈{−1,+1}, a misclassified example updates `w←w+ηyx`, `b←b+ηy`.
-
-The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
-
-## 6. Worked numerical reasoning
-
-For OR, w=(1,1), b=−0.5 yields scores −0.5,0.5,0.5,1.5 for inputs (0,0),(1,0),(0,1),(1,1), giving outputs 0,1,1,1. XOR requires a nonlinear feature map or hidden layer.
-
-Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
-
-## 7. Computational workflow
-
-```mermaid
-flowchart TD
-    A[Define the problem and data] --> B[Identify mathematical objects]
-    B --> C[Write equations and tensor shapes]
-    C --> D[Work through a small numerical case]
-    D --> E[Implement the operation]
-    E --> F[Verify outputs and gradients]
-    F --> G[Evaluate limitations and connect to later modules]
-```
-
-## 8. Implementation and verification
-
-Enumerate Boolean truth tables, plot points and decision boundaries, and implement the perceptron update. Compare separable data with XOR; then solve XOR using a two-layer network.
-
-A good implementation sequence is:
-
-1. Write the operation in plain mathematical notation.
-2. Calculate a tiny example by hand.
-3. Implement the operation with NumPy.
-4. Compare against a trusted PyTorch operation.
-5. Add shape and numerical assertions.
-6. Only then run a larger experiment.
-
-See the [implementation roadmap](Module-04-Implementation-Roadmap) for a module-specific progression.
-
-## 9. Common misconceptions and failure modes
-
-A perceptron is not probabilistic; its step output is not a calibrated probability. Bias is generally necessary. The convergence theorem does not apply to non-separable data. Stacking linear layers without nonlinearities remains a linear map.
-
-## 10. Advanced directions
-
-Study margin perceptrons, SVMs, kernel methods, logistic regression and multilayer expressivity.
-
-These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
-
-## 11. Focused pages and practice
-
-This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
-
-- [Lesson map](Module-04-Lesson-Map) — recommended reading order.
-- [Numerical exercises and practice](Module-04-Numericals-and-Exercises) — problems to test understanding.
-- [Implementation roadmap](Module-04-Implementation-Roadmap) — coding progression.
-- [Research extensions](Module-04-Research-Extensions) — selected directions beyond the core.
-
-## 12. Where this concept is used
-
-- [Module 05: Activation Functions, Neural Network Units and Expressivity](Module-05) — see how this concept is used in a later architecture or research setting.
-- [Module 07: Feedforward Neural Networks and Backpropagation](Module-07) — see how this concept is used in a later architecture or research setting.
-
-## 13. Scope and content provenance
-
-The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
-
-## 15. Selected references
-
-These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
-
-- McCulloch, W. S., & Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. *Bulletin of Mathematical Biophysics*, 5, 115–133.
-- Rosenblatt, F. (1958). The perceptron: a probabilistic model for information storage and organization in the brain. *Psychological Review*, 65(6), 386–408.
-
-## 16. Completion criteria
-
-- Explain the main ideas in your own words.
-- Re-derive the central equations and check dimensions.
-- Solve the worked example independently.
-- Complete at least one numerical exercise.
-- Implement and verify the central operation.
-- Explain at least two limitations or failure modes.
-- Follow the cross-module links relevant to your learning path.
+**On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
 ---
 
-**Next:** Continue to the [lesson map](Module-04-Lesson-Map) or return to the [curriculum map](Curriculum-Map).
+## Overview and learning goals
+
+Neural networks began as mathematical models of neurons. This module follows the idea from biology, to the McCulloch–Pitts threshold unit, to Rosenblatt's *learning* perceptron, and ends with the XOR problem that shows why a single unit is not enough and motivates hidden layers (Module 07).
+
+After this module you should be able to:
+
+- describe the roles of dendrites, soma, axon and synapse and how they map to inputs, weights, summation and output;
+- build AND, OR, NOT, NAND and NOR with threshold neurons;
+- write the perceptron as a hyperplane classifier and run its learning rule by hand;
+- state the perceptron convergence theorem and prove XOR is not linearly separable.
+
+## Beginner: the big picture
+
+A biological neuron collects signals through **dendrites**, sums them in the cell body (**soma**), and if the total is large enough fires a spike along the **axon**; **synapses** are the connections whose strength can change with experience — the biological analogue of weights. An artificial neuron keeps only this skeleton: weighted sum, then threshold. This is a *very* loose abstraction; real neurons are spiking, dynamic and far more complex, so treat the analogy as inspiration, not explanation.
+
+```mermaid
+flowchart LR
+    x1["x1"] -->|"w1 (synapse)"| S["Sum: w.x + b (soma)"]
+    x2["x2"] -->|"w2"| S
+    x3["x3"] -->|"w3"| S
+    S --> T["Threshold: 1 if sum >= 0 (fire)"]
+    T --> Y["Output y (axon)"]
+```
+
+## Core concepts and derivations
+
+### Biological neuron and excitatory/inhibitory inputs
+
+Excitatory synapses push the neuron toward firing, inhibitory ones away. In artificial units this is the sign of a weight: $w_i>0$ excitatory, $w_i<0$ inhibitory.
+
+### McCulloch–Pitts threshold neuron
+
+The 1943 model takes binary inputs $x_i\in\{0,1\}$ and fires when the excitatory count reaches a threshold $\theta$, unless any inhibitory input is active (absolute veto):
+
+$$
+y=\mathbf{1}\!\left[\sum_ix_i\ge\theta\right]\ \text{(and no inhibitory input active).}
+$$
+
+### Boolean functions
+
+With weights $w_i=1$ and bias $b=-\theta$:
+
+| Function | Weights, bias (fires if $\mathbf{w}^\top\mathbf{x}+b\ge0$) |
+|---|---|
+| AND | $w=(1,1)$, $b=-2$ |
+| OR | $w=(1,1)$, $b=-1$ |
+| NOT | $w=-1$, $b=0$ |
+| NAND | $w=(-1,-1)$, $b=1$ |
+| NOR | $w=(-1,-1)$, $b=0$ |
+
+NAND alone is functionally complete, so networks of threshold units can compute any Boolean function — but may need hidden layers.
+
+### Geometric decision boundaries and hyperplanes
+
+A unit with weights $\mathbf{w}$ and bias $b$ splits input space by the hyperplane $\mathbf{w}^\top\mathbf{x}+b=0$. The vector $\mathbf{w}$ is normal to it, and the signed distance of a point is $(\mathbf{w}^\top\mathbf{x}+b)/\lVert\mathbf{w}\rVert$. The bias shifts the plane away from the origin.
+
+### Perceptron with real-valued inputs, vector form
+
+Rosenblatt's perceptron generalises to real weights and inputs: $\hat y=\mathbf{1}[\mathbf{w}^\top\mathbf{x}+b\ge0]$. Absorbing the bias via $\tilde{\mathbf{x}}=(1,\mathbf{x})$, $\tilde{\mathbf{w}}=(b,\mathbf{w})$ gives $\hat y=\mathbf{1}[\tilde{\mathbf{w}}^\top\tilde{\mathbf{x}}\ge0]$.
+
+### Perceptron learning algorithm
+
+For labels $y\in\{0,1\}$ and learning rate $\eta>0$, on each example:
+
+$$
+\mathbf{w}\leftarrow\mathbf{w}+\eta\,(y-\hat y)\,\mathbf{x},\qquad b\leftarrow b+\eta\,(y-\hat y).
+$$
+
+Nothing changes when the prediction is correct. A false negative ($y=1,\hat y=0$) moves $\mathbf{w}$ toward $\mathbf{x}$, increasing its score; a false positive moves it away.
+
+![AND is linearly separable; XOR is not](images/m04_perceptron_xor.png)
+
+*Figure 4.1 — AND has a separating line; no single line separates XOR. Original figure (`figures/make_figs_1.py`).*
+
+### Linear separability and the convergence theorem
+
+**Novikoff (1962).** If the data lie within radius $R$ ($\lVert\tilde{\mathbf{x}}\rVert\le R$) and some unit vector $\mathbf{w}^\star$ separates them with margin $\gamma$ ($y_i'\,\mathbf{w}^{\star\top}\tilde{\mathbf{x}}_i\ge\gamma$ with $y'=\pm1$), the perceptron makes at most $(R/\gamma)^2$ mistakes.
+
+*Proof sketch.* After $k$ mistakes, each update adds $y'\tilde{\mathbf{x}}$ to $\mathbf{w}$, so $\mathbf{w}_k^\top\mathbf{w}^\star\ge k\gamma$. Also $\lVert\mathbf{w}_{k}\rVert^2\le\lVert\mathbf{w}_{k-1}\rVert^2+R^2$ (the cross term is $\le0$ on a mistake), so $\lVert\mathbf{w}_k\rVert^2\le kR^2$. Combining with Cauchy–Schwarz, $k\gamma\le\lVert\mathbf{w}_k\rVert\le\sqrt kR$, hence $k\le(R/\gamma)^2$. ∎
+
+If the data are not separable, the algorithm never converges — it cycles.
+
+### XOR is not linearly separable
+
+Suppose $\mathbf{w}=(w_1,w_2)$, $b$ solve XOR. Then $b<0$ (for $(0,0)$), $w_1+b\ge0$, $w_2+b\ge0$, and $w_1+w_2+b<0$. Adding the middle two: $w_1+w_2+2b\ge0$, so $w_1+w_2+b\ge-b>0$, contradicting the last. ∎ A hidden layer fixes this (Worked example, Module 05, Module 07).
+
+## Worked example
+
+Learn AND with $\eta=1$, starting at $\mathbf{w}=(0,0)$, $b=0$, cycling through $(0,0),(0,1),(1,0),(1,1)$:
+
+| Epoch | End weights $\mathbf{w}$ | End bias | Mistakes |
+|---|---|---|---|
+| 1 | (1, 1) | 0 | 2 |
+| 2 | (2, 1) | −1 | 3 |
+| 3 | (2, 1) | −2 | 3 |
+| 4 | (2, 2) | −2 | 2 |
+| 5 | (2, 1) | −3 | 1 |
+| 6 | (2, 1) | −3 | 0 |
+
+Final check: $(1,1)\to2+1-3=0\ge0$ fires; $(1,0)\to-1$, $(0,1)\to-2$, $(0,0)\to-3$ do not. ✓ (The long wandering is typical: the perceptron stops at *a* separator, not the best one.)
+
+## Implementation
+
+```python
+import numpy as np
+
+def train_perceptron(X, y, eta=1.0, epochs=100):
+    w, b = np.zeros(X.shape[1]), 0.0
+    for _ in range(epochs):
+        mistakes = 0
+        for xi, yi in zip(X, y):
+            yhat = int(w @ xi + b >= 0)
+            if yhat != yi:
+                w += eta * (yi - yhat) * xi; b += eta * (yi - yhat); mistakes += 1
+        if mistakes == 0: break
+    return w, b
+
+X = np.array([[0,0],[0,1],[1,0],[1,1]]); print(train_perceptron(X, np.array([0,0,0,1])))  # AND
+print(train_perceptron(X, np.array([0,1,1,0])))   # XOR: never reaches 0 mistakes
+```
+
+## Advanced topics
+
+- **Margin and SVMs:** among all separators, the maximum-margin one generalises best by margin bounds; the perceptron bound $(R/\gamma)^2$ is the first such result.
+- **Kernel perceptron:** replace dot products with kernels to separate data nonlinearly.
+- **Averaged/voted perceptron** improves stability for non-separable data.
+- **Logistic regression** replaces the hard threshold with a sigmoid and a probabilistic loss, making training differentiable (Module 06).
+- **Cover's theorem:** data in a high-dimensional feature space are more likely linearly separable; hidden layers learn such features.
+- **Minsky & Papert (1969)** analysed limits of single-layer perceptrons (parity, connectedness), which contributed to the first "AI winter".
+
+## Pitfalls and best practices
+
+- Treating biological analogy as literal.
+- Forgetting the bias term (the boundary is then forced through the origin).
+- Running the perceptron on non-separable data and expecting convergence.
+- Using $\{0,1\}$ and $\{-1,+1\}$ label conventions inconsistently.
+
+## Conceptual questions and answers
+
+<details>
+<summary><b>Q1. What is the role of the bias?</b></summary>
+
+It shifts the decision hyperplane away from the origin; without it, every boundary passes through $\mathbf{0}$ and many simple functions (e.g. AND) are unreachable.
+
+</details>
+
+<details>
+<summary><b>Q2. How do excitatory and inhibitory inputs map to weights?</b></summary>
+
+Positive weights are excitatory, negative weights inhibitory; magnitude is synaptic strength.
+
+</details>
+
+<details>
+<summary><b>Q3. Why can a single perceptron not compute XOR?</b></summary>
+
+XOR's positive and negative points cannot be separated by one hyperplane; the four linear inequalities are mutually inconsistent (proof above).
+
+</details>
+
+<details>
+<summary><b>Q4. State the perceptron convergence theorem and its key assumption.</b></summary>
+
+If the data are linearly separable with margin $\gamma$ and bounded by radius $R$, the algorithm makes at most $(R/\gamma)^2$ mistakes. The key assumption is linear separability.
+
+</details>
+
+<details>
+<summary><b>Q5. Why does the update rule move $\mathbf{w}$ toward $\mathbf{x}$ on a false negative?</b></summary>
+
+Adding $\eta\mathbf{x}$ increases $\mathbf{w}^\top\mathbf{x}$ by $\eta\lVert\mathbf{x}\rVert^2>0$, pushing the score above the threshold.
+
+</details>
+
+<details>
+<summary><b>Q6. Why is NAND significant?</b></summary>
+
+It is functionally complete: any Boolean function can be built from NAND gates, so threshold networks are universal for Boolean logic given enough depth.
+
+</details>
+
+<details>
+<summary><b>Q7. What changes between the perceptron and logistic regression?</b></summary>
+
+The hard step becomes a smooth sigmoid, the output a probability, the loss cross-entropy, and training uses gradients rather than mistake-driven updates.
+
+</details>
+
+<details>
+<summary><b>Q8. What happens if you run the perceptron on non-separable data?</b></summary>
+
+It never reaches zero mistakes; weights cycle indefinitely, so you need a stopping rule or a different algorithm.
+
+</details>
+
+## Sources and further reading
+
+- McCulloch, W. S., & Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. *Bulletin of Mathematical Biophysics*, 5, 115–133.
+- Rosenblatt, F. (1958). The perceptron: a probabilistic model for information storage and organization in the brain. *Psychological Review*, 65(6), 386–408.
+- Novikoff, A. B. (1962). On convergence proofs on perceptrons. *Symposium on the Mathematical Theory of Automata*.
+- Minsky, M., & Papert, S. (1969). *Perceptrons*. MIT Press.
+
+---
+
+⬅️ [Module 03](Module-03) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 05](Module-05) ➡️

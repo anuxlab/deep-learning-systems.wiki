@@ -1,125 +1,219 @@
-# Module 12: Recurrent Neural Networks, LSTM and GRU
+# Module 12 — Recurrent Neural Networks, LSTM and GRU
 
-**Curriculum part:** Core Neural Network Architectures  
-**Study level:** Intermediate  
-**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
+⬅️ [Module 11](Module-11) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 13](Module-13) ➡️
 
-## 1. Why this module matters
+> **Level:** Intermediate · **Prerequisites:** Modules [02](Module-02), [07](Module-07), [08](Module-08) · **Time:** about 8–9 hours
 
-RNNs reuse a transition across time; hidden states summarize sequence context. BPTT differentiates through the unrolled temporal computation.
-
-## 2. Learning objectives
-
-After studying this module, you should be able to:
-
-- Explain the central problem and assumptions of the methods covered.
-- Interpret the principal mathematical objects, equations and tensor dimensions.
-- Work through a small numerical example without relying on a framework.
-- Implement or verify the central operation using NumPy or PyTorch.
-- Identify failure modes and select appropriate follow-up material.
-
-## 3. Prerequisites and connections
-
-**Prerequisites:** Modules 01, 02, 05–10; sequence-data basics.
-
-The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
-
-## 4. Core concepts and theory
-
-A vanilla RNN updates hidden state from current input and previous state. Architectures include many-to-one, one-to-many and many-to-many. BPTT applies the chain rule backward through time. Repeated Jacobian multiplication can cause vanishing or exploding gradients. LSTM adds a cell state with forget, input and output gates; GRU uses update and reset gates. Bidirectional RNNs use past and future context and therefore are not strictly causal for streaming.
-
-## 5. Mathematical formulation
-
-A compact form of the central operation is:
-
-$$
-h_t=\phi(W_{xh}x_t+W_{hh}h_{t-1}+b_h)
-$$
-
-$h_t=φ(W_xx x_t+W_hh h_(t−1)+b)$. LSTM: $c_t=f_t⊙c_(t−1)+i_t⊙ĉ_t$; $h_t=o_t⊙tanh(c_t)$.
-
-The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
-
-## 6. Worked numerical reasoning
-
-For recurrence h_t=0.5h_(t−1), a gradient propagated 10 steps is scaled by 0.5^10≈0.00098. With multiplier 1.5 it grows by 1.5^10≈57.7. This illustrates vanishing and exploding behaviour.
-
-Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
-
-## 7. Computational workflow
-
-```mermaid
-flowchart TD
-    A[Define the problem and data] --> B[Identify mathematical objects]
-    B --> C[Write equations and tensor shapes]
-    C --> D[Work through a small numerical case]
-    D --> E[Implement the operation]
-    E --> F[Verify outputs and gradients]
-    F --> G[Evaluate limitations and connect to later modules]
-```
-
-## 8. Implementation and verification
-
-Implement a vanilla cell and character-level sequence model. Plot gradient norm by time distance. Compare RNN, LSTM and GRU with matched hidden sizes and report sequence lengths and truncation.
-
-A good implementation sequence is:
-
-1. Write the operation in plain mathematical notation.
-2. Calculate a tiny example by hand.
-3. Implement the operation with NumPy.
-4. Compare against a trusted PyTorch operation.
-5. Add shape and numerical assertions.
-6. Only then run a larger experiment.
-
-See the [implementation roadmap](Module-12-Implementation-Roadmap) for a module-specific progression.
-
-## 9. Common misconceptions and failure modes
-
-BPTT is not itself a cure for vanishing gradients. Truncated BPTT limits memory but truncates long-range credit assignment. Padding must be excluded from loss; bidirectional models use future information.
-
-## 10. Advanced directions
-
-Study recurrent dropout, attention-augmented RNNs, teacher forcing, exposure bias and state-space sequence models.
-
-These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
-
-## 11. Focused pages and practice
-
-This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
-
-- [Lesson map](Module-12-Lesson-Map) — recommended reading order.
-- [Numerical exercises and practice](Module-12-Numericals-and-Exercises) — problems to test understanding.
-- [Implementation roadmap](Module-12-Implementation-Roadmap) — coding progression.
-- [Research extensions](Module-12-Research-Extensions) — selected directions beyond the core.
-
-## 12. Where this concept is used
-
-- [Module 13: Sequence-to-Sequence Learning and Attention Mechanisms](Module-13) — see how this concept is used in a later architecture or research setting.
-- [Module 14: Transformer Architecture and Attention Mechanisms](Module-14) — see how this concept is used in a later architecture or research setting.
-- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
-
-## 13. Scope and content provenance
-
-The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
-
-## 15. Selected references
-
-These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
-
-- Elman, J. L. (1990). Finding structure in time. *Cognitive Science*, 14(2), 179–211.
-- Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. *Neural Computation*, 9(8), 1735–1780.
-- Cho, K., et al. (2014). Learning phrase representations using RNN encoder–decoder for statistical machine translation. EMNLP.
-
-## 16. Completion criteria
-
-- Explain the main ideas in your own words.
-- Re-derive the central equations and check dimensions.
-- Solve the worked example independently.
-- Complete at least one numerical exercise.
-- Implement and verify the central operation.
-- Explain at least two limitations or failure modes.
-- Follow the cross-module links relevant to your learning path.
+**On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
 ---
 
-**Next:** Continue to the [lesson map](Module-12-Lesson-Map) or return to the [curriculum map](Curriculum-Map).
+## Overview and learning goals
+
+Sequences — text, speech, time series, DNA — have variable length and order-dependent meaning. **Recurrent neural networks (RNNs)** process one element at a time while carrying a hidden state that summarises the past, sharing the same parameters across time. Their training difficulties (vanishing/exploding gradients) motivated gated cells — **LSTM** and **GRU** — whose ideas persist in modern architectures.
+
+After this module you should be able to:
+
+- write the RNN equations, unroll them and classify sequence tasks (many-to-one, etc.);
+- derive backpropagation through time (BPTT) and explain vanishing/exploding gradients and clipping;
+- write LSTM and GRU equations and explain why the cell state helps;
+- compare unidirectional, bidirectional and stacked RNNs.
+
+## Beginner: the big picture
+
+An RNN reads a sentence word by word, updating a "memory" vector after each word. The same update rule is applied at every step, so one model handles any length. A plain RNN's memory fades quickly; gated variants learn *what to keep and what to forget*.
+
+```mermaid
+flowchart LR
+    x1["x1"] --> R1["RNN cell"] --> h1["h1"] --> R2["RNN cell"] --> h2["h2"] --> R3["RNN cell"] --> h3["h3"]
+    x2["x2"] --> R2
+    x3["x3"] --> R3
+    h0["h0"] --> R1
+    h1 --> y1["y1"]
+    h2 --> y2["y2"]
+    h3 --> y3["y3"]
+```
+
+*Figure 12.1 — Unrolled RNN: the same cell (shared weights) is applied at each time step. Original diagram.*
+
+## Core concepts and derivations
+
+### Sequential data and parameter sharing
+
+Sequence models must handle variable length, order, and long-range dependence; sharing $W$ across time gives translation of position (like conv sharing across space) and a fixed parameter count.
+
+### Vanilla RNN and the unrolled graph
+
+$$
+\mathbf{h}_t=\tanh\bigl(W_{hh}\mathbf{h}_{t-1}+W_{xh}\mathbf{x}_t+\mathbf{b}_h\bigr),\qquad \hat{\mathbf{y}}_t=W_{hy}\mathbf{h}_t+\mathbf{b}_y .
+$$
+
+Task patterns: **many-to-one** (sentiment: use $\mathbf{h}_T$), **one-to-many** (image captioning: generate from one vector), **many-to-many aligned** (tagging) and **many-to-many unaligned** (translation, Module 13).
+
+### Character-level language modelling and teacher forcing
+
+Predict the next character: $P(c_{t+1}\mid c_{\le t})=\operatorname{softmax}(W_{hy}\mathbf{h}_t)$, loss $\sum_t-\ln P(c_{t+1})$. In training with **teacher forcing**, the *true* previous token is fed as input; at inference the model's own samples are fed back, causing *exposure bias* (a train/test mismatch).
+
+### Backpropagation through time and truncation
+
+Unroll and apply the chain rule. The gradient of the loss at step $t$ with respect to an earlier state $\mathbf{h}_k$:
+
+$$
+\frac{\partial L_t}{\partial\mathbf{h}_k}=\frac{\partial L_t}{\partial\mathbf{h}_t}\prod_{i=k+1}^{t}\frac{\partial\mathbf{h}_i}{\partial\mathbf{h}_{i-1}},\qquad \frac{\partial\mathbf{h}_i}{\partial\mathbf{h}_{i-1}}=\operatorname{diag}\bigl(\phi'(\mathbf{z}_i)\bigr)W_{hh}.
+$$
+
+Parameter gradients sum contributions over all time steps. **Truncated BPTT** backpropagates only $K$ steps (carrying the state forward) to bound memory/compute.
+
+### Vanishing and exploding gradients, clipping
+
+With $\lVert\operatorname{diag}(\phi')\rVert\le\gamma$ (1 for tanh, $\tfrac14$ for sigmoid), the product is bounded by $(\gamma\sigma_{\max}(W_{hh}))^{t-k}$: exponentially small if $\gamma\sigma_{\max}<1$ (vanishing → cannot learn long dependencies) and potentially exponentially large if $\sigma_{\max}$ is large (exploding). Bengio et al. (1994) showed this is intrinsic; Pascanu et al. (2013) give the spectral analysis. **Gradient-norm clipping** fixes explosion; vanishing needs architectural changes.
+
+![Gradient scale through a linear RNN for different spectral radii](images/m12_gradient_vanish.png)
+
+*Figure 12.2 — $\lVert W^t\rVert_2$ for random orthogonal $W$ scaled to spectral radius $0.9$, $1.0$, $1.1$ (log scale): exponential decay or growth within 50 steps. Original figure (`figures/make_figs_2.py`).*
+
+### Bidirectional and stacked RNNs
+
+A **bidirectional** RNN runs a forward and a backward pass and concatenates states, giving each position both past and future context (not usable for online generation). **Stacked** (deep) RNNs feed one layer's states to the next.
+
+### LSTM
+
+The LSTM (Hochreiter & Schmidhuber 1997; forget gate by Gers et al. 2000) keeps a **cell state** $\mathbf{c}_t$ with additive updates:
+
+$$
+\begin{aligned}
+\mathbf{f}_t&=\sigma(W_f[\mathbf{h}_{t-1},\mathbf{x}_t]+\mathbf{b}_f), &\mathbf{i}_t&=\sigma(W_i[\mathbf{h}_{t-1},\mathbf{x}_t]+\mathbf{b}_i), &\mathbf{o}_t&=\sigma(W_o[\mathbf{h}_{t-1},\mathbf{x}_t]+\mathbf{b}_o),\\
+\tilde{\mathbf{c}}_t&=\tanh(W_c[\mathbf{h}_{t-1},\mathbf{x}_t]+\mathbf{b}_c), &\mathbf{c}_t&=\mathbf{f}_t\odot\mathbf{c}_{t-1}+\mathbf{i}_t\odot\tilde{\mathbf{c}}_t, &\mathbf{h}_t&=\mathbf{o}_t\odot\tanh(\mathbf{c}_t).
+\end{aligned}
+$$
+
+Since $\partial\mathbf{c}_t/\partial\mathbf{c}_{t-1}\approx\operatorname{diag}(\mathbf{f}_t)$ (plus indirect terms), gradients flow along the cell state multiplied only by forget gates — near 1 when the network wants to remember — avoiding repeated multiplication by $W_{hh}$ and $\phi'$. Initialising forget-gate biases to 1 helps.
+
+### GRU and comparison with LSTM
+
+GRU (Cho et al. 2014) merges cell and hidden state with update gate $\mathbf{z}_t$ and reset gate $\mathbf{r}_t$:
+
+$$
+\mathbf{z}_t=\sigma(W_z[\mathbf{h}_{t-1},\mathbf{x}_t]),\ \ \mathbf{r}_t=\sigma(W_r[\mathbf{h}_{t-1},\mathbf{x}_t]),\ \ \tilde{\mathbf{h}}_t=\tanh(W[\mathbf{r}_t\odot\mathbf{h}_{t-1},\mathbf{x}_t]),\ \ \mathbf{h}_t=(1-\mathbf{z}_t)\odot\mathbf{h}_{t-1}+\mathbf{z}_t\odot\tilde{\mathbf{h}}_t .
+$$
+
+The interpolation $(1-\mathbf{z})\mathbf{h}_{t-1}+\dots$ is the same additive-memory idea with fewer parameters (3 weight blocks vs 4). Performance is usually comparable; neither dominates.
+
+## Worked example
+
+**Scalar RNN:** $h_t=\tanh(0.5h_{t-1}+x_t)$, $h_0=0$, inputs $x=(1,0.5)$: $h_1=\tanh(1)=0.762$, $h_2=\tanh(0.5\cdot0.762+0.5)=\tanh(0.881)=0.707$. The Jacobian $\partial h_2/\partial h_1=(1-h_2^2)\cdot0.5=0.25$: a signal from step 1 is already quartered after one step.
+
+**Parameters** ($d_x=128$, $d_h=256$): vanilla $256(384)+256=98{,}560$; LSTM $4\times98{,}560=394{,}240$; GRU $3\times98{,}560=295{,}680$.
+
+## Implementation
+
+```python
+import numpy as np
+
+def rnn_forward(X, Wxh, Whh, b, h0):
+    h, H = h0, []
+    for x in X:                                 # X: (T, d_x)
+        h = np.tanh(Wxh @ x + Whh @ h + b); H.append(h)
+    return np.array(H)
+
+def clip_by_global_norm(grads, c):
+    n = np.sqrt(sum((g ** 2).sum() for g in grads)); s = min(1.0, c / (n + 1e-12))
+    return [g * s for g in grads]
+```
+
+```python
+import torch.nn as nn
+lstm = nn.LSTM(input_size=128, hidden_size=256, num_layers=2, bidirectional=True, batch_first=True, dropout=0.2)
+out, (h, c) = lstm(x)                           # out: (B, T, 512)
+# training: loss.backward(); nn.utils.clip_grad_norm_(lstm.parameters(), 1.0); opt.step()
+```
+
+## Advanced topics
+
+- **Orthogonal/unitary RNNs**, IRNN, **IndRNN** and **state-space models** (S4, Mamba) revisit linear recurrences with long memory and parallel training.
+- **Linear attention / RWKV / xLSTM** connect recurrence and attention.
+- **Seq2seq and attention** relieve the fixed-size bottleneck (Module 13); Transformers replace recurrence altogether (Module 14).
+- **Scheduled sampling** and sequence-level training reduce exposure bias.
+- **Regularisation:** variational (locked) dropout, zoneout, weight-tying; **layer-norm LSTM**.
+- **Parallelism:** RNNs are sequential in time ($O(T)$ depth), limiting GPU utilisation — a main reason Transformers won.
+
+## Pitfalls and best practices
+
+- Not clipping gradients; not shuffling sequences/batches correctly; leaking hidden state across unrelated sequences.
+- Padding without masking/packing so the model reads pad tokens.
+- Using bidirectional RNNs for causal generation.
+- Forgetting to detach the carried state between truncated-BPTT chunks (graph grows forever).
+
+## Conceptual questions and answers
+
+<details>
+<summary><b>Q1. Why do RNNs share weights across time?</b></summary>
+
+Same dynamics at every step, any sequence length, far fewer parameters, and better generalisation across positions.
+
+</details>
+
+<details>
+<summary><b>Q2. Derive why gradients vanish in a vanilla RNN.</b></summary>
+
+$\partial\mathbf{h}_t/\partial\mathbf{h}_k=\prod_{i}\operatorname{diag}(\phi'_i)W_{hh}$; its norm is at most $(\gamma\sigma_{\max}(W_{hh}))^{t-k}$ which decays exponentially if $\gamma\sigma_{\max}<1$.
+
+</details>
+
+<details>
+<summary><b>Q3. Why does clipping help only with exploding gradients?</b></summary>
+
+It caps large norms but cannot restore signal that has already shrunk toward zero.
+
+</details>
+
+<details>
+<summary><b>Q4. How does the LSTM cell state mitigate vanishing gradients?</b></summary>
+
+Memory is updated additively and $\partial\mathbf{c}_t/\partial\mathbf{c}_{t-1}\approx\mathbf{f}_t$; with forget gates near 1 gradients flow almost unattenuated over many steps.
+
+</details>
+
+<details>
+<summary><b>Q5. Compare GRU and LSTM.</b></summary>
+
+GRU has two gates and no separate cell state (≈25% fewer parameters); LSTM has three gates plus a cell state and sometimes better on long dependencies. Empirically close.
+
+</details>
+
+<details>
+<summary><b>Q6. What is teacher forcing and its drawback?</b></summary>
+
+Feeding ground truth tokens as inputs during training speeds learning but causes exposure bias, since at test time the model consumes its own, possibly erroneous, predictions.
+
+</details>
+
+<details>
+<summary><b>Q7. When can you use a bidirectional RNN?</b></summary>
+
+When the whole sequence is available (tagging, classification, encoders), not for left-to-right generation.
+
+</details>
+
+<details>
+<summary><b>Q8. What does truncated BPTT trade off?</b></summary>
+
+Memory and compute are bounded, but gradients cannot capture dependencies longer than the truncation length.
+
+</details>
+
+## Sources and further reading
+
+- Elman, J. L. (1990). Finding structure in time. *Cognitive Science*, 14(2).
+- Bengio, Y., Simard, P., & Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. *IEEE Trans. Neural Networks*, 5(2).
+- Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. *Neural Computation*, 9(8).
+- Gers, F. A., Schmidhuber, J., & Cummins, F. (2000). Learning to forget: continual prediction with LSTM. *Neural Computation*, 12(10).
+- Cho, K., et al. (2014). Learning phrase representations using RNN encoder–decoder for statistical machine translation. *EMNLP*. arXiv:1406.1078.
+- Schuster, M., & Paliwal, K. K. (1997). Bidirectional recurrent neural networks. *IEEE Trans. Signal Processing*, 45(11).
+- Pascanu, R., Mikolov, T., & Bengio, Y. (2013). On the difficulty of training recurrent neural networks. *ICML*.
+- Karpathy, A. (2015). The unreasonable effectiveness of recurrent neural networks (blog post).
+- Gu, A., & Dao, T. (2023). Mamba: linear-time sequence modeling with selective state spaces. arXiv:2312.00752.
+
+---
+
+⬅️ [Module 11](Module-11) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 13](Module-13) ➡️

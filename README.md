@@ -1,24 +1,8 @@
-# Deep Learning Systems Wiki — Rebuilt Content Edition
+# Deep Learning Systems Wiki — source repository
 
-This package contains the complete GitHub Wiki source. The 24 primary module pages have been rewritten as substantive introductory chapters rather than generic navigation templates.
+This repository is the source of the project's GitHub Wiki: a beginner-to-advanced learning hub with 24 chapters, derivations, diagrams, figures and Q&A.
 
-## Structure
-- 6 curriculum parts
-- 24 primary modules
-- focused submodules retained where they add distinct depth
-- lesson maps, exercises, implementation roadmaps and research extensions
-- cross-module concept map and global navigation
-
-## Editorial policy
-Write once, reference everywhere. The primary module is the source of truth; other pages link to it. Supplementary pages have distinct roles and are not intended to duplicate the main theory.
-
-## Source basis
-Course-specific topics are grounded in the supplied mid-term and end-term lecture PDFs. Prerequisite mathematics and clearly identified modern extensions supplement that scope.
-
-## Deploy
-Extract the contents into the GitHub Wiki git repository, then commit and push. GitHub Wiki supports one global `_Sidebar.md`.
-
-
-## Mathematical notation and rendering
-
-Use GitHub-supported Markdown math delimiters consistently: `$...$` for inline mathematics and `$$...$$` on separate lines for display equations. Keep equations out of inline code spans and fenced code blocks. Escape literal currency signs where they could be interpreted as math delimiters. Define symbols and tensor dimensions immediately after a displayed equation. Use fenced `mermaid` blocks for diagrams. Preview representative pages in the GitHub Wiki renderer before merging.
+- Start at [Home.md](Home.md); navigation lives in `_Sidebar.md` and `_Footer.md`.
+- Chapters: `Module-01.md` … `Module-24.md`. Supporting pages: curriculum map, learning paths, question bank, glossary, references, notation cheat sheet.
+- `images/` holds generated figures; `figures/` the scripts that produce them; `tools/lint_wiki.py` validates links, anchors and math.
+- See [Contribution-and-Wiki-Maintenance.md](Contribution-and-Wiki-Maintenance.md) for conventions and [CHANGELOG.md](CHANGELOG.md) for history.

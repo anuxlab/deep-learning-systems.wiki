@@ -1,80 +1,73 @@
-# Mathematical Foundations
+# Mathematical Notation and Cheat Sheet
 
-## 1. Linear algebra
-- Scalars, vectors, matrices and higher-order tensors; dimensions, shapes and broadcasting.
-- Vector addition, scalar multiplication, dot products, inner products and matrix multiplication.
-- L1, L2 and Frobenius norms; distances, orthogonality and projections.
-- Linear independence, span, basis, rank, null space and column space.
-- Linear transformations, composition and change of basis.
-- Eigenvalues, eigenvectors, diagonalization and spectral intuition.
-- Singular Value Decomposition (SVD), low-rank approximation.
-- Positive-definite and positive-semidefinite matrices.
-- Tensor contractions and common neural-network layouts.
+One page of notation and identities used throughout the wiki. Derivations are in [Module 01](Module-01), [02](Module-02) and [03](Module-03).
 
-**Connection:** weights are learned transformations; embeddings are learned vectors; norms appear in regularization; rank and SVD explain low-rank structure.
+## Notation
 
-## 2. Calculus and matrix calculus
-- Limits, continuity, derivatives and differentiability.
-- Product, quotient and chain rules.
-- Partial and directional derivatives; gradients and level sets.
-- Jacobians for vector-valued functions; Hessians and curvature.
-- Taylor approximation and computational graphs.
-- Reverse-mode automatic differentiation; vector-Jacobian and Jacobian-vector products.
-- Shape-aware matrix differentiation and finite-difference gradient checks.
+| Symbol | Meaning |
+|---|---|
+| $x,\ \mathbf{x},\ X$ | scalar, vector, matrix/tensor (bold lower-case = column vector) |
+| $\mathbf{x}^\top\mathbf{y}$ | dot product; $\lVert\mathbf{x}\rVert_p$ is the $\ell_p$ norm, $\lVert A\rVert_F$ Frobenius norm |
+| $A\odot B$ | elementwise (Hadamard) product |
+| $W^{(\ell)},\mathbf{b}^{(\ell)}$ | weights and bias of layer $\ell$ (shape $n_\ell\times n_{\ell-1}$) |
+| $\mathbf{z}^{(\ell)},\ \mathbf{a}^{(\ell)}$ | pre-activation and post-activation: $\mathbf{a}=\phi(\mathbf{z})$ |
+| $\theta$ | all trainable parameters; $\eta$ learning rate; $\lambda$ regularisation strength |
+| $L,\ \ell$ | total loss, per-example loss |
+| $\nabla_\theta L$ | gradient (same shape as $\theta$); $J$ Jacobian; $H$ Hessian |
+| $B,\ T,\ d,\ h$ | batch size, sequence length, model width, number of heads |
+| $d_k,\ d_{ff}$ | key/query width, feed-forward hidden width |
+| $\mathbb{E},\ \operatorname{Var},\ \operatorname{Cov}$ | expectation, variance, covariance |
+| $p,\ q$ | distributions; $p_\theta$ is a model |
+| $D_{KL}(p\Vert q)$ | KL divergence; $H(p)$ entropy; $H(p,q)$ cross-entropy; $I(X;Y)$ mutual information |
+| $\sigma(\cdot)$ | logistic sigmoid (not a standard deviation, unless written $\sigma_i$ for singular values or $\sigma^2$ for variance) |
+| $\mathcal{N}(\mu,\Sigma)$ | Gaussian distribution |
+| $\mathbf{1}[\cdot]$ | indicator function |
+| $\bar\alpha_t$ | cumulative product of $(1-\beta_s)$ in diffusion models |
 
-Gradient descent:
-\\[
-\\theta_{t+1}=\\theta_t-\\eta\\nabla_\\theta L(\\theta_t).
-\\]
+## Linear algebra
 
-Central-difference check:
-\\[
-\\frac{\\partial L}{\\partial\\theta_i}\\approx
-\\frac{L(\\theta+\\epsilon e_i)-L(\\theta-\\epsilon e_i)}{2\\epsilon}.
-\\]
+- $(AB)^\top=B^\top A^\top$; $\ (AB)^{-1}=B^{-1}A^{-1}$; $\ \operatorname{tr}(AB)=\operatorname{tr}(BA)$; $\ \lVert A\rVert_F^2=\operatorname{tr}(A^\top A)$.
+- Eigendecomposition (symmetric): $A=Q\Lambda Q^\top$. SVD: $A=U\Sigma V^\top$, $\ \sigma_i=\sqrt{\lambda_i(A^\top A)}$.
+- Best rank-$k$ approximation: truncate the SVD; error $\sqrt{\sum_{i>k}\sigma_i^2}$ (Frobenius).
+- Condition number $\kappa(A)=\sigma_{\max}/\sigma_{\min}$. PSD $\Leftrightarrow$ all eigenvalues $\ge0$.
+- Cauchy–Schwarz: $\lvert\mathbf{x}^\top\mathbf{y}\rvert\le\lVert\mathbf{x}\rVert\lVert\mathbf{y}\rVert$.
 
-## 3. Probability and statistics
-- Events, conditional probability and Bayes' theorem.
-- Discrete/continuous random variables; PMF, PDF and CDF.
-- Expectation, variance, covariance, independence.
-- Joint, marginal and conditional distributions.
-- Bernoulli, categorical, binomial, Gaussian and uniform distributions.
-- Sampling, Monte Carlo estimation and maximum likelihood.
-- Bias, variance and statistical estimation.
+## Calculus and gradients
 
-## 4. Information theory
-- Self-information, entropy, cross-entropy and KL divergence.
-- Mutual information and conditional entropy.
-- Jensen's inequality and its role in variational derivations.
+| Function | Gradient |
+|---|---|
+| $\mathbf{a}^\top\mathbf{x}$ | $\mathbf{a}$ |
+| $\mathbf{x}^\top A\mathbf{x}$ | $(A+A^\top)\mathbf{x}$ |
+| $\tfrac12\lVert X\mathbf{w}-\mathbf{y}\rVert^2$ | $X^\top(X\mathbf{w}-\mathbf{y})$ |
+| $\lVert\mathbf{x}\rVert_2$ | $\mathbf{x}/\lVert\mathbf{x}\rVert_2$ |
+| $Y=XW$ with $G=\partial L/\partial Y$ | $\partial L/\partial W=X^\top G,\ \ \partial L/\partial X=GW^\top$ |
+| softmax cross-entropy | $\partial L/\partial\mathbf{z}=\mathbf{p}-\mathbf{y}$ |
+| sigmoid | $\sigma'=\sigma(1-\sigma)$ |
+| $\tanh$ | $1-\tanh^2$ |
 
-\\[
-H(p)=-\\sum_xp(x)\\log p(x),\\qquad
-H(p,q)=-\\sum_xp(x)\\log q(x)
-\\]
-\\[
-D_{KL}(p\\Vert q)=\\sum_xp(x)\\log\\frac{p(x)}{q(x)}.
-\\]
+Chain rule: $J_{g\circ f}=J_gJ_f$. Taylor: $f(\mathbf{x}+\boldsymbol\delta)\approx f+\nabla f^\top\boldsymbol\delta+\tfrac12\boldsymbol\delta^\top H\boldsymbol\delta$.
 
-KL divergence is non-negative but generally asymmetric.
+## Probability and information
 
-## 5. Numerical computation
-- Floating-point representation, rounding, cancellation, overflow and underflow.
-- Stable softmax and log-sum-exp.
-- Stable logarithms, gradient scaling and accumulation.
-- Mixed precision and loss scaling.
-- Reproducibility limitations across hardware and libraries.
+- Bayes: $P(A\mid B)=P(B\mid A)P(A)/P(B)$. Var$(X)=\mathbb{E}[X^2]-(\mathbb{E}X)^2$.
+- $H(p,q)=H(p)+D_{KL}(p\Vert q)$; $\ D_{KL}\ge0$ (Jensen). $I(X;Y)=D_{KL}(p(x,y)\Vert p(x)p(y))$.
+- Gaussian KL: $D_{KL}(\mathcal{N}(\mu_1,\sigma_1^2)\Vert\mathcal{N}(\mu_2,\sigma_2^2))=\ln\frac{\sigma_2}{\sigma_1}+\frac{\sigma_1^2+(\mu_1-\mu_2)^2}{2\sigma_2^2}-\frac12$.
+- Bias–variance: $\mathrm{MSE}=\text{bias}^2+\text{variance}+\sigma^2_{\text{noise}}$.
 
-## Mastery checklist
-- Track every tensor shape in a model.
-- Distinguish derivative, gradient, Jacobian and Hessian.
-- Derive gradients for elementary computational graphs.
-- Compute expectation and variance for simple distributions.
-- Derive binary and categorical cross-entropy.
-- Explain why KL divergence is asymmetric.
-- Explain numerical instability in softmax and logarithms.
-- Verify an analytical gradient numerically.
+## Handy numbers
 
+| Quantity | Value |
+|---|---|
+| $\sigma'(0)$ | $0.25$ |
+| He init std | $\sqrt{2/n_{in}}$ |
+| Xavier init std | $\sqrt{2/(n_{in}+n_{out})}$ |
+| Transformer layer parameters | $\approx12d^2$ (with $d_{ff}=4d$) |
+| Training compute | $\approx6ND$ FLOPs |
+| Adam memory (mixed precision) | $\approx16$ bytes per parameter |
 
-## Focused topic navigation
+## Self-check (answers in the linked modules)
 
-[[Foundations-Submodule-Index|Open the focused submodule index]]. The foundational sequence is also divided into named pages for tensor mathematics, linear algebra, calculus, probability, information theory, neuron models, perceptrons, activations and expressivity.
+1. What is the shape of $\partial L/\partial W$ if $W\in\mathbb{R}^{m\times n}$? ([02](Module-02))
+2. Why is $\hat{\mathbf{y}}=XW$ with no nonlinearity no more expressive with depth? ([05](Module-05))
+3. What does $D_{KL}(p\Vert q)=0$ imply? ([03](Module-03))
+4. Which singular value controls the spectral norm of $A$? ([01](Module-01))

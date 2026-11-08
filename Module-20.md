@@ -1,124 +1,244 @@
-# Module 20: Diffusion Models and Denoising Diffusion Probabilistic Models
+# Module 20 — Diffusion Models and Denoising Diffusion Probabilistic Models
 
-**Curriculum part:** Representation and Generative Learning  
-**Study level:** Advanced  
-**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
+⬅️ [Module 19](Module-19) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 21](Module-21) ➡️
 
-## 1. Why this module matters
+> **Level:** Advanced · **Prerequisites:** Modules [03](Module-03), [11](Module-11), [14](Module-14), [18](Module-18) · **Time:** about 10–12 hours
 
-Diffusion models learn to reverse gradual Gaussian corruption. Training predicts noise or another parameterization at sampled timesteps.
-
-## 2. Learning objectives
-
-After studying this module, you should be able to:
-
-- Explain the central problem and assumptions of the methods covered.
-- Interpret the principal mathematical objects, equations and tensor dimensions.
-- Work through a small numerical example without relying on a framework.
-- Implement or verify the central operation using NumPy or PyTorch.
-- Identify failure modes and select appropriate follow-up material.
-
-## 3. Prerequisites and connections
-
-**Prerequisites:** Modules 02, 03, 07, 09, 11 and 14.
-
-The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
-
-## 4. Core concepts and theory
-
-The forward process adds Gaussian noise with schedule β_t; α_t=1−β_t and α-bar is the cumulative product. A closed-form marginal permits sampling x_t directly from x_0. The reverse model learns to denoise one step at a time and is conditioned on timestep embeddings. A common U-Net has down/up paths, skip connections and attention at selected resolutions. Linear and cosine schedules distribute corruption differently. EMA can stabilize sampling. DDPM sampling is stochastic; DDIM and related methods can reduce steps. Latent diffusion performs the process in a compressed representation.
-
-## 5. Mathematical formulation
-
-A compact form of the central operation is:
-
-$$
-x_t=\sqrt{\bar{\alpha}_t}x_0+\sqrt{1-\bar{\alpha}_t}\epsilon,\qquad \epsilon\sim\mathcal{N}(0,I)
-$$
-
-$q(x_t\midx_0)=N(√ᾱ_t x_0,(1−ᾱ_t)I)$, so $x_t=√ᾱ_t x_0+√(1−ᾱ_t)ε$. Noise objective $E[\mid\midε−εθ(x_t,t)\mid\mid²]$.
-
-The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
-
-## 6. Worked numerical reasoning
-
-If α-bar at t is 0.25, x_t=0.5x_0+√0.75 ε. Signal amplitude is halved while noise standard deviation is about 0.866 per normalized coordinate.
-
-Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
-
-## 7. Computational workflow
-
-```mermaid
-flowchart TD
-    A[Define the problem and data] --> B[Identify mathematical objects]
-    B --> C[Write equations and tensor shapes]
-    C --> D[Work through a small numerical case]
-    D --> E[Implement the operation]
-    E --> F[Verify outputs and gradients]
-    F --> G[Evaluate limitations and connect to later modules]
-```
-
-## 8. Implementation and verification
-
-First visualize forward corruption across timesteps. Then train a small time-conditioned U-Net. Track held-out noise-prediction loss, save EMA checkpoints and use a consistent schedule at sampling.
-
-A good implementation sequence is:
-
-1. Write the operation in plain mathematical notation.
-2. Calculate a tiny example by hand.
-3. Implement the operation with NumPy.
-4. Compare against a trusted PyTorch operation.
-5. Add shape and numerical assertions.
-6. Only then run a larger experiment.
-
-See the [implementation roadmap](Module-20-Implementation-Roadmap) for a module-specific progression.
-
-## 9. Common misconceptions and failure modes
-
-Do not confuse β_t, α_t and α-bar. Forward process is fixed; reverse model is approximate. Low noise loss alone does not prove perceptual quality. Sampling quality depends on schedule, steps and guidance.
-
-## 10. Advanced directions
-
-Study DDIM, score SDEs, classifier-free guidance, latent diffusion, consistency models, flow matching and rectified flows.
-
-These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
-
-## 11. Focused pages and practice
-
-This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
-
-- [Lesson map](Module-20-Lesson-Map) — recommended reading order.
-- [Numerical exercises and practice](Module-20-Numericals-and-Exercises) — problems to test understanding.
-- [Implementation roadmap](Module-20-Implementation-Roadmap) — coding progression.
-- [Research extensions](Module-20-Research-Extensions) — selected directions beyond the core.
-
-## 12. Where this concept is used
-
-- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
-- [Module 24: Evaluation, Explainability, Robustness and Efficient Deep Learning](Module-24) — see how this concept is used in a later architecture or research setting.
-
-## 13. Scope and content provenance
-
-The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
-
-## 15. Selected references
-
-These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
-
-- Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.
-- Song, Y., et al. (2021). Score-based generative modeling through stochastic differential equations. ICLR.
-- Rombach, R., et al. (2022). High-resolution image synthesis with latent diffusion models. CVPR.
-
-## 16. Completion criteria
-
-- Explain the main ideas in your own words.
-- Re-derive the central equations and check dimensions.
-- Solve the worked example independently.
-- Complete at least one numerical exercise.
-- Implement and verify the central operation.
-- Explain at least two limitations or failure modes.
-- Follow the cross-module links relevant to your learning path.
+**On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
 ---
 
-**Next:** Continue to the [lesson map](Module-20-Lesson-Map) or return to the [curriculum map](Curriculum-Map).
+## Overview and learning goals
+
+**Diffusion models** generate data by learning to *reverse a gradual noising process*. A fixed forward process turns data into pure Gaussian noise over many small steps; a neural network learns to undo each step. Training is a simple regression ("predict the noise"), is stable and covers modes well, and the same framework (with latent spaces, guidance and fast samplers) underlies today's leading image, video and audio generators.
+
+After this module you should be able to:
+
+- define the forward process and derive its closed form $\mathbf{x}_t=\sqrt{\bar\alpha_t}\mathbf{x}_0+\sqrt{1-\bar\alpha_t}\boldsymbol\varepsilon$;
+- derive the reverse-process posterior and the simplified noise-prediction loss;
+- write DDPM sampling, and explain DDIM, classifier-free guidance and latent diffusion;
+- relate diffusion to score matching, VAEs and flow matching.
+
+## Beginner: the big picture
+
+Drop ink into water: the picture slowly dissolves into uniform cloudiness. Reversing it looks impossible — but if we know how the ink spreads *locally*, one tiny step at a time, we can learn to un-spread it step by step, starting from cloudy water and ending with a picture. A diffusion model is a network that, given a noisy image and the noise level, estimates the noise so that a little of it can be removed.
+
+![Forward diffusion on a 2-D dataset with linear and cosine schedules](images/m20_forward_diffusion.png)
+
+*Figure 20.1 — Left: $\bar\alpha_t$ for the linear ($\beta:10^{-4}\to0.02$) and cosine schedules over $T=1000$. Right: a two-moons dataset at $t=0,100,300,999$ under the linear schedule — structure is progressively destroyed until it is indistinguishable from $\mathcal{N}(0,I)$. Original figure (`figures/make_figs_2.py`).*
+
+```mermaid
+flowchart LR
+    X0["x0 (data)"] -- "q: add noise" --> X1["x1"] --> XD["..."] --> XT["xT ~ N(0,I)"]
+    XT -- "p_theta: denoise" --> XD2["..."] --> X1b["x1"] --> X0b["x0 (sample)"]
+    UNET["Network eps_theta(x_t, t)"] -.-> XD2
+```
+
+## Core concepts and derivations
+
+### Forward diffusion process
+
+With a variance schedule $\beta_1,\dots,\beta_T\in(0,1)$, $\alpha_t=1-\beta_t$:
+
+$$
+q(\mathbf{x}_t\mid\mathbf{x}_{t-1})=\mathcal{N}\bigl(\sqrt{1-\beta_t}\,\mathbf{x}_{t-1},\ \beta_t I\bigr).
+$$
+
+Each step shrinks the signal slightly and adds noise, preserving unit variance if the data have it. Typical: $T=1000$, $\beta$ linear from $10^{-4}$ to $0.02$ (Ho et al. 2020), or the **cosine** schedule (Nichol & Dhariwal 2021) that destroys information more gently at the ends.
+
+### Closed form at any step
+
+With $\bar\alpha_t=\prod_{s=1}^t\alpha_s$, composing Gaussians (sum of independent Gaussians is Gaussian) gives
+
+$$
+q(\mathbf{x}_t\mid\mathbf{x}_0)=\mathcal{N}\bigl(\sqrt{\bar\alpha_t}\mathbf{x}_0,\ (1-\bar\alpha_t)I\bigr)\ \Longleftrightarrow\ \mathbf{x}_t=\sqrt{\bar\alpha_t}\,\mathbf{x}_0+\sqrt{1-\bar\alpha_t}\,\boldsymbol\varepsilon,\ \ \boldsymbol\varepsilon\sim\mathcal{N}(0,I).
+$$
+
+*Induction:* $\mathbf{x}_t=\sqrt{\alpha_t}\mathbf{x}_{t-1}+\sqrt{1-\alpha_t}\boldsymbol\varepsilon_t=\sqrt{\alpha_t\bar\alpha_{t-1}}\mathbf{x}_0+\sqrt{\alpha_t(1-\bar\alpha_{t-1})}\boldsymbol\varepsilon_{t-1}'+\sqrt{1-\alpha_t}\boldsymbol\varepsilon_t$ and the two noise terms combine to variance $\alpha_t(1-\bar\alpha_{t-1})+1-\alpha_t=1-\bar\alpha_t$. So we can noise any $\mathbf{x}_0$ to any level in one shot — essential for efficient training. With the linear schedule, $\bar\alpha_{1000}\approx4\times10^{-5}$: $\mathbf{x}_T$ is essentially pure noise.
+
+### Reverse process and the true posterior
+
+We learn $p_\theta(\mathbf{x}_{t-1}\mid\mathbf{x}_t)=\mathcal{N}(\boldsymbol\mu_\theta(\mathbf{x}_t,t),\sigma_t^2I)$. Conditioned on $\mathbf{x}_0$ the true reverse step is tractable (Bayes' rule on Gaussians):
+
+$$
+q(\mathbf{x}_{t-1}\mid\mathbf{x}_t,\mathbf{x}_0)=\mathcal{N}\bigl(\tilde{\boldsymbol\mu}_t(\mathbf{x}_t,\mathbf{x}_0),\tilde\beta_tI\bigr),\quad
+\tilde{\boldsymbol\mu}_t=\frac{\sqrt{\bar\alpha_{t-1}}\beta_t}{1-\bar\alpha_t}\mathbf{x}_0+\frac{\sqrt{\alpha_t}(1-\bar\alpha_{t-1})}{1-\bar\alpha_t}\mathbf{x}_t,\quad\tilde\beta_t=\frac{1-\bar\alpha_{t-1}}{1-\bar\alpha_t}\beta_t .
+$$
+
+Substituting $\mathbf{x}_0=(\mathbf{x}_t-\sqrt{1-\bar\alpha_t}\boldsymbol\varepsilon)/\sqrt{\bar\alpha_t}$ simplifies the mean to
+
+$$
+\tilde{\boldsymbol\mu}_t=\frac1{\sqrt{\alpha_t}}\Bigl(\mathbf{x}_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\boldsymbol\varepsilon\Bigr).
+$$
+
+### Variational bound and the simplified loss
+
+Like a VAE with a fixed encoder (Module 18), the ELBO decomposes into $\sum_tD_{KL}\bigl(q(\mathbf{x}_{t-1}\mid\mathbf{x}_t,\mathbf{x}_0)\Vert p_\theta(\mathbf{x}_{t-1}\mid\mathbf{x}_t)\bigr)$ plus end terms. Each KL between Gaussians with equal variance is a weighted squared difference of means. Parameterising $\boldsymbol\mu_\theta=\frac1{\sqrt{\alpha_t}}\bigl(\mathbf{x}_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\boldsymbol\varepsilon_\theta(\mathbf{x}_t,t)\bigr)$ and dropping the weights (Ho et al. 2020):
+
+$$
+L_{\text{simple}}=\mathbb{E}_{t\sim\mathcal{U}\{1..T\},\ \mathbf{x}_0,\ \boldsymbol\varepsilon}\Bigl[\lVert\boldsymbol\varepsilon-\boldsymbol\varepsilon_\theta(\sqrt{\bar\alpha_t}\mathbf{x}_0+\sqrt{1-\bar\alpha_t}\boldsymbol\varepsilon,\ t)\rVert^2\Bigr].
+$$
+
+Training: sample $\mathbf{x}_0$, $t$, $\boldsymbol\varepsilon$; form $\mathbf{x}_t$; regress the noise. Equivalent parameterisations: predict $\mathbf{x}_0$ or the **$v$-prediction** $v=\sqrt{\bar\alpha_t}\boldsymbol\varepsilon-\sqrt{1-\bar\alpha_t}\mathbf{x}_0$ (Salimans & Ho 2022).
+
+### Sampling (DDPM)
+
+Start from $\mathbf{x}_T\sim\mathcal{N}(0,I)$ and iterate for $t=T,\dots,1$:
+
+$$
+\mathbf{x}_{t-1}=\frac1{\sqrt{\alpha_t}}\Bigl(\mathbf{x}_t-\frac{1-\alpha_t}{\sqrt{1-\bar\alpha_t}}\boldsymbol\varepsilon_\theta(\mathbf{x}_t,t)\Bigr)+\sigma_t\mathbf{z},\quad\mathbf{z}\sim\mathcal{N}(0,I)\ (\mathbf{z}=0\text{ at }t=1),\ \ \sigma_t^2\in\{\beta_t,\tilde\beta_t\}.
+$$
+
+### Score matching and the SDE view
+
+$\boldsymbol\varepsilon_\theta$ is a rescaled **score**: $\nabla_{\mathbf{x}_t}\ln q(\mathbf{x}_t\mid\mathbf{x}_0)=-\boldsymbol\varepsilon/\sqrt{1-\bar\alpha_t}$, so predicting noise = estimating $\nabla\ln p_t$ (denoising score matching; Vincent 2011, Module 16). In the continuous limit, forward noising is an SDE $d\mathbf{x}=f(\mathbf{x},t)dt+g(t)d\mathbf{w}$ and sampling reverses it using the score (Song et al. 2021); the same marginals are produced by a deterministic **probability-flow ODE**. **Flow matching** / rectified flows (Lipman et al. 2023) regress a velocity field along (nearly) straight paths between noise and data, giving simpler training and fewer sampling steps.
+
+### Fast sampling: DDIM
+
+**DDIM** (Song et al. 2021) defines a non-Markovian family with the same marginals; with $\sigma_t=0$ sampling is deterministic and can skip steps: 
+$\mathbf{x}_{t-1}=\sqrt{\bar\alpha_{t-1}}\,\hat{\mathbf{x}}_0+\sqrt{1-\bar\alpha_{t-1}}\,\boldsymbol\varepsilon_\theta$, with $\hat{\mathbf{x}}_0=\frac{\mathbf{x}_t-\sqrt{1-\bar\alpha_t}\boldsymbol\varepsilon_\theta}{\sqrt{\bar\alpha_t}}$, using 20–50 steps instead of 1000. Higher-order ODE solvers (DPM-Solver), distillation (progressive, consistency models) push toward 1–4 steps.
+
+### Conditioning, classifier-free guidance and latent diffusion
+
+**Classifier-free guidance** (Ho & Salimans 2022): train one network with the condition $c$ randomly dropped; at sampling use $\tilde{\boldsymbol\varepsilon}=\boldsymbol\varepsilon_\theta(\mathbf{x}_t,\varnothing)+w\bigl(\boldsymbol\varepsilon_\theta(\mathbf{x}_t,c)-\boldsymbol\varepsilon_\theta(\mathbf{x}_t,\varnothing)\bigr)$; $w>1$ trades diversity for fidelity. **Latent diffusion** (Rombach et al. 2022) runs diffusion in the compressed latent space of a pretrained autoencoder (Modules 16, 18), greatly cutting cost; text conditioning enters through cross-attention (Module 14).
+
+### Network architecture
+
+The denoiser is usually a **U-Net** (Ronneberger et al. 2015) with residual conv blocks, self-attention at low resolution, skip connections between matching resolutions, and the timestep $t$ injected through sinusoidal embeddings (Module 15) and adaptive normalisation. Recent models use Transformer backbones (DiT, Peebles & Xie 2023). Keep an **EMA** of weights for sampling.
+
+## Worked example
+
+$\bar\alpha_t=0.64$, $x_0=1$, $\varepsilon=0.5$: $x_t=0.8\cdot1+0.6\cdot0.5=1.1$ (since $\sqrt{0.64}=0.8$, $\sqrt{0.36}=0.6$). A perfect noise predictor returns $\hat\varepsilon=0.5$, recovering $\hat x_0=(1.1-0.6\cdot0.5)/0.8=1.0$ ✓.
+
+**Schedule numbers (linear, $T=1000$):** $\bar\alpha_1=0.9999$, $\bar\alpha_{100}=0.897$, $\bar\alpha_{500}=0.079$, $\bar\alpha_{1000}=4.0\times10^{-5}$. At $t=100$ the signal coefficient is $\sqrt{0.897}=0.947$ and the noise coefficient $0.321$.
+
+## Implementation
+
+```python
+import torch
+
+T = 1000
+beta = torch.linspace(1e-4, 0.02, T); alpha = 1 - beta; abar = torch.cumprod(alpha, 0)
+
+def q_sample(x0, t, eps):                          # closed-form forward process
+    a = abar[t].view(-1, *[1] * (x0.dim() - 1))
+    return a.sqrt() * x0 + (1 - a).sqrt() * eps
+
+def train_step(model, x0, opt):
+    t = torch.randint(0, T, (x0.size(0),)); eps = torch.randn_like(x0)
+    loss = ((eps - model(q_sample(x0, t, eps), t)) ** 2).mean()
+    opt.zero_grad(); loss.backward(); opt.step(); return loss.item()
+
+@torch.no_grad()
+def ddpm_sample(model, shape):
+    x = torch.randn(shape)
+    for t in reversed(range(T)):
+        eps = model(x, torch.full((shape[0],), t))
+        x = (x - (1 - alpha[t]) / (1 - abar[t]).sqrt() * eps) / alpha[t].sqrt()
+        if t > 0: x = x + beta[t].sqrt() * torch.randn_like(x)
+    return x
+```
+
+## Advanced topics
+
+- **Noise schedules and loss weighting:** signal-to-noise ratio $\mathrm{SNR}(t)=\bar\alpha_t/(1-\bar\alpha_t)$ unifies parameterisations; EDM (Karras et al. 2022) systematically designs preconditioning, schedules and samplers.
+- **Likelihood evaluation** via the ELBO or probability-flow ODE; discrete diffusion for text/graphs.
+- **Control:** ControlNet, inpainting, image editing (SDEdit), inversion, LoRA fine-tuning (Module 22).
+- **Video/audio/3-D diffusion**, diffusion for robotics policies and molecules.
+- **Distillation:** consistency models, adversarial/score distillation for few-step generation.
+- **Memorisation & safety:** training-data regurgitation, watermarking and misuse (Module 24).
+
+## Pitfalls and best practices
+
+- Indexing errors in $\bar\alpha_t$ ($t$ from 0 vs 1).
+- Not normalising data to $[-1,1]$ (the prior assumes roughly unit variance).
+- Using uniform $t$ without checking loss variance across noise levels.
+- Sampling with the training network instead of the EMA copy.
+- Using too few steps with an ancestral sampler (use DDIM/DPM-Solver instead).
+- Forgetting that guidance scale $w$ interacts with step count and schedule.
+
+## Conceptual questions and answers
+
+<details>
+<summary><b>Q1. Derive $q(\mathbf{x}_t\mid\mathbf{x}_0)$.</b></summary>
+
+Unrolling $\mathbf{x}_t=\sqrt{\alpha_t}\mathbf{x}_{t-1}+\sqrt{1-\alpha_t}\boldsymbol\varepsilon_t$ and merging independent Gaussian noises gives mean $\sqrt{\bar\alpha_t}\mathbf{x}_0$ and variance $1-\bar\alpha_t$.
+
+</details>
+
+<details>
+<summary><b>Q2. Why is the training objective just noise prediction?</b></summary>
+
+The ELBO's per-step KL reduces to a (weighted) squared error between true and predicted reverse means; with the mean parameterised via $\boldsymbol\varepsilon_\theta$ it becomes $\lVert\boldsymbol\varepsilon-\boldsymbol\varepsilon_\theta\rVert^2$, and dropping weights works better empirically.
+
+</details>
+
+<details>
+<summary><b>Q3. How is the noise predictor related to the score function?</b></summary>
+
+$\nabla_{\mathbf{x}_t}\ln q(\mathbf{x}_t\mid\mathbf{x}_0)=-\boldsymbol\varepsilon/\sqrt{1-\bar\alpha_t}$, so $\boldsymbol\varepsilon_\theta$ estimates $-\sqrt{1-\bar\alpha_t}\,\nabla\ln p_t$.
+
+</details>
+
+<details>
+<summary><b>Q4. Why is DDPM sampling slow and how does DDIM help?</b></summary>
+
+DDPM needs ~1000 sequential network evaluations because each step is a tiny stochastic reversal. DDIM uses a deterministic non-Markovian process with the same marginals, allowing large time-step skips.
+
+</details>
+
+<details>
+<summary><b>Q5. Explain classifier-free guidance.</b></summary>
+
+Jointly train conditional and unconditional denoisers; at sampling extrapolate from the unconditional toward the conditional prediction with scale $w$, increasing adherence to the condition at the cost of diversity.
+
+</details>
+
+<details>
+<summary><b>Q6. Why do diffusion models cover modes better than GANs?</b></summary>
+
+They optimise a likelihood-based (ELBO) regression objective for all noise levels, penalising missing modes; there is no adversarial game that can collapse.
+
+</details>
+
+<details>
+<summary><b>Q7. Why is the cosine schedule useful?</b></summary>
+
+The linear schedule destroys signal too quickly near the end, wasting steps on nearly pure noise; cosine keeps $\bar\alpha_t$ decaying more smoothly.
+
+</details>
+
+<details>
+<summary><b>Q8. What is the advantage of latent diffusion?</b></summary>
+
+Running diffusion in a lower-dimensional autoencoder latent space cuts memory and compute by large factors while a decoder restores perceptual detail.
+
+</details>
+
+<details>
+<summary><b>Q9. How does flow matching differ from DDPM?</b></summary>
+
+It regresses a deterministic velocity field along simple paths from noise to data (ODE-based), avoiding the noise-schedule machinery and often needing fewer sampling steps.
+
+</details>
+
+## Sources and further reading
+
+- Sohl-Dickstein, J., et al. (2015). Deep unsupervised learning using nonequilibrium thermodynamics. *ICML*. arXiv:1503.03585.
+- Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. *NeurIPS*. arXiv:2006.11239.
+- Nichol, A., & Dhariwal, P. (2021). Improved denoising diffusion probabilistic models. *ICML*. arXiv:2102.09672.
+- Song, J., Meng, C., & Ermon, S. (2021). Denoising diffusion implicit models. *ICLR*. arXiv:2010.02502.
+- Song, Y., et al. (2021). Score-based generative modeling through stochastic differential equations. *ICLR*. arXiv:2011.13456.
+- Dhariwal, P., & Nichol, A. (2021). Diffusion models beat GANs on image synthesis. *NeurIPS*. arXiv:2105.05233.
+- Ho, J., & Salimans, T. (2022). Classifier-free diffusion guidance. arXiv:2207.12598.
+- Rombach, R., et al. (2022). High-resolution image synthesis with latent diffusion models. *CVPR*. arXiv:2112.10752.
+- Karras, T., et al. (2022). Elucidating the design space of diffusion-based generative models. *NeurIPS*. arXiv:2206.00364.
+- Salimans, T., & Ho, J. (2022). Progressive distillation for fast sampling of diffusion models. *ICLR*.
+- Lipman, Y., et al. (2023). Flow matching for generative modeling. *ICLR*. arXiv:2210.02747.
+- Peebles, W., & Xie, S. (2023). Scalable diffusion models with Transformers. *ICCV*. arXiv:2212.09748.
+- Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net. *MICCAI*. arXiv:1505.04597.
+- Vincent, P. (2011). A connection between score matching and denoising autoencoders. *Neural Computation*, 23(7).
+
+---
+
+⬅️ [Module 19](Module-19) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 21](Module-21) ➡️

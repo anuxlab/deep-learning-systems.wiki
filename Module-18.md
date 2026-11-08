@@ -1,124 +1,205 @@
-# Module 18: Variational Autoencoders and Probabilistic Generative Models
+# Module 18 — Variational Autoencoders and Probabilistic Generative Models
 
-**Curriculum part:** Representation and Generative Learning  
-**Study level:** Advanced  
-**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
+⬅️ [Module 17](Module-17) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 19](Module-19) ➡️
 
-## 1. Why this module matters
+> **Level:** Advanced · **Prerequisites:** Modules [03](Module-03), [16](Module-16) · **Time:** about 9–10 hours
 
-VAEs combine neural representation learning with latent-variable probability models and optimize a tractable lower bound on log-likelihood.
-
-## 2. Learning objectives
-
-After studying this module, you should be able to:
-
-- Explain the central problem and assumptions of the methods covered.
-- Interpret the principal mathematical objects, equations and tensor dimensions.
-- Work through a small numerical example without relying on a framework.
-- Implement or verify the central operation using NumPy or PyTorch.
-- Identify failure modes and select appropriate follow-up material.
-
-## 3. Prerequisites and connections
-
-**Prerequisites:** Modules 03, 06, 07 and 16.
-
-The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
-
-## 4. Core concepts and theory
-
-The model defines p(x,z)=p(z)p(x|z), but marginal likelihood integrates over latent z and is often intractable. The encoder q(z|x) approximates the posterior. Jensen's inequality gives the ELBO: expected reconstruction log-likelihood minus KL divergence to the prior. Reparameterization expresses z=μ+σ⊙ε, ε~N(0,I), allowing gradients through Gaussian sampling. Decoder likelihood determines the reconstruction term. β-VAE changes the KL weight and trades reconstruction against regularization.
-
-## 5. Mathematical formulation
-
-A compact form of the central operation is:
-
-$$
-\mathcal{L}_{\mathrm{ELBO}}=\mathbb{E}_{q_\phi(z|x)}[\log p_\theta(x|z)]-D_{\mathrm{KL}}(q_\phi(z|x)\|p(z))
-$$
-
-$ELBO=E_q[log pθ(x\midz)]−D_KL(qφ(z\midx)\mid\midp(z))$. For diagonal Gaussian q and standard normal p, KL=$½Σ(μ²+σ²−logσ²−1)$.
-
-The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
-
-## 6. Worked numerical reasoning
-
-For one latent coordinate μ=0.5 and σ=1, KL to standard normal is ½(0.25+1−0−1)=0.125.
-
-Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
-
-## 7. Computational workflow
-
-```mermaid
-flowchart TD
-    A[Define the problem and data] --> B[Identify mathematical objects]
-    B --> C[Write equations and tensor shapes]
-    C --> D[Work through a small numerical case]
-    D --> E[Implement the operation]
-    E --> F[Verify outputs and gradients]
-    F --> G[Evaluate limitations and connect to later modules]
-```
-
-## 8. Implementation and verification
-
-Implement a small VAE. Predict μ and log-variance, sample using reparameterization, and track reconstruction and KL separately. Generate samples from prior z, not only reconstructions.
-
-A good implementation sequence is:
-
-1. Write the operation in plain mathematical notation.
-2. Calculate a tiny example by hand.
-3. Implement the operation with NumPy.
-4. Compare against a trusted PyTorch operation.
-5. Add shape and numerical assertions.
-6. Only then run a larger experiment.
-
-See the [implementation roadmap](Module-18-Implementation-Roadmap) for a module-specific progression.
-
-## 9. Common misconceptions and failure modes
-
-ELBO is a lower bound, not exact log-likelihood. Posterior collapse can occur when the decoder ignores z. Decoder variance assumptions affect reconstruction scaling.
-
-## 10. Advanced directions
-
-Study hierarchical VAEs, normalizing flows, discrete latents, IWAE, β-TCVAE and posterior-collapse remedies.
-
-These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
-
-## 11. Focused pages and practice
-
-This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
-
-- [Lesson map](Module-18-Lesson-Map) — recommended reading order.
-- [Numerical exercises and practice](Module-18-Numericals-and-Exercises) — problems to test understanding.
-- [Implementation roadmap](Module-18-Implementation-Roadmap) — coding progression.
-- [Research extensions](Module-18-Research-Extensions) — selected directions beyond the core.
-
-## 12. Where this concept is used
-
-- [Module 19: Generative Adversarial Networks and Variants](Module-19) — see how this concept is used in a later architecture or research setting.
-- [Module 20: Diffusion Models and Denoising Diffusion Probabilistic Models](Module-20) — see how this concept is used in a later architecture or research setting.
-- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
-
-## 13. Scope and content provenance
-
-The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
-
-## 15. Selected references
-
-These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
-
-- Kingma, D. P., & Welling, M. (2014). Auto-encoding variational Bayes. ICLR.
-- Rezende, D. J., Mohamed, S., & Wierstra, D. (2014). Stochastic backpropagation and approximate inference in deep generative models. ICML.
-
-## 16. Completion criteria
-
-- Explain the main ideas in your own words.
-- Re-derive the central equations and check dimensions.
-- Solve the worked example independently.
-- Complete at least one numerical exercise.
-- Implement and verify the central operation.
-- Explain at least two limitations or failure modes.
-- Follow the cross-module links relevant to your learning path.
+**On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
 ---
 
-**Next:** Continue to the [lesson map](Module-18-Lesson-Map) or return to the [curriculum map](Curriculum-Map).
+## Overview and learning goals
+
+A **variational autoencoder (VAE)** is a probabilistic generative model: it assumes data $\mathbf{x}$ are generated from latent variables $\mathbf{z}$ with a simple prior, and learns both a decoder $p_\theta(\mathbf{x}\mid\mathbf{z})$ and an approximate posterior $q_\phi(\mathbf{z}\mid\mathbf{x})$ by maximising the **evidence lower bound (ELBO)**. Unlike plain autoencoders, sampling $\mathbf{z}\sim p(\mathbf{z})$ yields new data, and the latent space is smooth.
+
+After this module you should be able to:
+
+- derive the ELBO and interpret its reconstruction and KL terms;
+- derive the reparameterisation trick and the closed-form Gaussian KL;
+- explain $\beta$-VAE, posterior collapse, IWAE and VQ-VAE;
+- evaluate a VAE and diagnose failure modes (blurry samples, collapse).
+
+## Beginner: the big picture
+
+An ordinary autoencoder maps $\mathbf{x}$ to *one point* $\mathbf{z}$. A VAE maps $\mathbf{x}$ to a *distribution* over $\mathbf{z}$ (a mean and a variance) and adds a penalty keeping these distributions close to a standard Gaussian. That penalty fills the latent space with overlapping blobs, so that points between training codes also decode to plausible data, and we can generate by sampling from the Gaussian.
+
+```mermaid
+flowchart LR
+    X["x"] --> ENC["Encoder q(z|x)"] --> MU["mu(x)"]
+    ENC --> SG["sigma(x)"]
+    MU --> Z["z = mu + sigma * eps"]
+    SG --> Z
+    EPS["eps ~ N(0, I)"] --> Z
+    Z --> DEC["Decoder p(x|z)"] --> XH["x_hat"]
+    MU -.-> KL["KL(q(z|x) || N(0,I))"]
+    SG -.-> KL
+```
+
+*Figure 18.1 — VAE computation graph. Randomness enters only through $\boldsymbol\varepsilon$, so gradients flow through $\mu$ and $\sigma$ (reparameterisation). Original diagram.*
+
+## Core concepts and derivations
+
+### Latent-variable models and the intractable posterior
+
+The model: $p(\mathbf{z})=\mathcal{N}(0,I)$, $p_\theta(\mathbf{x}\mid\mathbf{z})$ given by a neural decoder. Marginal likelihood $p_\theta(\mathbf{x})=\int p_\theta(\mathbf{x}\mid\mathbf{z})p(\mathbf{z})\,d\mathbf{z}$ and the true posterior $p_\theta(\mathbf{z}\mid\mathbf{x})=p_\theta(\mathbf{x}\mid\mathbf{z})p(\mathbf{z})/p_\theta(\mathbf{x})$ are intractable, so we introduce an **inference network** $q_\phi(\mathbf{z}\mid\mathbf{x})$ (amortised variational inference).
+
+### ELBO derivation
+
+For any $q_\phi$:
+
+$$
+\ln p_\theta(\mathbf{x})=\mathbb{E}_{q_\phi}\!\left[\ln\frac{p_\theta(\mathbf{x},\mathbf{z})}{q_\phi(\mathbf{z}\mid\mathbf{x})}\right]+D_{KL}\bigl(q_\phi(\mathbf{z}\mid\mathbf{x})\,\Vert\,p_\theta(\mathbf{z}\mid\mathbf{x})\bigr)\ \ge\ \underbrace{\mathbb{E}_{q_\phi}[\ln p_\theta(\mathbf{x}\mid\mathbf{z})]}_{\text{reconstruction}}-\underbrace{D_{KL}\bigl(q_\phi(\mathbf{z}\mid\mathbf{x})\Vert p(\mathbf{z})\bigr)}_{\text{regulariser}}=\mathcal{L}(\theta,\phi;\mathbf{x}).
+$$
+
+*Derivation:* $\ln p(\mathbf{x})=\mathbb{E}_q[\ln p(\mathbf{x})]$ and $p(\mathbf{x})=p(\mathbf{x},\mathbf{z})/p(\mathbf{z}\mid\mathbf{x})$; insert $q$ inside the logarithm; the leftover term is the KL to the true posterior, which is $\ge0$ (Module 03). Maximising $\mathcal{L}$ over $\theta$ improves the model; over $\phi$ tightens the bound. The reconstruction term rewards decodable codes; the KL term penalises codes that deviate from the prior. With a Gaussian decoder of fixed variance the first term is MSE; with Bernoulli outputs, binary cross-entropy.
+
+### Reparameterisation trick
+
+Sampling $\mathbf{z}\sim\mathcal{N}(\boldsymbol\mu,\operatorname{diag}\boldsymbol\sigma^2)$ is not differentiable w.r.t. $\boldsymbol\mu,\boldsymbol\sigma$. Write $\mathbf{z}=\boldsymbol\mu+\boldsymbol\sigma\odot\boldsymbol\varepsilon$, $\boldsymbol\varepsilon\sim\mathcal{N}(0,I)$, moving randomness into a parameter-free noise source: $\nabla_\phi\mathbb{E}_{q_\phi}[f(\mathbf{z})]=\mathbb{E}_{\boldsymbol\varepsilon}[\nabla_\phi f(\boldsymbol\mu_\phi+\boldsymbol\sigma_\phi\odot\boldsymbol\varepsilon)]$. This **pathwise** estimator has much lower variance than the score-function (REINFORCE) estimator $\mathbb{E}[f\nabla\ln q]$ (Kingma & Welling 2014; Rezende et al. 2014).
+
+### Gaussian KL in closed form
+
+For $q=\mathcal{N}(\boldsymbol\mu,\operatorname{diag}\boldsymbol\sigma^2)$ and $p=\mathcal{N}(0,I)$ (Module 03's formula per dimension):
+
+$$
+D_{KL}(q\Vert p)=\frac12\sum_{j=1}^{k}\bigl(\mu_j^2+\sigma_j^2-\ln\sigma_j^2-1\bigr).
+$$
+
+Check: zero iff $\mu_j=0,\sigma_j=1$; grows when the mean drifts or the variance collapses to 0 (the $-\ln\sigma^2$ term).
+
+### Training objective and generation
+
+Per-example loss $=-\ln p_\theta(\mathbf{x}\mid\mathbf{z})+D_{KL}$ with one sample $\mathbf{z}$. **Generation:** draw $\mathbf{z}\sim\mathcal{N}(0,I)$ and decode. **Interpolation/arithmetic** in latent space produces smooth transitions. Typical VAE samples are blurry: a unimodal Gaussian decoder with MSE averages over plausible outputs, and the KL term limits information in $\mathbf{z}$.
+
+### $\beta$-VAE, disentanglement and the rate–distortion view
+
+$\mathcal{L}_\beta=\mathbb{E}_q[\ln p(\mathbf{x}\mid\mathbf{z})]-\beta D_{KL}$. Larger $\beta$ pressures the code toward the factorised prior and can encourage axis-aligned factors (Higgins et al. 2017), at the cost of reconstruction. Interpreting reconstruction as *distortion* and KL as *rate*, $\beta$ moves along a rate–distortion curve (Alemi et al. 2018). Unsupervised disentanglement is not identifiable without inductive biases (Locatello et al. 2019).
+
+### Posterior collapse and remedies
+
+With a powerful autoregressive decoder, the model can ignore $\mathbf{z}$: $q(\mathbf{z}\mid\mathbf{x})\approx p(\mathbf{z})$, KL $\approx0$, and the latent carries no information (Bowman et al. 2016). Remedies: **KL annealing** (increase $\beta$ from 0 to 1), **free bits** (no penalty below a threshold per dimension), weaker decoders, skip connections from $\mathbf{z}$, or discrete latents.
+
+### IWAE and VQ-VAE
+
+**IWAE** (Burda et al. 2016) uses $K$ importance samples for a tighter bound $\mathcal{L}_K=\mathbb{E}\bigl[\ln\frac1K\sum_k\frac{p(\mathbf{x},\mathbf{z}_k)}{q(\mathbf{z}_k\mid\mathbf{x})}\bigr]\ge\mathcal{L}_1$. **VQ-VAE** (van den Oord et al. 2017) quantises encoder outputs to the nearest entry of a learned codebook, using a straight-through gradient; with an autoregressive prior over codes it generates sharp images/audio and its codes underlie later image tokenisers.
+
+## Worked example
+
+1-D latent, $\mu=1$, $\sigma=0.5$: $D_{KL}=\tfrac12(1+0.25-\ln0.25-1)=\tfrac12(0.25+1.386)=0.818$ nats. Reparameterisation with $\varepsilon=0.4$: $z=1+0.5\cdot0.4=1.2$.
+
+**ELBO bookkeeping:** if the reconstruction term is $-85.0$ nats and KL $=12.3$, then $\mathcal{L}=-97.3$ and $-\mathcal{L}$ upper-bounds the negative log-likelihood ($\ln p(\mathbf{x})\ge-97.3$). Dividing by dimensionality gives bits-per-dimension.
+
+## Implementation
+
+```python
+import torch, torch.nn as nn, torch.nn.functional as F
+
+class VAE(nn.Module):
+    def __init__(s, d=784, h=400, k=20):
+        super().__init__()
+        s.enc = nn.Linear(d, h); s.mu = nn.Linear(h, k); s.logvar = nn.Linear(h, k)
+        s.dec = nn.Sequential(nn.Linear(k, h), nn.ReLU(), nn.Linear(h, d))
+    def forward(s, x):
+        h = F.relu(s.enc(x)); mu, logvar = s.mu(h), s.logvar(h)
+        z = mu + torch.exp(0.5 * logvar) * torch.randn_like(mu)          # reparameterisation
+        return s.dec(z), mu, logvar
+
+def elbo_loss(x, logits, mu, logvar, beta=1.0):
+    rec = F.binary_cross_entropy_with_logits(logits, x, reduction='sum') / x.size(0)
+    kl = -0.5 * torch.sum(1 + logvar - mu ** 2 - logvar.exp()) / x.size(0)   # = 0.5*sum(mu^2 + sigma^2 - log sigma^2 - 1)
+    return rec + beta * kl
+```
+
+Parameterise $\ln\sigma^2$ (not $\sigma$) for stability; sample new data with `model.dec(torch.randn(n, k))`.
+
+## Advanced topics
+
+- **Hierarchical VAEs** (ladder VAE, NVAE, very deep VAE) and their connection to diffusion models (a diffusion model is a hierarchical VAE with a fixed encoder, Module 20).
+- **Normalising-flow posteriors/priors** for flexible $q$ and $p$; **learned priors**; **VampPrior**.
+- **Amortisation gap and approximation gap** quantify inference suboptimality.
+- **Latent diffusion** (Module 20) uses a VAE/VQ-GAN autoencoder as its perceptual compression stage.
+- **Evaluation:** ELBO/bits-per-dim, IWAE bound, FID for samples; active units for collapse diagnosis.
+- **Discrete latents** with Gumbel-softmax relaxations.
+
+## Pitfalls and best practices
+
+- Summing vs averaging reconstruction over pixels changes the effective $\beta$.
+- Treating blur as a bug in code: it is a likelihood-model artefact.
+- Not monitoring KL per dimension (collapse) or training with KL weight 1 from step 0 with a strong decoder.
+- Using MSE as a likelihood without a variance (implicit $\beta$).
+- Sampling $\mathbf{z}$ at test-time reconstruction when you want deterministic output (use $\boldsymbol\mu$).
+
+## Conceptual questions and answers
+
+<details>
+<summary><b>Q1. Derive the ELBO.</b></summary>
+
+$\ln p(\mathbf{x})=\mathbb{E}_q\ln\frac{p(\mathbf{x},\mathbf{z})}{q(\mathbf{z}\mid\mathbf{x})}+D_{KL}(q\Vert p(\mathbf{z}\mid\mathbf{x}))$. Dropping the non-negative KL gives the bound, which expands to reconstruction minus $D_{KL}(q\Vert p(\mathbf{z}))$.
+
+</details>
+
+<details>
+<summary><b>Q2. Why is the reparameterisation trick needed?</b></summary>
+
+Sampling blocks gradients to $\mu,\sigma$. Expressing $\mathbf{z}=\mu+\sigma\varepsilon$ makes $\mathbf{z}$ a differentiable function of parameters with parameter-free noise.
+
+</details>
+
+<details>
+<summary><b>Q3. What does each ELBO term encourage?</b></summary>
+
+Reconstruction: codes that retain information to decode $\mathbf{x}$. KL: posteriors close to the prior, giving a smooth, samplable latent space.
+
+</details>
+
+<details>
+<summary><b>Q4. What is posterior collapse and how is it mitigated?</b></summary>
+
+The decoder ignores $\mathbf{z}$ and the posterior equals the prior (KL ≈ 0). Use KL annealing, free bits, weaker decoders or discrete latents.
+
+</details>
+
+<details>
+<summary><b>Q5. Why are VAE samples blurry?</b></summary>
+
+A factorised Gaussian/Bernoulli likelihood averages over uncertainty, and the information limit imposed by the KL term loses fine detail.
+
+</details>
+
+<details>
+<summary><b>Q6. How does β-VAE differ from a VAE?</b></summary>
+
+It scales the KL term by $\beta>1$, trading reconstruction quality for a more factorised, sometimes more disentangled, latent representation.
+
+</details>
+
+<details>
+<summary><b>Q7. How does IWAE tighten the bound?</b></summary>
+
+By averaging $K$ importance weights inside the logarithm; the bound increases monotonically with $K$ and approaches $\ln p(\mathbf{x})$.
+
+</details>
+
+<details>
+<summary><b>Q8. Compare the pathwise and score-function gradient estimators.</b></summary>
+
+Pathwise (reparameterisation) differentiates through the sample and usually has far lower variance but needs a differentiable transform; score-function works for discrete variables but has high variance.
+
+</details>
+
+## Sources and further reading
+
+- Kingma, D. P., & Welling, M. (2014). Auto-encoding variational Bayes. *ICLR*. arXiv:1312.6114.
+- Rezende, D. J., Mohamed, S., & Wierstra, D. (2014). Stochastic backpropagation and approximate inference in deep generative models. *ICML*.
+- Doersch, C. (2016). Tutorial on variational autoencoders. arXiv:1606.05908.
+- Blei, D. M., Kucukelbir, A., & McAuliffe, J. D. (2017). Variational inference: a review for statisticians. *JASA*, 112(518).
+- Higgins, I., et al. (2017). β-VAE. *ICLR*.
+- Burda, Y., Grosse, R., & Salakhutdinov, R. (2016). Importance weighted autoencoders. *ICLR*. arXiv:1509.00519.
+- Bowman, S. R., et al. (2016). Generating sentences from a continuous space. *CoNLL*.
+- van den Oord, A., Vinyals, O., & Kavukcuoglu, K. (2017). Neural discrete representation learning (VQ-VAE). *NeurIPS*. arXiv:1711.00937.
+- Alemi, A., et al. (2018). Fixing a broken ELBO. *ICML*.
+- Locatello, F., et al. (2019). Challenging common assumptions in the unsupervised learning of disentangled representations. *ICML*.
+
+---
+
+⬅️ [Module 17](Module-17) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 19](Module-19) ➡️

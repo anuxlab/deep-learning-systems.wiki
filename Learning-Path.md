@@ -1,36 +1,64 @@
-# Learning Path: Beginner to Advanced
+# Learning Paths
 
-## Stage 0 — Mathematical readiness (Modules 1–3)
-Master tensor shapes, matrix operations, derivatives, gradients, Jacobians, Hessians, probability distributions, expectation, likelihood, entropy and KL divergence.
+Pick the path that matches your background and goal. Each module lists its own prerequisites; each path ends with a **checkpoint** you can use to test yourself.
 
-**Checkpoint:** derive a simple gradient, calculate a probability and explain cross-entropy without relying on code.
+## How to study a chapter
 
-## Stage 1 — First neural networks (Modules 4–7)
-Study MP neurons, perceptrons, activation functions, losses, gradient descent, MLPs and backpropagation.
+1. Read *Overview* and *Beginner* first; look at the diagram before the maths.
+2. Work through *Core concepts* with pen and paper — re-derive every boxed result without looking.
+3. Reproduce the *Worked example* by hand, then run the *Implementation* code.
+4. Attempt every *Conceptual question* **before** opening the answer.
+5. Skim *Advanced topics*, and open at least one cited source.
 
-**Checkpoint:** implement a perceptron and a two-layer MLP; solve XOR; verify NumPy gradients against finite differences or PyTorch autograd.
+## Path A — Complete beginner (14 weeks)
 
-## Stage 2 — Reliable training (Modules 8–10)
-Study loss landscapes, optimizers, initialization, normalization, regularization and generalization.
+Assumes school algebra and basic Python. About 8–10 hours per week.
 
-**Checkpoint:** compare optimizers under controlled conditions and demonstrate overfitting and its mitigation.
+| Weeks | Modules | Focus | Checkpoint |
+|---|---|---|---|
+| 1–2 | [01](Module-01) , [02](Module-02) | tensors, SVD, gradients, autodiff | derive $\partial L/\partial W=X^\top G$ and verify with finite differences |
+| 3 | [03](Module-03) | probability, MLE, cross-entropy | derive softmax cross-entropy gradient $\mathbf{p}-\mathbf{y}$ |
+| 4 | [04](Module-04) → [05](Module-05) | perceptron, activations, universal approximation | solve XOR by hand with ReLU units |
+| 5 | [06](Module-06) | losses, gradient descent | explain why $\eta<2/L$ |
+| 6 | [07](Module-07) | MLP and backprop | implement and gradient-check a 2-layer MLP in NumPy |
+| 7 | [08](Module-08) | optimizers and schedules | implement Adam from scratch |
+| 8 | [09](Module-09) → [10](Module-10) | initialization, normalization, regularization | derive He init; diagnose over/underfitting |
+| 9 | [11](Module-11) | CNNs | compute output sizes and receptive fields |
+| 10 | [12](Module-12) → [13](Module-13) | RNN/LSTM, seq2seq, attention | explain vanishing gradients and attention weights |
+| 11–12 | [14](Module-14) → [15](Module-15) | Transformers and positions | implement multi-head attention; derive RoPE's relative property |
+| 13 | [16](Module-16) → [17](Module-17) | autoencoders, contrastive learning | implement InfoNCE |
+| 14 | [24](Module-24) | evaluation and responsible practice | evaluate a model with calibrated metrics and error analysis |
 
-## Stage 3 — Major architectures (Modules 11–15)
-Study CNN, RNN, LSTM/GRU, encoder–decoder, attention, Transformer and positional methods.
+Then continue with [18](Module-18) → [19](Module-19) → [20](Module-20) → [21](Module-21) → [22](Module-22) → [23](Module-23) in any order of interest.
 
-**Checkpoint:** implement a small CNN, recurrent cell, attention operation and minimal Transformer block; explain every tensor dimension.
+## Path B — Practitioner fast track (6 weeks)
 
-## Stage 4 — Representation and generation (Modules 16–20)
-Study autoencoders, contrastive learning, VAE, GAN and diffusion.
+For readers who already train models. Skim derivations; focus on *Implementation*, *Pitfalls* and *Q&A*.
 
-**Checkpoint:** derive a VAE ELBO, explain adversarial objectives and implement a small diffusion noising objective.
+[01](Module-01) → [07](Module-07) → [08](Module-08) → [09](Module-09) → [10](Module-10) → [11](Module-11) → [14](Module-14) → [22](Module-22) → [23](Module-23) → [24](Module-24)
 
-## Stage 5 — Modern and structured learning (Modules 21–23)
-Study graph learning, transfer learning, foundation models, LLMs and multimodal learning.
+**Checkpoint:** fine-tune a pretrained model with LoRA, report calibrated metrics with confidence intervals, and explain every hyperparameter you chose.
 
-**Checkpoint:** implement message passing on a tiny graph and explain the pretraining-to-adaptation lifecycle.
+## Path C — Generative modelling track
 
-## Stage 6 — Research practice (Module 24, throughout)
-Build reproducible evaluations, baselines, ablations, error analysis and model reports.
+[03](Module-03) → [16](Module-16) → [18](Module-18) → [19](Module-19) → [20](Module-20) → [17](Module-17) → [23](Module-23)
 
-This is a recommended progression, not a rigid prerequisite graph. Revisit the mathematics whenever a later model uses it.
+Why this order: probability and KL ([03](Module-03)) → latent-variable models ([16](Module-16) → [18](Module-18)) → adversarial ([19](Module-19)) and score-based ([20](Module-20)) generation → contrastive embeddings ([17](Module-17)) → multimodal LLMs ([23](Module-23)).
+
+**Checkpoint:** derive the ELBO, the optimal GAN discriminator and the DDPM noise-prediction loss on one page, and state what each model trades off.
+
+## Path D — Sequence and NLP track
+
+[03](Module-03) → [06](Module-06) → [07](Module-07) → [08](Module-08) → [09](Module-09) → [10](Module-10) → [12](Module-12) → [13](Module-13) → [14](Module-14) → [15](Module-15) → [22](Module-22) → [23](Module-23)
+
+**Checkpoint:** compute the parameters and KV-cache memory of a Transformer decoder, and explain pre-LN, RoPE and grouped-query attention.
+
+## Path E — Theory and research track
+
+Go deep on derivations and *Advanced topics*: [01](Module-01) → [02](Module-02) → [03](Module-03) (rigorous), then [08](Module-08) → [10](Module-10) → [18](Module-18) → [20](Module-20) → [21](Module-21); read the primary sources in each chapter's reading list.
+
+**Checkpoint:** reproduce a published derivation (e.g. the Novikoff convergence bound, the Chinchilla compute accounting, or DDIM) from memory.
+
+## Self-assessment
+
+After each part, answer the module Q&A from memory and use the [Question bank](Question-Bank) integrative problems. If you cannot explain an answer aloud in two minutes, revisit the chapter's *Core concepts*.

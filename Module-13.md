@@ -1,123 +1,204 @@
-# Module 13: Sequence-to-Sequence Learning and Attention Mechanisms
+# Module 13 — Sequence-to-Sequence Learning and Attention Mechanisms
 
-**Curriculum part:** Core Neural Network Architectures  
-**Study level:** Intermediate  
-**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
+⬅️ [Module 12](Module-12) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 14](Module-14) ➡️
 
-## 1. Why this module matters
+> **Level:** Intermediate · **Prerequisites:** [Module 12](Module-12), [Module 03](Module-03) · **Time:** about 6–7 hours
 
-Encoder–decoder models map one sequence to another; attention removes the fixed-vector bottleneck by allowing access to different encoder states at each output step.
-
-## 2. Learning objectives
-
-After studying this module, you should be able to:
-
-- Explain the central problem and assumptions of the methods covered.
-- Interpret the principal mathematical objects, equations and tensor dimensions.
-- Work through a small numerical example without relying on a framework.
-- Implement or verify the central operation using NumPy or PyTorch.
-- Identify failure modes and select appropriate follow-up material.
-
-## 3. Prerequisites and connections
-
-**Prerequisites:** Modules 07 and 12; probability from Module 03.
-
-The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
-
-## 4. Core concepts and theory
-
-The encoder creates source representations; the decoder generates target tokens autoregressively. Early models compressed the source into a single context vector. Attention scores decoder state against encoder states, normalizes scores and forms a weighted context. Additive attention uses a learned scoring network; dot-product attention uses inner products. Teacher forcing supplies gold previous tokens during training, whereas inference consumes generated tokens. Greedy decoding selects locally best tokens; beam search maintains multiple partial sequences.
-
-## 5. Mathematical formulation
-
-A compact form of the central operation is:
-
-$$
-c_t=\sum_i \alpha_{t,i}h_i,\qquad \sum_i\alpha_{t,i}=1
-$$
-
-$e_(t,i)=score(s_(t−1),h_i)$, $α_(t,i)=softmax_i(e_(t,i))$, $c_t=Σ_i α_(t,i)h_i$.
-
-The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
-
-## 6. Worked numerical reasoning
-
-If attention weights over three encoder states are (0.1,0.7,0.2), context is 0.1h₁+0.7h₂+0.2h₃. The second state contributes most to that context; weights alone do not prove causal explanation.
-
-Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
-
-## 7. Computational workflow
-
-```mermaid
-flowchart TD
-    A[Define the problem and data] --> B[Identify mathematical objects]
-    B --> C[Write equations and tensor shapes]
-    C --> D[Work through a small numerical case]
-    D --> E[Implement the operation]
-    E --> F[Verify outputs and gradients]
-    F --> G[Evaluate limitations and connect to later modules]
-```
-
-## 8. Implementation and verification
-
-Implement additive attention on a toy translation or sequence reversal task. Verify weights sum to one over valid source positions. Compare fixed-context and attention models; inspect decoding errors by sequence length.
-
-A good implementation sequence is:
-
-1. Write the operation in plain mathematical notation.
-2. Calculate a tiny example by hand.
-3. Implement the operation with NumPy.
-4. Compare against a trusted PyTorch operation.
-5. Add shape and numerical assertions.
-6. Only then run a larger experiment.
-
-See the [implementation roadmap](Module-13-Implementation-Roadmap) for a module-specific progression.
-
-## 9. Common misconceptions and failure modes
-
-Attention weights are not automatically faithful explanations. Teacher forcing differs from inference. Beam search needs appropriate length handling. Padding positions must be masked.
-
-## 10. Advanced directions
-
-Study coverage, monotonic/local attention, scheduled sampling and non-autoregressive translation.
-
-These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
-
-## 11. Focused pages and practice
-
-This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
-
-- [Lesson map](Module-13-Lesson-Map) — recommended reading order.
-- [Numerical exercises and practice](Module-13-Numericals-and-Exercises) — problems to test understanding.
-- [Implementation roadmap](Module-13-Implementation-Roadmap) — coding progression.
-- [Research extensions](Module-13-Research-Extensions) — selected directions beyond the core.
-
-## 12. Where this concept is used
-
-- [Module 14: Transformer Architecture and Attention Mechanisms](Module-14) — see how this concept is used in a later architecture or research setting.
-- [Module 23: Large Language Models and Multimodal Deep Learning](Module-23) — see how this concept is used in a later architecture or research setting.
-
-## 13. Scope and content provenance
-
-The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
-
-## 15. Selected references
-
-These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
-
-- Sutskever, I., Vinyals, O., & Le, Q. V. (2014). Sequence to sequence learning with neural networks. NeurIPS.
-- Bahdanau, D., Cho, K., & Bengio, Y. (2015). Neural machine translation by jointly learning to align and translate. ICLR.
-
-## 16. Completion criteria
-
-- Explain the main ideas in your own words.
-- Re-derive the central equations and check dimensions.
-- Solve the worked example independently.
-- Complete at least one numerical exercise.
-- Implement and verify the central operation.
-- Explain at least two limitations or failure modes.
-- Follow the cross-module links relevant to your learning path.
+**On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
 ---
 
-**Next:** Continue to the [lesson map](Module-13-Lesson-Map) or return to the [curriculum map](Curriculum-Map).
+## Overview and learning goals
+
+Many tasks map one sequence to another of different length: translation, summarisation, speech recognition, captioning. The **encoder–decoder** (seq2seq) architecture does this, and **attention** — letting the decoder look back at all encoder states — removed its main bottleneck and became the seed of the Transformer.
+
+After this module you should be able to:
+
+- describe the encoder–decoder pipeline and the fixed-context bottleneck;
+- explain teacher forcing, greedy decoding and beam search;
+- derive attention scores, alignment weights and context vectors (additive and dot-product);
+- apply attention to image captioning.
+
+## Beginner: the big picture
+
+An **encoder** reads the source sentence and compresses it into a vector; a **decoder** generates the target one token at a time. Squeezing a whole sentence into one vector is hard for long inputs. **Attention** lets the decoder, at each output step, *re-read* the source and focus on the most relevant words — like glancing back at the source while translating.
+
+```mermaid
+flowchart LR
+    subgraph Encoder
+    E1["h1"] --- E2["h2"] --- E3["h3"] --- E4["h4"]
+    end
+    subgraph Decoder
+    S1["s1"] --> S2["s2"] --> S3["s3"]
+    end
+    E1 -. "alpha" .-> C["Context c_t = sum alpha_j h_j"]
+    E2 -. "alpha" .-> C
+    E3 -. "alpha" .-> C
+    E4 -. "alpha" .-> C
+    S2 -- "query" --> C
+    C --> S3
+    S3 --> Y["Predict y_3"]
+```
+
+*Figure 13.1 — At each decoder step the previous state (query) scores all encoder states; the softmax-weighted sum is the context vector. Original diagram.*
+
+## Core concepts and derivations
+
+### Encoder–decoder and the fixed-context bottleneck
+
+Sutskever et al. (2014): an LSTM encoder produces $\mathbf{c}=\mathbf{h}_T$; a decoder models $P(y_1,\dots,y_{T'}\mid\mathbf{x})=\prod_tP(y_t\mid y_{<t},\mathbf{c})$. All source information must pass through a single fixed-size vector, so quality degrades with length (Cho et al. 2014).
+
+### Variable-length sequences and the translation pipeline
+
+Pipeline: tokenise → embed → encode → (attend) → decode → detokenise. Special tokens `<bos>`, `<eos>` mark start and end; padding + masks handle batches. Evaluation: BLEU (n-gram overlap) and, increasingly, learned metrics and human judgement.
+
+### Teacher forcing and inference decoding
+
+Training maximises $\sum_t\ln P(y_t^\ast\mid y^\ast_{<t},\mathbf{x})$ feeding gold tokens (teacher forcing). Inference must feed back generated tokens.
+
+### Greedy decoding and beam search
+
+**Greedy** picks $\arg\max$ each step — fast but can commit to early mistakes. **Beam search** keeps the $B$ highest-scoring partial hypotheses by cumulative log-probability, expanding each by all next tokens and pruning to $B$; length normalisation $\frac1{\lvert y\rvert^\alpha}\sum_t\ln P$ avoids a bias toward short outputs. Beam search maximises *probability*, which can differ from quality for open-ended generation (sampling methods, Module 23).
+
+### Attention: scores, alignment weights and context vectors
+
+With decoder query $\mathbf{s}_{t-1}$ and encoder states $\mathbf{h}_1..\mathbf{h}_T$:
+
+$$
+e_{tj}=a(\mathbf{s}_{t-1},\mathbf{h}_j),\qquad \alpha_{tj}=\frac{\exp e_{tj}}{\sum_k\exp e_{tk}},\qquad \mathbf{c}_t=\sum_{j=1}^T\alpha_{tj}\mathbf{h}_j .
+$$
+
+The weights $\alpha_{t\cdot}$ form a probability distribution (the *alignment*); $\mathbf{c}_t$ is fed to the decoder together with $\mathbf{s}_{t-1}$ and $y_{t-1}$. The whole thing is differentiable, so alignment is learned from translation loss alone.
+
+### Additive and dot-product attention
+
+**Additive (Bahdanau et al. 2015):** $a=\mathbf{v}^\top\tanh(W_s\mathbf{s}+W_h\mathbf{h})$ — a small MLP. **Multiplicative (Luong et al. 2015):** dot $\mathbf{s}^\top\mathbf{h}$ or general $\mathbf{s}^\top W\mathbf{h}$ — cheaper, matrix-multiply friendly; scaled by $1/\sqrt d$ in Transformers (Module 14).
+
+### RNN attention and image captioning
+
+*Show, Attend and Tell* (Xu et al. 2015): a CNN encodes an image into $L$ spatial feature vectors $\mathbf{a}_1..\mathbf{a}_L$; an LSTM decoder attends over them while emitting each word, so the model "looks at" the relevant region for each word. **Soft** attention (weighted average, trained with backprop) versus **hard** attention (sample one location, trained with REINFORCE-style estimators). Alternatives: single global feature fed once, region proposals (object detectors), or Transformer decoders over patch tokens.
+
+## Worked example
+
+**Attention numerically.** Scores $\mathbf{e}=(2,1,0)$ over encoder states $\mathbf{h}_1=(1,0)$, $\mathbf{h}_2=(0,1)$, $\mathbf{h}_3=(1,1)$. $\boldsymbol\alpha=\operatorname{softmax}\mathbf{e}=(0.665,0.245,0.090)$, so $\mathbf{c}=0.665(1,0)+0.245(0,1)+0.090(1,1)=(0.755,0.335)$.
+
+**Beam search ($B=2$) beating greedy.** Step 1: A 0.5, B 0.4, C 0.1. Greedy commits to A. Step 2: after A the best continuation has probability 0.4; after B it is 0.9. Sequence scores: greedy $A\!\to\!x$: $0.5\cdot0.4=0.20$; beam search keeps both A and B, finds $B\!\to\!x'$: $0.4\cdot0.9=0.36$, and returns it. Greedy's early commitment cost it a better overall sequence.
+
+## Implementation
+
+```python
+import numpy as np
+
+def softmax(z): z = z - z.max(); e = np.exp(z); return e / e.sum()
+
+def context(scores, H):                          # H: (T, d) encoder states
+    alpha = softmax(scores); return alpha @ H, alpha
+
+def dot_attention(query, H):                     # scores_j = query . h_j
+    return context(H @ query, H)
+
+H = np.array([[1., 0.], [0., 1.], [1., 1.]])
+c, a = context(np.array([2., 1., 0.]), H)
+print(a.round(3), c.round(3))                    # [0.665 0.245 0.09 ] [0.755 0.335]
+```
+
+```python
+# Beam search skeleton
+def beam_search(step_fn, bos, eos, B=4, maxlen=50):
+    beams = [([bos], 0.0)]
+    for _ in range(maxlen):
+        cand = []
+        for seq, lp in beams:
+            if seq[-1] == eos: cand.append((seq, lp)); continue
+            for tok, p in step_fn(seq):                  # list of (token, log-prob)
+                cand.append((seq + [tok], lp + p))
+        beams = sorted(cand, key=lambda x: x[1], reverse=True)[:B]
+    return beams[0][0]
+```
+
+## Advanced topics
+
+- **Self-attention** removes recurrence (Module 14); **multi-head** attention learns several alignments.
+- **Local/monotonic attention** for speech; **coverage** to avoid repeating or skipping source words; **pointer networks** and copy mechanisms.
+- **Minimum-risk / sequence-level training**, **scheduled sampling**, **label smoothing** for NMT.
+- **Neural machine translation at scale:** subword vocabularies (BPE), back-translation, multilingual models (Google NMT; Wu et al. 2016).
+- **Interpretability caveat:** attention weights are not guaranteed explanations of model decisions (Jain & Wallace 2019).
+
+## Pitfalls and best practices
+
+- Not masking padding positions in attention (the softmax assigns weight to pad).
+- Comparing BLEU across different tokenisations.
+- Using very large beams (can reduce quality or produce short/generic outputs).
+- Exposure bias: evaluate with free-running decoding, not teacher-forced loss alone.
+
+## Conceptual questions and answers
+
+<details>
+<summary><b>Q1. What is the bottleneck problem and how does attention solve it?</b></summary>
+
+A single fixed-size vector must summarise the entire source. Attention gives the decoder direct, weighted access to all encoder states at every step.
+
+</details>
+
+<details>
+<summary><b>Q2. Why is softmax used for alignment weights?</b></summary>
+
+It produces non-negative weights summing to 1, a differentiable "soft selection" so a weighted average of states can be backpropagated through.
+
+</details>
+
+<details>
+<summary><b>Q3. Additive vs dot-product attention?</b></summary>
+
+Additive uses a learned MLP (more flexible for mismatched dimensions); dot-product is a single matmul (faster) and, with $1/\sqrt d$ scaling, performs as well at scale.
+
+</details>
+
+<details>
+<summary><b>Q4. How does beam search differ from greedy decoding?</b></summary>
+
+It maintains several candidate prefixes and chooses the best overall sequence score, reducing early-commitment errors at higher cost.
+
+</details>
+
+<details>
+<summary><b>Q5. What is exposure bias?</b></summary>
+
+Training conditions on gold history, but inference conditions on the model's own outputs; errors compound because the model never saw such inputs.
+
+</details>
+
+<details>
+<summary><b>Q6. Soft vs hard attention in image captioning?</b></summary>
+
+Soft attention is a differentiable weighted average; hard attention samples a region and needs gradient estimators with higher variance.
+
+</details>
+
+<details>
+<summary><b>Q7. Why length-normalise beam scores?</b></summary>
+
+Cumulative log-probability decreases with length, so unnormalised beams favour overly short outputs.
+
+</details>
+
+<details>
+<summary><b>Q8. Are attention weights explanations?</b></summary>
+
+Not necessarily: they show where information is read, but other pathways and downstream layers also determine predictions.
+
+</details>
+
+## Sources and further reading
+
+- Sutskever, I., Vinyals, O., & Le, Q. V. (2014). Sequence to sequence learning with neural networks. *NeurIPS*. arXiv:1409.3215.
+- Bahdanau, D., Cho, K., & Bengio, Y. (2015). Neural machine translation by jointly learning to align and translate. *ICLR*. arXiv:1409.0473.
+- Luong, M.-T., Pham, H., & Manning, C. D. (2015). Effective approaches to attention-based neural machine translation. *EMNLP*. arXiv:1508.04025.
+- Xu, K., et al. (2015). Show, attend and tell: neural image caption generation with visual attention. *ICML*. arXiv:1502.03044.
+- Wu, Y., et al. (2016). Google's neural machine translation system. arXiv:1609.08144.
+- Papineni, K., et al. (2002). BLEU: a method for automatic evaluation of machine translation. *ACL*.
+- Jain, S., & Wallace, B. C. (2019). Attention is not explanation. *NAACL*.
+
+---
+
+⬅️ [Module 12](Module-12) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 14](Module-14) ➡️

@@ -1,27 +1,44 @@
-# Contribution and Wiki Maintenance
+# Contributing and Wiki Maintenance
 
-## Documentation rules
-- Preserve the 24-module master curriculum unless a change is justified.
-- Use the scope labels `Course Core`, `Essential Foundation` and `Advanced Extension`.
-- Do not claim a topic appears in a lecture source unless it is present there.
-- Define symbols and tensor dimensions in equations.
-- Cite borrowed diagrams, datasets, code and claims.
-- Report implementation status honestly.
+## Editing principles
 
-## Suggested issue labels
-`curriculum`, `mathematical-foundation`, `implementation`, `experiment`, `bug`, `documentation`, `research-extension`, `needs-validation`.
+- **Write once, reference everywhere.** The module chapter is the source of truth; other pages link to it.
+- **Derive, don't assert.** Every boxed result should be derived or clearly attributed.
+- **Check every number.** Worked examples must be verifiable by hand and ideally by a short script.
+- **Cite sources** at the end of the chapter (authors, year, title, venue; arXiv ID if available).
 
-## Pull request checklist
-- Scope label and prerequisites are clear.
-- Equations define symbols and dimensions.
-- Code runs from a clean environment.
-- Tests or numerical checks are included.
-- Dataset source and license are documented.
-- Results are reproducible and unaltered.
-- Limitations and deviations are reported.
-- References are included.
+## Chapter template
 
+Use the same H2 headings in every chapter so sidebar anchors keep working:
+`Overview and learning goals` · `Beginner: the big picture` · `Core concepts and derivations` · `Worked example` · `Implementation` · `Advanced topics` · `Pitfalls and best practices` · `Conceptual questions and answers` · `Sources and further reading`.
 
-## Mathematical notation and rendering
+## Mathematics (GitHub-flavoured LaTeX)
 
-Use GitHub-supported Markdown math delimiters consistently: `$...$` for inline mathematics and `$$...$$` on separate lines for display equations. Keep equations out of inline code spans and fenced code blocks. Escape literal currency signs where they could be interpreted as math delimiters. Define symbols and tensor dimensions immediately after a displayed equation. Use fenced `mermaid` blocks for diagrams. Preview representative pages in the GitHub Wiki renderer before merging.
+- Inline `$...$` with **no space** after the opening or before the closing `$`; display math in `$$ ... $$` blocks on their own lines.
+- Use `\lVert x\rVert` and `\lvert x\rvert` (not `|x|`) so tables do not break; use `\mid` for conditioning.
+- Use `aligned` inside `$$` (not `align`). No Unicode maths symbols outside `$...$`. Keep equations out of code spans.
+- Define symbols and tensor shapes next to the equation; follow the [notation cheat sheet](Mathematical-Foundations).
+
+## Diagrams and figures
+
+- Diagrams: fenced `mermaid` blocks; quote node labels that contain punctuation (`A["text (x)"]`); no `$` inside Mermaid.
+- Figures: put images in `images/` and reference them as `![alt](images/name.png)`; add a caption naming the source. Generate plots with scripts committed to `figures/`.
+- Third-party material: record author, URL, licence and modifications in [Figures and attribution](Figures-and-Attribution); do not copy images with unclear licences.
+
+## Questions and answers
+
+Each chapter ends with Q&A in collapsible blocks (`<details>` / `<summary><b>Qn. ...</b></summary>`; leave a blank line after `</summary>`). Prefer questions that test understanding (derive, compare, diagnose) over recall.
+
+## Validation
+
+Run the linter before committing:
+
+```bash
+python3 tools/lint_wiki.py .
+```
+
+It checks internal links and anchors, image files, math hazards (odd `$`, padded inline math, `|` inside table math, Unicode symbols), duplicate heading slugs, unbalanced code fences/`<details>`, and Mermaid diagram headers. Then preview a few pages on GitHub (the renderer is the final judge) before pushing.
+
+## Publishing
+
+This folder is a clone of the GitHub wiki repository. Commit and push (`git add -A && git commit && git push`); GitHub Wikis support one global `_Sidebar.md` and `_Footer.md`.

@@ -35,6 +35,6 @@ Respect dataset licenses. Do not commit credentials, private data or sensitive i
 Use `Planned`, `In Progress`, `Implemented` or `Validated`. A notebook that runs once is not automatically validated.
 
 
-## Focused optimization and learning navigation
+## Where each topic lives
 
-[[Learning-Optimization-Submodule-Index|Open the focused submodule index]]. Learning and optimization topics are separated into focused pages for objectives, ERM, gradient descent, forward/backpropagation, optimizer families, initialization, normalization, regularization and generalization.
+Optimization, learning and regularization topics are covered in their module chapters: [Module 06](Module-06) (losses, ERM, gradient descent), [Module 07](Module-07) (forward/backpropagation), [Module 08](Module-08) (optimizers), [Module 09](Module-09) (initialization and normalization) and [Module 10](Module-10) (regularization and generalization). See the [Curriculum map](Curriculum-Map) for every topic.

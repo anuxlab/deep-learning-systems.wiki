@@ -1,124 +1,182 @@
-# Module 16: Autoencoders and Representation Learning
+# Module 16 — Autoencoders and Representation Learning
 
-**Curriculum part:** Representation and Generative Learning  
-**Study level:** Advanced  
-**Content status:** Substantive introductory chapter; supporting exercises and implementations are maintained separately.
+⬅️ [Module 15](Module-15) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 17](Module-17) ➡️
 
-## 1. Why this module matters
+> **Level:** Intermediate · **Prerequisites:** Modules [01](Module-01), [07](Module-07), [03](Module-03) · **Time:** about 6–7 hours
 
-Autoencoders learn representations by reconstructing inputs through a latent code. Reconstruction quality alone does not guarantee semantic usefulness.
-
-## 2. Learning objectives
-
-After studying this module, you should be able to:
-
-- Explain the central problem and assumptions of the methods covered.
-- Interpret the principal mathematical objects, equations and tensor dimensions.
-- Work through a small numerical example without relying on a framework.
-- Implement or verify the central operation using NumPy or PyTorch.
-- Identify failure modes and select appropriate follow-up material.
-
-## 3. Prerequisites and connections
-
-**Prerequisites:** Modules 03, 05–10 and 11 where image examples are used.
-
-The module follows the principle *write once, reference everywhere*. Foundational derivations are maintained in their primary module; later modules focus on how those ideas are used rather than repeating the full derivation.
-
-## 4. Core concepts and theory
-
-An encoder maps x to z and a decoder maps z to x-hat. Undercomplete models use a smaller latent dimension; overcomplete models need constraints to avoid identity mapping. Denoising autoencoders corrupt input but reconstruct clean targets. Sparse autoencoders penalize activation to encourage selective features. Tied weights constrain decoder weights to the transpose of encoder weights. A linear bottleneck autoencoder with squared error can recover a principal subspace under suitable conditions, while nonlinear autoencoders learn nonlinear representations.
-
-## 5. Mathematical formulation
-
-A compact form of the central operation is:
-
-$$
-\mathcal{L}_{\mathrm{recon}}=\|x-\hat{x}\|_2^2
-$$
-
-$z=fθ(x)$, $x̂=gφ(z)$. MSE=$\mid\midx−x̂\mid\mid²$; denoising objective `E[ℓ(x,g(f(x̃)))]`; sparsity may use $λ\mid\midz\mid\mid₁$.
-
-The equations above define the main computational objects. When implementing them, specify tensor shapes, reduction axes, normalization conventions and whether a loss is summed or averaged. Those details determine the actual computation.
-
-## 6. Worked numerical reasoning
-
-If four-dimensional inputs lie near a two-dimensional subspace, a two-dimensional bottleneck can reconstruct them well. If important variation lies outside that subspace, reconstruction error rises.
-
-Use the example as a check on notation and implementation. Change one input at a time and verify how the output changes; this is often more informative than immediately moving to a large dataset.
-
-## 7. Computational workflow
-
-```mermaid
-flowchart TD
-    A[Define the problem and data] --> B[Identify mathematical objects]
-    B --> C[Write equations and tensor shapes]
-    C --> D[Work through a small numerical case]
-    D --> E[Implement the operation]
-    E --> F[Verify outputs and gradients]
-    F --> G[Evaluate limitations and connect to later modules]
-```
-
-## 8. Implementation and verification
-
-Train an undercomplete autoencoder on normalized MNIST. Compare clean and denoising reconstruction. Evaluate latent features with a separate downstream task rather than relying only on reconstruction loss.
-
-A good implementation sequence is:
-
-1. Write the operation in plain mathematical notation.
-2. Calculate a tiny example by hand.
-3. Implement the operation with NumPy.
-4. Compare against a trusted PyTorch operation.
-5. Add shape and numerical assertions.
-6. Only then run a larger experiment.
-
-See the [implementation roadmap](Module-16-Implementation-Roadmap) for a module-specific progression.
-
-## 9. Common misconceptions and failure modes
-
-Overcomplete models can learn identity. BCE assumes Bernoulli-like targets and suitable scaling. Latent coordinates are non-identifiable and need not be smooth.
-
-## 10. Advanced directions
-
-Study contractive/sparse autoencoders, masked autoencoders, VQ-VAE and links to score matching.
-
-These are extensions beyond the minimum conceptual foundation. Treat them as directions for further reading or experiments, not as claims that an implementation or benchmark is already complete.
-
-## 11. Focused pages and practice
-
-This module is best studied as one integrated chapter; the lesson map divides the reading sequence without duplicating the theory.
-
-- [Lesson map](Module-16-Lesson-Map) — recommended reading order.
-- [Numerical exercises and practice](Module-16-Numericals-and-Exercises) — problems to test understanding.
-- [Implementation roadmap](Module-16-Implementation-Roadmap) — coding progression.
-- [Research extensions](Module-16-Research-Extensions) — selected directions beyond the core.
-
-## 12. Where this concept is used
-
-- [Module 17: Self-Supervised, Contrastive and Metric Learning](Module-17) — see how this concept is used in a later architecture or research setting.
-- [Module 18: Variational Autoencoders and Probabilistic Generative Models](Module-18) — see how this concept is used in a later architecture or research setting.
-- [Module 19: Generative Adversarial Networks and Variants](Module-19) — see how this concept is used in a later architecture or research setting.
-
-## 13. Scope and content provenance
-
-The original course material is the primary basis for the course topics in this curriculum. Mathematical prerequisites are included to make the course topics understandable from first principles. Additional modern methods are identified as extensions where appropriate. The chapter does not imply that every proposed coding exercise or research experiment has already been executed.
-
-## 15. Selected references
-
-These sources provide canonical starting points for the concepts in this chapter. They are not a claim that every extension listed above is covered by the original course material.
-
-- Hinton, G. E., & Salakhutdinov, R. R. (2006). Reducing the dimensionality of data with neural networks. *Science*, 313(5786), 504–507.
-- Vincent, P., et al. (2008). Extracting and composing robust features with denoising autoencoders. ICML.
-
-## 16. Completion criteria
-
-- Explain the main ideas in your own words.
-- Re-derive the central equations and check dimensions.
-- Solve the worked example independently.
-- Complete at least one numerical exercise.
-- Implement and verify the central operation.
-- Explain at least two limitations or failure modes.
-- Follow the cross-module links relevant to your learning path.
+**On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
 ---
 
-**Next:** Continue to the [lesson map](Module-16-Lesson-Map) or return to the [curriculum map](Curriculum-Map).
+## Overview and learning goals
+
+Labels are expensive; raw data are plentiful. **Representation learning** asks a network to discover useful features from unlabeled data. The **autoencoder** is the simplest such model: compress the input to a low-dimensional **code** and reconstruct it. Variants (undercomplete, sparse, denoising, contractive) differ in *how* they prevent the trivial identity solution, and each connects to classical ideas: PCA, sparse coding and score estimation.
+
+After this module you should be able to:
+
+- write the autoencoder objective and explain why a bottleneck or regulariser is needed;
+- show that a linear autoencoder with MSE recovers the PCA subspace;
+- derive the sparse-autoencoder KL penalty and explain denoising/contractive objectives;
+- evaluate whether a representation is useful (probing, retrieval) beyond reconstruction error.
+
+## Beginner: the big picture
+
+Imagine summarising a page in one sentence so that someone could rewrite the page from the summary. If the summary is good it must capture the essential content. An **encoder** $f$ maps $\mathbf{x}\to\mathbf{z}$ (the summary), a **decoder** $g$ maps $\mathbf{z}\to\hat{\mathbf{x}}$ (the rewrite), and training minimises the reconstruction error.
+
+```mermaid
+flowchart LR
+    X["Input x (d dims)"] --> ENC["Encoder f"] --> Z["Code z (k << d dims)"] --> DEC["Decoder g"] --> XH["Reconstruction x_hat"]
+    XH --> LOSS["Loss: ||x - x_hat||^2"]
+    X --> LOSS
+```
+
+## Core concepts and derivations
+
+### Representation learning and the autoencoder objective
+
+$$
+\min_{f,g}\ \frac1N\sum_{i=1}^N\ell\bigl(\mathbf{x}_i,\,g(f(\mathbf{x}_i))\bigr),\qquad\ell=\lVert\mathbf{x}-\hat{\mathbf{x}}\rVert_2^2\ \text{(real-valued)}\ \text{ or binary cross-entropy (pixels in }[0,1]).
+$$
+
+Without constraints, an over-complete model can copy its input. Constraints include a narrow bottleneck, sparsity, noise corruption or a contractive penalty.
+
+### Undercomplete autoencoders and PCA
+
+Let $X\in\mathbb{R}^{N\times d}$ be centred. A **linear** autoencoder $\hat X=XW_e W_d$ ($W_e\in\mathbb{R}^{d\times k}$, $W_d\in\mathbb{R}^{k\times d}$) minimises $\lVert X-XW_eW_d\rVert_F^2$. The product $W_eW_d$ has rank $\le k$, so by Eckart–Young (Module 01) the optimum reconstructs $X$ with its best rank-$k$ approximation $X_k=U_k\Sigma_kV_k^\top$, i.e. $W_eW_d=V_kV_k^\top$ — the orthogonal projection onto the top-$k$ principal components. The learned *subspace* equals PCA's (Baldi & Hornik 1989), although individual code axes need not be orthogonal. **Nonlinear** autoencoders learn a curved manifold, a nonlinear generalisation of PCA (Hinton & Salakhutdinov 2006).
+
+### Overcomplete representations and sparse autoencoders
+
+If $k\ge d$, add a sparsity penalty so that few code units are active. With target mean activation $\rho$ (e.g. 0.05) and observed $\hat\rho_j=\frac1N\sum_ia_j(\mathbf{x}_i)$,
+
+$$
+L=L_{rec}+\beta\sum_{j}\Bigl[\rho\ln\frac\rho{\hat\rho_j}+(1-\rho)\ln\frac{1-\rho}{1-\hat\rho_j}\Bigr]
+$$
+
+(the KL divergence between Bernoulli($\rho$) and Bernoulli($\hat\rho_j$)); an $\ell_1$ penalty $\beta\lVert\mathbf{z}\rVert_1$ is the common alternative. Sparse codes give interpretable, part-like features; modern **sparse autoencoders** are used to decompose LLM activations into candidate interpretable features.
+
+### Denoising autoencoders
+
+Corrupt the input, $\tilde{\mathbf{x}}=\mathbf{x}+\boldsymbol\varepsilon$ (or mask pixels, drop tokens), and reconstruct the *clean* $\mathbf{x}$: $L=\lVert\mathbf{x}-g(f(\tilde{\mathbf{x}}))\rVert^2$. The identity no longer works; the model must learn the structure of the data. For small Gaussian noise $\sigma^2$, the optimal denoiser satisfies $r(\mathbf{x})-\mathbf{x}\approx\sigma^2\nabla_{\mathbf{x}}\ln p(\mathbf{x})$ (Alain & Bengio 2014; Vincent 2011), i.e. it estimates the **score** — the idea that returns in diffusion models (Module 20) and masked pretraining (BERT, MAE).
+
+### Contractive autoencoders
+
+Penalise the Jacobian of the encoder: $L=L_{rec}+\lambda\lVert\partial f/\partial\mathbf{x}\rVert_F^2$. The code then changes little in directions that do not matter for reconstruction (insensitive to noise) but remains sensitive along the data manifold (Rifai et al. 2011).
+
+### Latent geometry, reconstruction and downstream usefulness
+
+Low reconstruction error does not imply a *useful* representation: a model may spend capacity on pixel-level detail irrelevant to semantics. Evaluate with **linear probes** (train a linear classifier on frozen $\mathbf{z}$), nearest-neighbour retrieval, clustering and few-label fine-tuning. Interpolating between codes tests smoothness; a plain autoencoder has no guarantee that random $\mathbf{z}$ decode to valid samples (motivating VAEs, Module 18).
+
+## Worked example
+
+**Sparsity penalty.** Target $\rho=0.05$, a unit with $\hat\rho=0.2$: $0.05\ln\frac{0.05}{0.2}+0.95\ln\frac{0.95}{0.8}=-0.0693+0.1633=0.0939$; it is $0$ at $\hat\rho=\rho$ and grows as the unit fires too often.
+
+**Bottleneck sizes.** MNIST $784\to128\to32\to128\to784$: parameters $\approx784\cdot128+128+128\cdot32+32+32\cdot128+128+128\cdot784+784\approx210{,}000$; compression ratio $784/32=24.5$.
+
+## Implementation
+
+```python
+import numpy as np
+
+def pca_ae_check(X, k):
+    X = X - X.mean(0)
+    U, S, Vt = np.linalg.svd(X, full_matrices=False)
+    Xk = (U[:, :k] * S[:k]) @ Vt[:k]                         # optimal rank-k reconstruction
+    return np.linalg.norm(X - Xk) ** 2, np.sum(S[k:] ** 2)  # equal: error = sum of dropped sigma^2
+
+X = np.random.default_rng(0).normal(size=(200, 10)) @ np.random.default_rng(1).normal(size=(10, 10))
+print(pca_ae_check(X, 3))
+```
+
+```python
+import torch, torch.nn as nn
+class DAE(nn.Module):
+    def __init__(s, d=784, k=32):
+        super().__init__(); s.f = nn.Sequential(nn.Linear(d, 256), nn.ReLU(), nn.Linear(256, k))
+        s.g = nn.Sequential(nn.Linear(k, 256), nn.ReLU(), nn.Linear(256, d))
+    def forward(s, x): return s.g(s.f(x))
+# loss = F.mse_loss(model(x + 0.3 * torch.randn_like(x)), x)       # denoising objective
+```
+
+## Advanced topics
+
+- **Convolutional/U-Net autoencoders** for images; **masked autoencoders (MAE)** mask 75% of patches and reconstruct, a strong self-supervised vision pretraining (He et al. 2022).
+- **Disentanglement** (β-VAE, Module 18) and its identifiability limits.
+- **Vector-quantised autoencoders** (VQ-VAE) learn discrete codes used by image/audio generators.
+- **Anomaly detection:** high reconstruction error flags outliers — but expressive decoders can reconstruct anomalies too.
+- **Information bottleneck** view: trade compression of $\mathbf{x}$ against retained task-relevant information.
+- **Deep autoencoder pretraining** historically enabled training deep nets (Hinton & Salakhutdinov 2006).
+
+## Pitfalls and best practices
+
+- An over-powerful decoder with no constraint copies the input.
+- Judging a representation by reconstruction error alone.
+- Using MSE on binary/categorical inputs (use cross-entropy).
+- Forgetting to evaluate on corrupted *and* clean inputs for DAEs.
+- Treating the learned code axes as meaningful without validation.
+
+## Conceptual questions and answers
+
+<details>
+<summary><b>Q1. Why does an autoencoder need a bottleneck or regulariser?</b></summary>
+
+Otherwise $g\circ f=\mathrm{id}$ achieves zero loss without learning anything useful. Constraints force the code to capture structure.
+
+</details>
+
+<details>
+<summary><b>Q2. How is a linear autoencoder related to PCA?</b></summary>
+
+With MSE it learns the same $k$-dimensional subspace as the top-$k$ principal components (Eckart–Young), though not necessarily orthonormal axes.
+
+</details>
+
+<details>
+<summary><b>Q3. Why does a denoising autoencoder learn the data distribution's structure?</b></summary>
+
+To undo noise it must know which perturbations lead off the data manifold; the optimal denoiser points along $\nabla\ln p(\mathbf{x})$ (the score).
+
+</details>
+
+<details>
+<summary><b>Q4. What does the sparse KL penalty enforce?</b></summary>
+
+That each hidden unit is active on only a small fraction $\rho$ of examples on average, yielding specialised, part-like features.
+
+</details>
+
+<details>
+<summary><b>Q5. Can a plain autoencoder generate new samples?</b></summary>
+
+Not reliably: its latent space is unconstrained, so most codes decode to garbage. VAEs add a prior and a regulariser to fix this.
+
+</details>
+
+<details>
+<summary><b>Q6. How would you test that learned features are useful?</b></summary>
+
+Linear probing, k-NN retrieval, clustering quality, and fine-tuning with few labels compared with a supervised baseline.
+
+</details>
+
+<details>
+<summary><b>Q7. What is the difference between sparse and undercomplete autoencoders?</b></summary>
+
+Undercomplete restricts dimension ($k<d$); sparse allows $k\ge d$ but restricts *how many* units are active.
+
+</details>
+
+## Sources and further reading
+
+- Baldi, P., & Hornik, K. (1989). Neural networks and principal component analysis. *Neural Networks*, 2(1).
+- Hinton, G. E., & Salakhutdinov, R. R. (2006). Reducing the dimensionality of data with neural networks. *Science*, 313.
+- Vincent, P., Larochelle, H., Bengio, Y., & Manzagol, P.-A. (2008). Extracting and composing robust features with denoising autoencoders. *ICML*.
+- Vincent, P. (2011). A connection between score matching and denoising autoencoders. *Neural Computation*, 23(7).
+- Alain, G., & Bengio, Y. (2014). What regularized auto-encoders learn from the data-generating distribution. *JMLR*, 15.
+- Rifai, S., et al. (2011). Contractive auto-encoders. *ICML*.
+- Ng, A. (2011). Sparse autoencoder. *CS294A lecture notes*, Stanford.
+- Bengio, Y., Courville, A., & Vincent, P. (2013). Representation learning: a review and new perspectives. *IEEE TPAMI*, 35(8).
+- He, K., et al. (2022). Masked autoencoders are scalable vision learners. *CVPR*. arXiv:2111.06377.
+
+---
+
+⬅️ [Module 15](Module-15) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 17](Module-17) ➡️
