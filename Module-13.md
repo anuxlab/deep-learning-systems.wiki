@@ -46,7 +46,7 @@ flowchart LR
 
 ### Encoder–decoder and the fixed-context bottleneck
 
-Sutskever et al. (2014): an LSTM encoder produces $\mathbf{c}=\mathbf{h}_T$; a decoder models $P(y_1,\dots,y_{T'}\mid\mathbf{x})=\prod_tP(y_t\mid y_{<t},\mathbf{c})$. All source information must pass through a single fixed-size vector, so quality degrades with length (Cho et al. 2014).
+Sutskever et al. (2014): an LSTM encoder produces $`\mathbf{c}=\mathbf{h}_T`$; a decoder models $`P(y_1,\dots,y_{T'}\mid\mathbf{x})=\prod_tP(y_t\mid y_{<t},\mathbf{c})`$. All source information must pass through a single fixed-size vector, so quality degrades with length (Cho et al. 2014).
 
 ### Variable-length sequences and the translation pipeline
 
@@ -54,35 +54,35 @@ Pipeline: tokenise → embed → encode → (attend) → decode → detokenise. 
 
 ### Teacher forcing and inference decoding
 
-Training maximises $\sum_t\ln P(y_t^\ast\mid y^\ast_{<t},\mathbf{x})$ feeding gold tokens (teacher forcing). Inference must feed back generated tokens.
+Training maximises $`\sum_t\ln P(y_t^\ast\mid y^\ast_{<t},\mathbf{x})`$ feeding gold tokens (teacher forcing). Inference must feed back generated tokens.
 
 ### Greedy decoding and beam search
 
-**Greedy** picks $\arg\max$ each step — fast but can commit to early mistakes. **Beam search** keeps the $B$ highest-scoring partial hypotheses by cumulative log-probability, expanding each by all next tokens and pruning to $B$; length normalisation $\frac1{\lvert y\rvert^\alpha}\sum_t\ln P$ avoids a bias toward short outputs. Beam search maximises *probability*, which can differ from quality for open-ended generation (sampling methods, Module 23).
+**Greedy** picks $`\arg\max`$ each step — fast but can commit to early mistakes. **Beam search** keeps the $`B`$ highest-scoring partial hypotheses by cumulative log-probability, expanding each by all next tokens and pruning to $`B`$; length normalisation $`\frac1{\lvert y\rvert^\alpha}\sum_t\ln P`$ avoids a bias toward short outputs. Beam search maximises *probability*, which can differ from quality for open-ended generation (sampling methods, Module 23).
 
 ### Attention: scores, alignment weights and context vectors
 
-With decoder query $\mathbf{s}_{t-1}$ and encoder states $\mathbf{h}_1..\mathbf{h}_T$:
+With decoder query $`\mathbf{s}_{t-1}`$ and encoder states $`\mathbf{h}_1..\mathbf{h}_T`$:
 
-$$
+```math
 e_{tj}=a(\mathbf{s}_{t-1},\mathbf{h}_j),\qquad \alpha_{tj}=\frac{\exp e_{tj}}{\sum_k\exp e_{tk}},\qquad \mathbf{c}_t=\sum_{j=1}^T\alpha_{tj}\mathbf{h}_j .
-$$
+```
 
-The weights $\alpha_{t\cdot}$ form a probability distribution (the *alignment*); $\mathbf{c}_t$ is fed to the decoder together with $\mathbf{s}_{t-1}$ and $y_{t-1}$. The whole thing is differentiable, so alignment is learned from translation loss alone.
+The weights $`\alpha_{t\cdot}`$ form a probability distribution (the *alignment*); $`\mathbf{c}_t`$ is fed to the decoder together with $`\mathbf{s}_{t-1}`$ and $`y_{t-1}`$. The whole thing is differentiable, so alignment is learned from translation loss alone.
 
 ### Additive and dot-product attention
 
-**Additive (Bahdanau et al. 2015):** $a=\mathbf{v}^\top\tanh(W_s\mathbf{s}+W_h\mathbf{h})$ — a small MLP. **Multiplicative (Luong et al. 2015):** dot $\mathbf{s}^\top\mathbf{h}$ or general $\mathbf{s}^\top W\mathbf{h}$ — cheaper, matrix-multiply friendly; scaled by $1/\sqrt d$ in Transformers (Module 14).
+**Additive (Bahdanau et al. 2015):** $`a=\mathbf{v}^\top\tanh(W_s\mathbf{s}+W_h\mathbf{h})`$ — a small MLP. **Multiplicative (Luong et al. 2015):** dot $`\mathbf{s}^\top\mathbf{h}`$ or general $`\mathbf{s}^\top W\mathbf{h}`$ — cheaper, matrix-multiply friendly; scaled by $`1/\sqrt d`$ in Transformers (Module 14).
 
 ### RNN attention and image captioning
 
-*Show, Attend and Tell* (Xu et al. 2015): a CNN encodes an image into $L$ spatial feature vectors $\mathbf{a}_1..\mathbf{a}_L$; an LSTM decoder attends over them while emitting each word, so the model "looks at" the relevant region for each word. **Soft** attention (weighted average, trained with backprop) versus **hard** attention (sample one location, trained with REINFORCE-style estimators). Alternatives: single global feature fed once, region proposals (object detectors), or Transformer decoders over patch tokens.
+*Show, Attend and Tell* (Xu et al. 2015): a CNN encodes an image into $`L`$ spatial feature vectors $`\mathbf{a}_1..\mathbf{a}_L`$; an LSTM decoder attends over them while emitting each word, so the model "looks at" the relevant region for each word. **Soft** attention (weighted average, trained with backprop) versus **hard** attention (sample one location, trained with REINFORCE-style estimators). Alternatives: single global feature fed once, region proposals (object detectors), or Transformer decoders over patch tokens.
 
 ## Worked example
 
-**Attention numerically.** Scores $\mathbf{e}=(2,1,0)$ over encoder states $\mathbf{h}_1=(1,0)$, $\mathbf{h}_2=(0,1)$, $\mathbf{h}_3=(1,1)$. $\mathbf{\alpha}=\mathrm{softmax}\mathbf{e}=(0.665,0.245,0.090)$, so $\mathbf{c}=0.665(1,0)+0.245(0,1)+0.090(1,1)=(0.755,0.335)$.
+**Attention numerically.** Scores $`\mathbf{e}=(2,1,0)`$ over encoder states $`\mathbf{h}_1=(1,0)`$, $`\mathbf{h}_2=(0,1)`$, $`\mathbf{h}_3=(1,1)`$. $`\mathbf{\alpha}=\mathrm{softmax}\mathbf{e}=(0.665,0.245,0.090)`$, so $`\mathbf{c}=0.665(1,0)+0.245(0,1)+0.090(1,1)=(0.755,0.335)`$.
 
-**Beam search ($B=2$) beating greedy.** Step 1: A 0.5, B 0.4, C 0.1. Greedy commits to A. Step 2: after A the best continuation has probability 0.4; after B it is 0.9. Sequence scores: greedy $A\!\to\!x$: $0.5\cdot0.4=0.20$; beam search keeps both A and B, finds $B\!\to\!x'$: $0.4\cdot0.9=0.36$, and returns it. Greedy's early commitment cost it a better overall sequence.
+**Beam search ($`B=2`$) beating greedy.** Step 1: A 0.5, B 0.4, C 0.1. Greedy commits to A. Step 2: after A the best continuation has probability 0.4; after B it is 0.9. Sequence scores: greedy $`A\!\to\!x`$: $`0.5\cdot0.4=0.20`$; beam search keeps both A and B, finds $`B\!\to\!x'`$: $`0.4\cdot0.9=0.36`$, and returns it. Greedy's early commitment cost it a better overall sequence.
 
 ## Implementation
 
@@ -133,57 +133,73 @@ def beam_search(step_fn, bos, eos, B=4, maxlen=50):
 
 ## Conceptual questions and answers
 
+**Q1. What is the bottleneck problem and how does attention solve it?**
+
 <details>
-<summary><b>Q1. What is the bottleneck problem and how does attention solve it?</b></summary>
+<summary>Show answer</summary>
 
 A single fixed-size vector must summarise the entire source. Attention gives the decoder direct, weighted access to all encoder states at every step.
 
 </details>
 
+**Q2. Why is softmax used for alignment weights?**
+
 <details>
-<summary><b>Q2. Why is softmax used for alignment weights?</b></summary>
+<summary>Show answer</summary>
 
 It produces non-negative weights summing to 1, a differentiable "soft selection" so a weighted average of states can be backpropagated through.
 
 </details>
 
-<details>
-<summary><b>Q3. Additive vs dot-product attention?</b></summary>
+**Q3. Additive vs dot-product attention?**
 
-Additive uses a learned MLP (more flexible for mismatched dimensions); dot-product is a single matmul (faster) and, with $1/\sqrt d$ scaling, performs as well at scale.
+<details>
+<summary>Show answer</summary>
+
+Additive uses a learned MLP (more flexible for mismatched dimensions); dot-product is a single matmul (faster) and, with $`1/\sqrt d`$ scaling, performs as well at scale.
 
 </details>
 
+**Q4. How does beam search differ from greedy decoding?**
+
 <details>
-<summary><b>Q4. How does beam search differ from greedy decoding?</b></summary>
+<summary>Show answer</summary>
 
 It maintains several candidate prefixes and chooses the best overall sequence score, reducing early-commitment errors at higher cost.
 
 </details>
 
+**Q5. What is exposure bias?**
+
 <details>
-<summary><b>Q5. What is exposure bias?</b></summary>
+<summary>Show answer</summary>
 
 Training conditions on gold history, but inference conditions on the model's own outputs; errors compound because the model never saw such inputs.
 
 </details>
 
+**Q6. Soft vs hard attention in image captioning?**
+
 <details>
-<summary><b>Q6. Soft vs hard attention in image captioning?</b></summary>
+<summary>Show answer</summary>
 
 Soft attention is a differentiable weighted average; hard attention samples a region and needs gradient estimators with higher variance.
 
 </details>
 
+**Q7. Why length-normalise beam scores?**
+
 <details>
-<summary><b>Q7. Why length-normalise beam scores?</b></summary>
+<summary>Show answer</summary>
 
 Cumulative log-probability decreases with length, so unnormalised beams favour overly short outputs.
 
 </details>
 
+**Q8. Are attention weights explanations?**
+
 <details>
-<summary><b>Q8. Are attention weights explanations?</b></summary>
+<summary>Show answer</summary>
 
 Not necessarily: they show where information is read, but other pathways and downstream layers also determine predictions.
 

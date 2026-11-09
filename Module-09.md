@@ -26,7 +26,7 @@ Imagine passing a message through 50 people where each person either halves or d
 
 ![Forward signal vs depth for different initialisations](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m09_init_signal.png)
 
-*Figure 9.1 — Mean squared activation in a 40-layer, width-512 ReLU network. He init ($\sqrt{2/d}$) stays at scale 1; Xavier ($\sqrt{1/d}$) halves the second moment per layer ($2^{-40}\approx10^{-12}$); a fixed std of 0.01 vanishes and 0.1 explodes. Original figure (`figures/make_figs_2.py`).*
+*Figure 9.1 — Mean squared activation in a 40-layer, width-512 ReLU network. He init ($`\sqrt{2/d}`$) stays at scale 1; Xavier ($`\sqrt{1/d}`$) halves the second moment per layer ($`2^{-40}\approx10^{-12}`$); a fixed std of 0.01 vanishes and 0.1 explodes. Original figure (`figures/make_figs_2.py`).*
 
 ```mermaid
 flowchart LR
@@ -45,37 +45,37 @@ All-zero (or all-equal) weights give identical neurons identical gradients, so t
 
 ### Variance analysis: Xavier, He and LeCun
 
-For $z=\sum_{i=1}^{n_{in}}w_ix_i$ with independent zero-mean $w_i,x_i$: $\mathrm{Var}(z)=n_{in}\mathrm{Var}(w)\mathrm{Var}(x)$. To keep $\mathrm{Var}(z)=\mathrm{Var}(x)$ choose $\mathrm{Var}(w)=1/n_{in}$ (LeCun). For the backward pass the analogous condition is $1/n_{out}$; **Xavier/Glorot** (2010) compromises, $\mathrm{Var}(w)=\frac2{n_{in}+n_{out}}$, assuming a roughly linear activation (tanh near 0).
+For $`z=\sum_{i=1}^{n_{in}}w_ix_i`$ with independent zero-mean $`w_i,x_i`$: $`\mathrm{Var}(z)=n_{in}\mathrm{Var}(w)\mathrm{Var}(x)`$. To keep $`\mathrm{Var}(z)=\mathrm{Var}(x)`$ choose $`\mathrm{Var}(w)=1/n_{in}`$ (LeCun). For the backward pass the analogous condition is $`1/n_{out}`$; **Xavier/Glorot** (2010) compromises, $`\mathrm{Var}(w)=\frac2{n_{in}+n_{out}}`$, assuming a roughly linear activation (tanh near 0).
 
-**He/Kaiming (2015) for ReLU:** if $z_{\ell-1}$ is symmetric with variance $\sigma^2$, then $\mathbb{E}[\mathrm{ReLU}(z)^2]=\frac12\sigma^2$, so
+**He/Kaiming (2015) for ReLU:** if $`z_{\ell-1}`$ is symmetric with variance $`\sigma^2`$, then $`\mathbb{E}[\mathrm{ReLU}(z)^2]=\frac12\sigma^2`$, so
 
-$$
+```math
 \mathrm{Var}(z_\ell)=n_{in}\mathrm{Var}(w)\cdot\frac12\mathrm{Var}(z_{\ell-1})\ \Longrightarrow\ \mathrm{Var}(w)=\frac{2}{n_{in}} .
-$$
+```
 
-Per layer, the second moment is multiplied by $g=\frac12n_{in}\mathrm{Var}(w)$; over $L$ layers by $g^L$ — exponential unless $g=1$. With Xavier and ReLU, $g=\frac12$ (Figure 9.1).
+Per layer, the second moment is multiplied by $`g=\frac12n_{in}\mathrm{Var}(w)`$; over $`L`$ layers by $`g^L`$ — exponential unless $`g=1`$. With Xavier and ReLU, $`g=\frac12`$ (Figure 9.1).
 
 ### Forward variance and backward gradient variance
 
-The backward recursion $\mathbf{\delta}^{(\ell)}=(W^\top\mathbf{\delta}^{(\ell+1)})\odot\phi'$ has the same multiplicative structure, so gradient magnitude also scales like $g^{L-\ell}$. Initialising for the forward pass ("fan-in") or backward pass ("fan-out") are both valid; the choice rarely matters if layers are similar in width.
+The backward recursion $`\mathbf{\delta}^{(\ell)}=(W^\top\mathbf{\delta}^{(\ell+1)})\odot\phi'`$ has the same multiplicative structure, so gradient magnitude also scales like $`g^{L-\ell}`$. Initialising for the forward pass ("fan-in") or backward pass ("fan-out") are both valid; the choice rarely matters if layers are similar in width.
 
 ### Vanishing and exploding signal propagation
 
-For a linear chain the signal scales with the product of spectral norms: $\lVert W_L\cdots W_1\mathbf{x}\rVert\le \prod\sigma_{\max}(W_\ell)\lVert\mathbf{x}\rVert$. Gains persistently below 1 vanish; above 1 explode. Saturating activations add a derivative factor $\le\frac14$ (sigmoid), compounding the problem.
+For a linear chain the signal scales with the product of spectral norms: $`\lVert W_L\cdots W_1\mathbf{x}\rVert\le \prod\sigma_{\max}(W_\ell)\lVert\mathbf{x}\rVert`$. Gains persistently below 1 vanish; above 1 explode. Saturating activations add a derivative factor $`\le\frac14`$ (sigmoid), compounding the problem.
 
 ### BatchNorm
 
-For a mini-batch of activations of one feature, with batch mean $\mu_B$ and variance $\sigma_B^2$:
+For a mini-batch of activations of one feature, with batch mean $`\mu_B`$ and variance $`\sigma_B^2`$:
 
-$$
+```math
 \hat x=\frac{x-\mu_B}{\sqrt{\sigma_B^2+\epsilon}},\qquad y=\gamma\hat x+\beta,
-$$
+```
 
-with learnable scale $\gamma$ and shift $\beta$ (so the layer can undo normalisation if useful). Statistics are per **feature/channel** across batch (and spatial) axes. During training running averages $\mu_{run}\leftarrow(1-m)\mu_{run}+m\mu_B$ are maintained; at **evaluation** these fixed statistics are used, so outputs do not depend on other examples in the batch. Benefits: higher learning rates, less sensitivity to initialisation, mild regularisation from batch noise. Santurkar et al. (2018) argue the main effect is smoothing the loss landscape rather than reducing "internal covariate shift".
+with learnable scale $`\gamma`$ and shift $`\beta`$ (so the layer can undo normalisation if useful). Statistics are per **feature/channel** across batch (and spatial) axes. During training running averages $`\mu_{run}\leftarrow(1-m)\mu_{run}+m\mu_B`$ are maintained; at **evaluation** these fixed statistics are used, so outputs do not depend on other examples in the batch. Benefits: higher learning rates, less sensitivity to initialisation, mild regularisation from batch noise. Santurkar et al. (2018) argue the main effect is smoothing the loss landscape rather than reducing "internal covariate shift".
 
 ### LayerNorm and normalisation axes
 
-LayerNorm normalises across the **features of one example** (Ba et al. 2016): $\hat x_j=(x_j-\mu)/\sqrt{\sigma^2+\epsilon}$ with $\mu,\sigma^2$ over the feature axis. It is independent of batch size and identical in train/eval — hence its use in RNNs and Transformers.
+LayerNorm normalises across the **features of one example** (Ba et al. 2016): $`\hat x_j=(x_j-\mu)/\sqrt{\sigma^2+\epsilon}`$ with $`\mu,\sigma^2`$ over the feature axis. It is independent of batch size and identical in train/eval — hence its use in RNNs and Transformers.
 
 | Method | Statistics computed over | Typical use |
 |---|---|---|
@@ -87,7 +87,7 @@ LayerNorm normalises across the **features of one example** (Ba et al. 2016): $\
 
 ### GroupNorm, InstanceNorm and RMSNorm
 
-GroupNorm (Wu & He 2018) splits $C$ channels into $G$ groups and normalises within each; $G=1$ resembles LayerNorm, $G=C$ is InstanceNorm. **RMSNorm** (Zhang & Sennrich 2019) drops mean-centring: $y_j=\frac{x_j}{\sqrt{\frac1d\sum_ix_i^2+\epsilon}}\,g_j$ — cheaper and as effective in LLMs.
+GroupNorm (Wu & He 2018) splits $`C`$ channels into $`G`$ groups and normalises within each; $`G=1`$ resembles LayerNorm, $`G=C`$ is InstanceNorm. **RMSNorm** (Zhang & Sennrich 2019) drops mean-centring: $`y_j=\frac{x_j}{\sqrt{\frac1d\sum_ix_i^2+\epsilon}}\,g_j`$ — cheaper and as effective in LLMs.
 
 ### Train/evaluation behaviour and small-batch issues
 
@@ -95,19 +95,19 @@ BatchNorm with tiny batches has noisy statistics and a train/test mismatch; use 
 
 ### Residual connections and identity gradient paths
 
-A residual block computes $\mathbf{y}=\mathbf{x}+F(\mathbf{x})$ (He et al. 2016). Its Jacobian is $I+\partial F/\partial\mathbf{x}$, so unrolling $L$ blocks:
+A residual block computes $`\mathbf{y}=\mathbf{x}+F(\mathbf{x})`$ (He et al. 2016). Its Jacobian is $`I+\partial F/\partial\mathbf{x}`$, so unrolling $`L`$ blocks:
 
-$$
+```math
 \frac{\partial L}{\partial\mathbf{x}_0}=\frac{\partial L}{\partial\mathbf{x}_L}\prod_{\ell=1}^{L}\Bigl(I+\frac{\partial F_\ell}{\partial\mathbf{x}_{\ell-1}}\Bigr)=\frac{\partial L}{\partial\mathbf{x}_L}\Bigl(I+\sum_\ell\frac{\partial F_\ell}{\partial\mathbf{x}}+\cdots\Bigr).
-$$
+```
 
-The leading term $I$ is a direct, unattenuated gradient path from the loss to every layer. Residual nets behave like ensembles of paths of different lengths (Veit et al. 2016). In Transformers, **pre-LN** ($\mathbf{x}+F(\mathrm{LN}(\mathbf{x}))$) keeps the identity path clean and trains stably without long warm-up; **post-LN** ($\mathrm{LN}(\mathbf{x}+F(\mathbf{x}))$) normalises the shortcut and is harder to train deep (Xiong et al. 2020).
+The leading term $`I`$ is a direct, unattenuated gradient path from the loss to every layer. Residual nets behave like ensembles of paths of different lengths (Veit et al. 2016). In Transformers, **pre-LN** ($`\mathbf{x}+F(\mathrm{LN}(\mathbf{x}))`$) keeps the identity path clean and trains stably without long warm-up; **post-LN** ($`\mathrm{LN}(\mathbf{x}+F(\mathbf{x}))`$) normalises the shortcut and is harder to train deep (Xiong et al. 2020).
 
 ## Worked example
 
-**He init width.** For $n_{in}=512$: $\sigma_w=\sqrt{2/512}=0.0625$; Xavier with equal widths gives $\sqrt{1/512}=0.0442$.
+**He init width.** For $`n_{in}=512`$: $`\sigma_w=\sqrt{2/512}=0.0625`$; Xavier with equal widths gives $`\sqrt{1/512}=0.0442`$.
 
-**BatchNorm** on one channel with batch values $(1,2,3,6)$: $\mu=3$; deviations $(-2,-1,0,3)$; $\sigma^2=(4+1+0+9)/4=3.5$, $\sigma=1.871$; $\hat x=(-1.069,-0.535,0,1.604)$. With $\gamma=2,\beta=1$: $y=(-1.138,-0.069,1,4.207)$. **LayerNorm** instead takes the mean and variance over the features of each *row*, so the result for one example never depends on the rest of the batch.
+**BatchNorm** on one channel with batch values $`(1,2,3,6)`$: $`\mu=3`$; deviations $`(-2,-1,0,3)`$; $`\sigma^2=(4+1+0+9)/4=3.5`$, $`\sigma=1.871`$; $`\hat x=(-1.069,-0.535,0,1.604)`$. With $`\gamma=2,\beta=1`$: $`y=(-1.138,-0.069,1,4.207)`$. **LayerNorm** instead takes the mean and variance over the features of each *row*, so the result for one example never depends on the rest of the batch.
 
 ## Implementation
 
@@ -138,79 +138,97 @@ nn.init.xavier_uniform_(layer.weight)                          # Glorot
 
 - **Dynamical isometry** and **mean-field theory**: choose initialisations (e.g. orthogonal) so the input–output Jacobian has singular values near 1, enabling trainable networks of 10,000 layers.
 - **Fixup/SkipInit/ReZero:** residual networks without normalisation by scaling branches at init.
-- **$\mu$P (maximal update parametrisation):** scales init and learning rates with width so hyperparameters transfer.
+- **$`\mu`$P (maximal update parametrisation):** scales init and learning rates with width so hyperparameters transfer.
 - **Weight normalisation, spectral normalisation** (GANs, Module 19), **QK-norm** in attention.
-- **Initialising residual branches** to zero (final norm scale 0) makes each block start as the identity; scaling by $1/\sqrt{2L}$ in deep Transformers.
-- **Normalisation and optimisation:** BN makes loss scale-invariant in weights, giving an effective learning rate that depends on $\lVert w\rVert$ (interaction with weight decay).
+- **Initialising residual branches** to zero (final norm scale 0) makes each block start as the identity; scaling by $`1/\sqrt{2L}`$ in deep Transformers.
+- **Normalisation and optimisation:** BN makes loss scale-invariant in weights, giving an effective learning rate that depends on $`\lVert w\rVert`$ (interaction with weight decay).
 
 ## Pitfalls and best practices
 
 - Forgetting `model.eval()`: BatchNorm keeps using batch statistics (noisy, batch-dependent predictions).
 - BatchNorm with batch size 1–4, or with sequences of varying padding.
-- Applying weight decay to $\gamma,\beta$ and biases.
+- Applying weight decay to $`\gamma,\beta`$ and biases.
 - Using Xavier with ReLU for very deep plain nets; use He.
 - Normalising inputs but forgetting the same preprocessing at inference.
 
 ## Conceptual questions and answers
 
-<details>
-<summary><b>Q1. Derive He initialisation.</b></summary>
+**Q1. Derive He initialisation.**
 
-$\mathrm{Var}(z_\ell)=n_{in}\mathrm{Var}(w)\mathbb{E}[x^2]$ and for $x=\mathrm{ReLU}(z_{\ell-1})$ with symmetric $z_{\ell-1}$, $\mathbb{E}[x^2]=\frac12\mathrm{Var}(z_{\ell-1})$. Requiring $\mathrm{Var}(z_\ell)=\mathrm{Var}(z_{\ell-1})$ gives $\mathrm{Var}(w)=2/n_{in}$.
+<details>
+<summary>Show answer</summary>
+
+$`\mathrm{Var}(z_\ell)=n_{in}\mathrm{Var}(w)\mathbb{E}[x^2]`$ and for $`x=\mathrm{ReLU}(z_{\ell-1})`$ with symmetric $`z_{\ell-1}`$, $`\mathbb{E}[x^2]=\frac12\mathrm{Var}(z_{\ell-1})`$. Requiring $`\mathrm{Var}(z_\ell)=\mathrm{Var}(z_{\ell-1})`$ gives $`\mathrm{Var}(w)=2/n_{in}`$.
 
 </details>
 
+**Q2. Why does zero initialisation fail?**
+
 <details>
-<summary><b>Q2. Why does zero initialisation fail?</b></summary>
+<summary>Show answer</summary>
 
 All neurons in a layer compute and receive the same values, so they stay identical; with ReLU, zero weights also give zero gradients to earlier layers.
 
 </details>
 
+**Q3. Why does BatchNorm behave differently in train and eval mode?**
+
 <details>
-<summary><b>Q3. Why does BatchNorm behave differently in train and eval mode?</b></summary>
+<summary>Show answer</summary>
 
 Training normalises with the current batch's statistics; evaluation uses running averages so that each prediction is independent of the other examples. Mismatch between the two causes degraded accuracy with small or shifted batches.
 
 </details>
 
+**Q4. Why do Transformers use LayerNorm rather than BatchNorm?**
+
 <details>
-<summary><b>Q4. Why do Transformers use LayerNorm rather than BatchNorm?</b></summary>
+<summary>Show answer</summary>
 
 Sequence lengths and padding vary, batch statistics are noisy for token positions, and LayerNorm is independent of batch size and identical at train and test time.
 
 </details>
 
-<details>
-<summary><b>Q5. Why do residual connections make very deep networks trainable?</b></summary>
+**Q5. Why do residual connections make very deep networks trainable?**
 
-The Jacobian $I+\partial F/\partial x$ contains an identity term, so gradients reach early layers without passing through any weight matrix or nonlinearity.
+<details>
+<summary>Show answer</summary>
+
+The Jacobian $`I+\partial F/\partial x`$ contains an identity term, so gradients reach early layers without passing through any weight matrix or nonlinearity.
 
 </details>
 
+**Q6. What is the role of $`\gamma`$ and $`\beta`$ in BatchNorm?**
+
 <details>
-<summary><b>Q6. What is the role of $\gamma$ and $\beta$ in BatchNorm?</b></summary>
+<summary>Show answer</summary>
 
 They restore representational power: the network can learn any scale and shift, including undoing the normalisation if that is optimal.
 
 </details>
 
+**Q7. Pre-LN versus post-LN: which is more stable and why?**
+
 <details>
-<summary><b>Q7. Pre-LN versus post-LN: which is more stable and why?</b></summary>
+<summary>Show answer</summary>
 
 Pre-LN: the residual stream is never normalised inside the block, preserving the identity gradient path, so gradients are better-behaved at initialisation and warm-up requirements are milder; post-LN can have large gradients near the output.
 
 </details>
 
+**Q8. When do you choose GroupNorm?**
+
 <details>
-<summary><b>Q8. When do you choose GroupNorm?</b></summary>
+<summary>Show answer</summary>
 
 For vision models with small per-device batches (detection, segmentation, video) where BatchNorm statistics would be unreliable.
 
 </details>
 
+**Q9. How does RMSNorm differ from LayerNorm?**
+
 <details>
-<summary><b>Q9. How does RMSNorm differ from LayerNorm?</b></summary>
+<summary>Show answer</summary>
 
 It omits mean subtraction (and usually the bias), rescaling only by the root-mean-square; this is cheaper and works comparably in practice.
 

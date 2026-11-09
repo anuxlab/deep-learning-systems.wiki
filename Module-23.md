@@ -15,7 +15,7 @@ Large language models (LLMs) are decoder-only Transformers trained to predict th
 After this module you should be able to:
 
 - explain BPE tokenisation and compute perplexity from cross-entropy;
-- derive the $6ND$ training-compute rule and state scaling-law findings (Kaplan, Chinchilla);
+- derive the $`6ND`$ training-compute rule and state scaling-law findings (Kaplan, Chinchilla);
 - estimate KV-cache memory and explain MQA/GQA and FlashAttention;
 - compare decoding strategies and write the RLHF reward-model and DPO losses;
 - describe multimodal architectures (CLIP, ViT, LLaVA-style) and failure modes such as hallucination.
@@ -36,45 +36,45 @@ flowchart LR
 
 ### Tokenisation: BPE and sub-words
 
-Word vocabularies explode and cannot handle rare words; characters make sequences too long. **Byte-pair encoding** (Sennrich et al. 2016) starts from characters (or bytes) and repeatedly merges the most frequent adjacent pair into a new token until the vocabulary has the target size $V$ (32k–200k). Example corpus: "low"×5, "lower"×2 → pair counts $(l,o)=7,(o,w)=7,(w,e)=2,(e,r)=2$; merge $(l,o)\to$`lo`, then $(\text{lo},w)\to$`low`, then `low`+`e`... Variants: byte-level BPE (no unknown tokens), SentencePiece/unigram LM (Kudo & Richardson 2018). Tokenisation affects cost, multilingual fairness and arithmetic/spelling behaviour.
+Word vocabularies explode and cannot handle rare words; characters make sequences too long. **Byte-pair encoding** (Sennrich et al. 2016) starts from characters (or bytes) and repeatedly merges the most frequent adjacent pair into a new token until the vocabulary has the target size $`V`$ (32k–200k). Example corpus: "low"×5, "lower"×2 → pair counts $`(l,o)=7,(o,w)=7,(w,e)=2,(e,r)=2`$; merge $`(l,o)\to`$`lo`, then $`(\text{lo},w)\to`$`low`, then `low`+`e`... Variants: byte-level BPE (no unknown tokens), SentencePiece/unigram LM (Kudo & Richardson 2018). Tokenisation affects cost, multilingual fairness and arithmetic/spelling behaviour.
 
 ### Autoregressive language modelling and perplexity
 
-$P(x_1,\dots,x_T)=\prod_tP(x_t\mid x_{<t})$, trained by minimising the average cross-entropy $\mathcal{L}=-\frac1T\sum_t\ln P_\theta(x_t\mid x_{<t})$ with causal attention (Module 14) and teacher forcing (all positions predicted in parallel). **Perplexity** $=e^{\mathcal{L}}$ — the effective number of equally likely choices per token. Loss is tokeniser-dependent; compare bits-per-byte across tokenisers.
+$`P(x_1,\dots,x_T)=\prod_tP(x_t\mid x_{<t})`$, trained by minimising the average cross-entropy $`\mathcal{L}=-\frac1T\sum_t\ln P_\theta(x_t\mid x_{<t})`$ with causal attention (Module 14) and teacher forcing (all positions predicted in parallel). **Perplexity** $`=e^{\mathcal{L}}`$ — the effective number of equally likely choices per token. Loss is tokeniser-dependent; compare bits-per-byte across tokenisers.
 
 ### Scaling laws and compute-optimal training
 
-Kaplan et al. (2020) found test loss follows power laws in parameters $N$, data $D$ and compute $C$, e.g. $L(N)\propto N^{-\alpha_N}$ with $\alpha_N\approx0.076$. **Compute accounting:** a forward pass costs about $2N$ FLOPs per token (one multiply–add per parameter) and the backward pass about twice that, so
+Kaplan et al. (2020) found test loss follows power laws in parameters $`N`$, data $`D`$ and compute $`C`$, e.g. $`L(N)\propto N^{-\alpha_N}`$ with $`\alpha_N\approx0.076`$. **Compute accounting:** a forward pass costs about $`2N`$ FLOPs per token (one multiply–add per parameter) and the backward pass about twice that, so
 
-$$
+```math
 C\approx6\,N\,D\ \text{FLOPs}.
-$$
+```
 
-Hoffmann et al. (2022, "Chinchilla") showed that for a fixed budget $C$ one should scale $N$ and $D$ roughly equally, giving about **20 training tokens per parameter** — earlier models were under-trained. Because inference cost scales with $N$ for every query, practitioners often train *smaller models on more tokens* than compute-optimal. Scaling laws are empirical regularities for loss, not guarantees for each downstream capability.
+Hoffmann et al. (2022, "Chinchilla") showed that for a fixed budget $`C`$ one should scale $`N`$ and $`D`$ roughly equally, giving about **20 training tokens per parameter** — earlier models were under-trained. Because inference cost scales with $`N`$ for every query, practitioners often train *smaller models on more tokens* than compute-optimal. Scaling laws are empirical regularities for loss, not guarantees for each downstream capability.
 
 ### Efficient inference: KV cache, MQA/GQA, FlashAttention
 
 During generation, keys and values of past tokens do not change, so they are cached. **KV-cache memory** per sequence:
 
-$$
+```math
 \text{bytes}=2\cdot n_{layers}\cdot T\cdot n_{kv}\cdot d_{head}\cdot b,
-$$
+```
 
-($2$ for K and V, $b$ bytes per element). **Multi-query attention** (Shazeer 2019, $n_{kv}=1$) and **grouped-query attention** (Ainslie et al. 2023, $1<n_{kv}<n_{heads}$) share K/V across query heads, shrinking the cache and bandwidth with little quality loss. **FlashAttention** (Dao et al. 2022) computes exact attention in tiles that stay in fast on-chip memory, avoiding materialising the $T\times T$ matrix and making attention IO-efficient. Other techniques: quantisation (Module 24), speculative decoding, continuous batching, paged KV caches, sliding-window attention, Mixture-of-Experts (activate a few expert FFNs per token — more parameters at constant FLOPs).
+($`2`$ for K and V, $`b`$ bytes per element). **Multi-query attention** (Shazeer 2019, $`n_{kv}=1`$) and **grouped-query attention** (Ainslie et al. 2023, $`1<n_{kv}<n_{heads}`$) share K/V across query heads, shrinking the cache and bandwidth with little quality loss. **FlashAttention** (Dao et al. 2022) computes exact attention in tiles that stay in fast on-chip memory, avoiding materialising the $`T\times T`$ matrix and making attention IO-efficient. Other techniques: quantisation (Module 24), speculative decoding, continuous batching, paged KV caches, sliding-window attention, Mixture-of-Experts (activate a few expert FFNs per token — more parameters at constant FLOPs).
 
 ### Decoding strategies
 
-Given logits $\mathbf{z}$: **greedy** (argmax), **temperature** $\mathrm{softmax}(\mathbf{z}/\tau)$ ($\tau<1$ sharper, $>1$ flatter), **top-$k$** (sample among the $k$ most likely), **top-$p$/nucleus** (smallest set with cumulative probability $\ge p$; Holtzman et al. 2020), beam search (good for translation, poor for open-ended text — repetitive/generic). Greedy and beam can degenerate into repetition; sampling needs truncation to avoid the unreliable low-probability tail.
+Given logits $`\mathbf{z}`$: **greedy** (argmax), **temperature** $`\mathrm{softmax}(\mathbf{z}/\tau)`$ ($`\tau<1`$ sharper, $`>1`$ flatter), **top-$`k`$** (sample among the $`k`$ most likely), **top-$`p`$/nucleus** (smallest set with cumulative probability $`\ge p`$; Holtzman et al. 2020), beam search (good for translation, poor for open-ended text — repetitive/generic). Greedy and beam can degenerate into repetition; sampling needs truncation to avoid the unreliable low-probability tail.
 
 ### Instruction tuning and alignment: SFT, RLHF, DPO
 
 1. **SFT:** fine-tune on (instruction, response) pairs with cross-entropy (Module 22).
-2. **RLHF** (Christiano et al. 2017; Ouyang et al. 2022): collect human *preference* pairs ($y_w\succ y_l$), train a reward model with the Bradley–Terry loss $L_{RM}=-\ln\sigma\bigl(r_\phi(x,y_w)-r_\phi(x,y_l)\bigr)$, then optimise the policy with PPO (Schulman et al. 2017) on $r_\phi(x,y)-\beta\,D_{KL}(\pi_\theta\Vert\pi_{ref})$ — the KL keeps the policy close to the SFT model and limits reward hacking.
-3. **DPO** (Rafailov et al. 2023) eliminates the explicit reward model and RL loop. Since the optimum of the KL-regularised objective satisfies $r(x,y)=\beta\ln\frac{\pi^\star(y|x)}{\pi_{ref}(y|x)}+\text{const}(x)$, plugging into Bradley–Terry gives
+2. **RLHF** (Christiano et al. 2017; Ouyang et al. 2022): collect human *preference* pairs ($`y_w\succ y_l`$), train a reward model with the Bradley–Terry loss $`L_{RM}=-\ln\sigma\bigl(r_\phi(x,y_w)-r_\phi(x,y_l)\bigr)`$, then optimise the policy with PPO (Schulman et al. 2017) on $`r_\phi(x,y)-\beta\,D_{KL}(\pi_\theta\Vert\pi_{ref})`$ — the KL keeps the policy close to the SFT model and limits reward hacking.
+3. **DPO** (Rafailov et al. 2023) eliminates the explicit reward model and RL loop. Since the optimum of the KL-regularised objective satisfies $`r(x,y)=\beta\ln\frac{\pi^\star(y|x)}{\pi_{ref}(y|x)}+\text{const}(x)`$, plugging into Bradley–Terry gives
 
-$$
+```math
 L_{DPO}=-\mathbb{E}\Bigl[\ln\sigma\Bigl(\beta\ln\frac{\pi_\theta(y_w|x)}{\pi_{ref}(y_w|x)}-\beta\ln\frac{\pi_\theta(y_l|x)}{\pi_{ref}(y_l|x)}\Bigr)\Bigr].
-$$
+```
 
 Newer variants include RL from verifiable rewards (for math/code), AI-feedback and rule-based preference data, and rejection-sampling fine-tuning.
 
@@ -85,7 +85,7 @@ Parametric knowledge is stale and unverifiable. **RAG** (Lewis et al. 2020) retr
 ### Multimodal models
 
 - **CLIP** (Module 17): joint image–text embedding via contrastive loss.
-- **Vision Transformer:** split an image into $P\times P$ patches, linearly embed them as tokens (Dosovitskiy et al. 2021).
+- **Vision Transformer:** split an image into $`P\times P`$ patches, linearly embed them as tokens (Dosovitskiy et al. 2021).
 - **LLaVA-style VLMs:** a vision encoder produces patch features; a projector maps them into the LLM's token-embedding space; the LLM is tuned on image–instruction data (Liu et al. 2023). **Flamingo**-style models interleave via cross-attention. Audio, video and "any-to-any" models follow the same pattern: encode each modality to tokens, process with a shared Transformer.
 
 ### Hallucination, evaluation and limitations
@@ -94,11 +94,11 @@ LLMs produce fluent but false statements because they optimise plausibility, not
 
 ## Worked example
 
-**Perplexity.** Average loss $2.0$ nats/token → perplexity $e^{2}=7.39$.
-**Temperature.** Logits $(2,1,0)$: $\tau=1\to(0.665,0.245,0.090)$; $\tau=0.5\to(0.867,0.117,0.016)$; $\tau=2\to(0.506,0.307,0.186)$.
-**Training compute.** $N=7\times10^9$, $D=10^{12}$ tokens: $C=6ND=4.2\times10^{22}$ FLOPs. On accelerators sustaining $2\times10^{14}$ FLOP/s each (about 40% utilisation of a $5\times10^{14}$ peak) this is $2.1\times10^{8}$ accelerator-seconds $\approx58{,}000$ accelerator-hours. The Chinchilla heuristic would call $20N=1.4\times10^{11}$ tokens compute-optimal; $10^{12}$ is deliberately "over-trained" to cheapen inference.
-**KV cache.** $n_{layers}=32$, $T=4096$, $n_{kv}=32$, $d_{head}=128$, fp16 ($b=2$): $2\cdot32\cdot4096\cdot32\cdot128\cdot2$ bytes $=2.0$ GiB per sequence; with GQA $n_{kv}=8$ it is $0.5$ GiB.
-**Bradley–Terry.** Reward margin $r_w-r_l=1$: $P(y_w\succ y_l)=\sigma(1)=0.731$, loss $=0.313$.
+**Perplexity.** Average loss $`2.0`$ nats/token → perplexity $`e^{2}=7.39`$.
+**Temperature.** Logits $`(2,1,0)`$: $`\tau=1\to(0.665,0.245,0.090)`$; $`\tau=0.5\to(0.867,0.117,0.016)`$; $`\tau=2\to(0.506,0.307,0.186)`$.
+**Training compute.** $`N=7\times10^9`$, $`D=10^{12}`$ tokens: $`C=6ND=4.2\times10^{22}`$ FLOPs. On accelerators sustaining $`2\times10^{14}`$ FLOP/s each (about 40% utilisation of a $`5\times10^{14}`$ peak) this is $`2.1\times10^{8}`$ accelerator-seconds $`\approx58{,}000`$ accelerator-hours. The Chinchilla heuristic would call $`20N=1.4\times10^{11}`$ tokens compute-optimal; $`10^{12}`$ is deliberately "over-trained" to cheapen inference.
+**KV cache.** $`n_{layers}=32`$, $`T=4096`$, $`n_{kv}=32`$, $`d_{head}=128`$, fp16 ($`b=2`$): $`2\cdot32\cdot4096\cdot32\cdot128\cdot2`$ bytes $`=2.0`$ GiB per sequence; with GQA $`n_{kv}=8`$ it is $`0.5`$ GiB.
+**Bradley–Terry.** Reward margin $`r_w-r_l=1`$: $`P(y_w\succ y_l)=\sigma(1)=0.731`$, loss $`=0.313`$.
 
 ## Implementation
 
@@ -142,71 +142,91 @@ print(kv_cache_gib(32, 4096, 32, 128), kv_cache_gib(32, 4096, 8, 128))          
 
 ## Conceptual questions and answers
 
+**Q1. Why sub-word tokenisation?**
+
 <details>
-<summary><b>Q1. Why sub-word tokenisation?</b></summary>
+<summary>Show answer</summary>
 
 It balances vocabulary size and sequence length, represents rare/new words as pieces, and avoids unknown tokens (especially with byte-level BPE).
 
 </details>
 
-<details>
-<summary><b>Q2. Derive the $6ND$ rule.</b></summary>
+**Q2. Derive the $`6ND`$ rule.**
 
-Each parameter takes part in one multiply–add (2 FLOPs) per token in the forward pass; the backward pass needs gradients w.r.t. activations and weights, about $2\times$ the forward cost ($4N$). Total $6N$ per token × $D$ tokens.
+<details>
+<summary>Show answer</summary>
+
+Each parameter takes part in one multiply–add (2 FLOPs) per token in the forward pass; the backward pass needs gradients w.r.t. activations and weights, about $`2\times`$ the forward cost ($`4N`$). Total $`6N`$ per token × $`D`$ tokens.
 
 </details>
 
+**Q3. What did Chinchilla change?**
+
 <details>
-<summary><b>Q3. What did Chinchilla change?</b></summary>
+<summary>Show answer</summary>
 
 It showed models should be trained on about 20 tokens per parameter for compute-optimality; many earlier large models were too large for their data.
 
 </details>
 
+**Q4. Why is the KV cache needed and what dominates its size?**
+
 <details>
-<summary><b>Q4. Why is the KV cache needed and what dominates its size?</b></summary>
+<summary>Show answer</summary>
 
 It avoids recomputing keys/values for all prior tokens at every step; its size scales with layers × sequence length × KV heads × head dimension × batch.
 
 </details>
 
+**Q5. How does GQA help?**
+
 <details>
-<summary><b>Q5. How does GQA help?</b></summary>
+<summary>Show answer</summary>
 
 Several query heads share one K/V head, cutting cache size and memory bandwidth (e.g. 4× for 8 KV vs 32 query heads) with small quality loss.
 
 </details>
 
-<details>
-<summary><b>Q6. Compare top-$k$ and top-$p$ sampling.</b></summary>
+**Q6. Compare top-$`k`$ and top-$`p`$ sampling.**
 
-Top-$k$ uses a fixed number of candidates; top-$p$ adapts the candidate set size to the distribution's entropy (few when the model is confident, more when uncertain).
+<details>
+<summary>Show answer</summary>
+
+Top-$`k`$ uses a fixed number of candidates; top-$`p`$ adapts the candidate set size to the distribution's entropy (few when the model is confident, more when uncertain).
 
 </details>
 
+**Q7. What does the KL term do in RLHF?**
+
 <details>
-<summary><b>Q7. What does the KL term do in RLHF?</b></summary>
+<summary>Show answer</summary>
 
 It keeps the policy near the reference model, limiting reward hacking and preserving fluency and general capabilities.
 
 </details>
 
+**Q8. How does DPO relate to RLHF?**
+
 <details>
-<summary><b>Q8. How does DPO relate to RLHF?</b></summary>
+<summary>Show answer</summary>
 
 DPO re-parameterises the reward as a log-ratio of policy to reference, so the Bradley–Terry preference loss can be optimised directly without a separate reward model or RL.
 
 </details>
 
+**Q9. Why do LLMs hallucinate?**
+
 <details>
-<summary><b>Q9. Why do LLMs hallucinate?</b></summary>
+<summary>Show answer</summary>
 
 They are trained to produce plausible continuations, not to verify truth; gaps in knowledge are filled with likely-sounding text, and calibration of confidence is imperfect.
 
 </details>
 
+**Q10. How do vision-language models connect images to an LLM?**
+
 <details>
-<summary><b>Q10. How do vision-language models connect images to an LLM?</b></summary>
+<summary>Show answer</summary>
 
 A vision encoder turns the image into patch embeddings; a projector (linear/MLP/cross-attention) maps them into the LLM's embedding space as extra "tokens".
 

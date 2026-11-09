@@ -5,71 +5,91 @@ Every module ends with conceptual questions and collapsible answers. This page i
 
 ## Integrative problems
 
-<details>
-<summary><b>P1. Why can a 100-layer pre-LN residual Transformer train, while a 100-layer plain sigmoid MLP cannot? (Modules 05, 09, 14)</b></summary>
+**P1. Why can a 100-layer pre-LN residual Transformer train, while a 100-layer plain sigmoid MLP cannot? (Modules 05, 09, 14)**
 
-In the sigmoid MLP the backward signal is multiplied at every layer by $\mathrm{diag}(\sigma')W^\top$ with $\sigma'\le\frac14$, so gradients shrink roughly like $0.25^{L}$ (times weight gains). In a residual block the Jacobian is $I+\partial F/\partial\mathbf{x}$, so an identity term carries the gradient unattenuated to every layer; pre-LN keeps that identity path free of normalisation, and ReLU/GELU, scaled initialisation and LayerNorm keep each branch's gain near one.
+<details>
+<summary>Show answer</summary>
+
+In the sigmoid MLP the backward signal is multiplied at every layer by $`\mathrm{diag}(\sigma')W^\top`$ with $`\sigma'\le\frac14`$, so gradients shrink roughly like $`0.25^{L}`$ (times weight gains). In a residual block the Jacobian is $`I+\partial F/\partial\mathbf{x}`$, so an identity term carries the gradient unattenuated to every layer; pre-LN keeps that identity path free of normalisation, and ReLU/GELU, scaled initialisation and LayerNorm keep each branch's gain near one.
 
 </details>
 
-<details>
-<summary><b>P2. Show that minimising cross-entropy, maximising likelihood and minimising KL are the same problem, and name three places this appears. (Module 03 and later)</b></summary>
+**P2. Show that minimising cross-entropy, maximising likelihood and minimising KL are the same problem, and name three places this appears. (Module 03 and later)**
 
-With data distribution $p$ and model $q_\theta$: $H(p,q_\theta)=H(p)+D_{KL}(p\Vert q_\theta)$ and $H(p)$ is constant in $\theta$, so minimising cross-entropy minimises KL. The empirical cross-entropy is $-\frac1N\sum\ln q_\theta(x_i)$, the negative average log-likelihood. Examples: classification (softmax cross-entropy, Module 06), language-model pretraining (next-token loss, Module 23), and the reconstruction term of a VAE (Module 18).
+<details>
+<summary>Show answer</summary>
+
+With data distribution $`p`$ and model $`q_\theta`$: $`H(p,q_\theta)=H(p)+D_{KL}(p\Vert q_\theta)`$ and $`H(p)`$ is constant in $`\theta`$, so minimising cross-entropy minimises KL. The empirical cross-entropy is $`-\frac1N\sum\ln q_\theta(x_i)`$, the negative average log-likelihood. Examples: classification (softmax cross-entropy, Module 06), language-model pretraining (next-token loss, Module 23), and the reconstruction term of a VAE (Module 18).
 
 </details>
 
-<details>
-<summary><b>P3. How are LoRA and the SVD related, and what does Eckart–Young say about the best possible low-rank update? (Modules 01, 22)</b></summary>
+**P3. How are LoRA and the SVD related, and what does Eckart–Young say about the best possible low-rank update? (Modules 01, 22)**
 
-LoRA constrains the weight update to $\Delta W=BA$ with rank $\le r$. For a *given* target update $\Delta W^\star$, the best rank-$r$ approximation in Frobenius or spectral norm is its truncated SVD (Eckart–Young), with error $\sqrt{\sum_{i>r}\sigma_i^2}$. LoRA works when fine-tuning updates have rapidly decaying singular values; it learns $B,A$ by gradient descent rather than computing the SVD.
+<details>
+<summary>Show answer</summary>
+
+LoRA constrains the weight update to $`\Delta W=BA`$ with rank $`\le r`$. For a *given* target update $`\Delta W^\star`$, the best rank-$`r`$ approximation in Frobenius or spectral norm is its truncated SVD (Eckart–Young), with error $`\sqrt{\sum_{i>r}\sigma_i^2}`$. LoRA works when fine-tuning updates have rapidly decaying singular values; it learns $`B,A`$ by gradient descent rather than computing the SVD.
 
 </details>
 
-<details>
-<summary><b>P4. Why does attention divide by $\sqrt{d_k}$, and how is that argument related to He/Xavier initialisation? (Modules 09, 14)</b></summary>
+**P4. Why does attention divide by $`\sqrt{d_k}`$, and how is that argument related to He/Xavier initialisation? (Modules 09, 14)**
 
-Both are variance-preservation arguments: a sum of $n$ independent unit-variance products has variance $n$. Initialisation sets $\mathrm{Var}(w)=1/n_{in}$ (or $2/n_{in}$ for ReLU) so layer outputs keep their scale; attention divides $\mathbf{q}^\top\mathbf{k}$ by $\sqrt{d_k}$ so the logits entering softmax keep unit variance and the softmax does not saturate.
+<details>
+<summary>Show answer</summary>
+
+Both are variance-preservation arguments: a sum of $`n`$ independent unit-variance products has variance $`n`$. Initialisation sets $`\mathrm{Var}(w)=1/n_{in}`$ (or $`2/n_{in}`$ for ReLU) so layer outputs keep their scale; attention divides $`\mathbf{q}^\top\mathbf{k}`$ by $`\sqrt{d_k}`$ so the logits entering softmax keep unit variance and the softmax does not saturate.
 
 </details>
 
+**P5. Compare VAEs, GANs and diffusion models on objective, training stability, sample quality, mode coverage and sampling speed. (Modules 18, 19, 20)**
+
 <details>
-<summary><b>P5. Compare VAEs, GANs and diffusion models on objective, training stability, sample quality, mode coverage and sampling speed. (Modules 18, 19, 20)</b></summary>
+<summary>Show answer</summary>
 
 VAE: maximise an ELBO; stable; blurrier samples; good coverage; fast one-pass sampling. GAN: adversarial minimax (JS or Wasserstein); unstable, prone to mode collapse; very sharp samples; fast sampling. Diffusion: regress added noise (a weighted ELBO / denoising score matching); stable; high quality and good coverage; slow iterative sampling that is reduced by DDIM, distillation and latent diffusion.
 
 </details>
 
-<details>
-<summary><b>P6. Explain double descent using conditioning. (Modules 01, 10)</b></summary>
+**P6. Explain double descent using conditioning. (Modules 01, 10)**
 
-For min-norm least squares with $p$ features and $n$ samples, the estimator involves the pseudo-inverse of the $n\times p$ design matrix; its variance scales like $\sigma^2\sum_i1/s_i^2$ over singular values $s_i$. Near $p=n$ the smallest singular value of a random design matrix approaches zero, so variance (and test error) spikes. For $p\gg n$ the singular values separate from zero again and the minimum-norm solution has low variance, so error falls.
+<details>
+<summary>Show answer</summary>
+
+For min-norm least squares with $`p`$ features and $`n`$ samples, the estimator involves the pseudo-inverse of the $`n\times p`$ design matrix; its variance scales like $`\sigma^2\sum_i1/s_i^2`$ over singular values $`s_i`$. Near $`p=n`$ the smallest singular value of a random design matrix approaches zero, so variance (and test error) spikes. For $`p\gg n`$ the singular values separate from zero again and the minimum-norm solution has low variance, so error falls.
 
 </details>
 
-<details>
-<summary><b>P7. Estimate the training memory for a 7B-parameter model with AdamW in mixed precision, ignoring activations. (Modules 08, 23, 24)</b></summary>
+**P7. Estimate the training memory for a 7B-parameter model with AdamW in mixed precision, ignoring activations. (Modules 08, 23, 24)**
 
-Per parameter: bf16 weights (2 B) + bf16 gradients (2 B) + fp32 master weights (4 B) + Adam first moment (4 B) + second moment (4 B) $=16$ bytes. For $7\times10^9$ parameters that is $\approx112$ GB before activations, which is why sharded optimisers (ZeRO/FSDP), checkpointing and low-precision optimisers are used.
+<details>
+<summary>Show answer</summary>
+
+Per parameter: bf16 weights (2 B) + bf16 gradients (2 B) + fp32 master weights (4 B) + Adam first moment (4 B) + second moment (4 B) $`=16`$ bytes. For $`7\times10^9`$ parameters that is $`\approx112`$ GB before activations, which is why sharded optimisers (ZeRO/FSDP), checkpointing and low-precision optimisers are used.
 
 </details>
 
-<details>
-<summary><b>P8. Why is InfoNCE 'just a softmax classifier', and how does temperature change its behaviour? (Modules 05, 17)</b></summary>
+**P8. Why is InfoNCE 'just a softmax classifier', and how does temperature change its behaviour? (Modules 05, 17)**
 
-Given an anchor and $N$ candidates, InfoNCE is the cross-entropy of a softmax over similarity scores whose target is the positive. Dividing similarities by a temperature $\tau$ scales the logits: small $\tau$ concentrates the gradient on the hardest negatives; large $\tau$ weights all negatives equally.
+<details>
+<summary>Show answer</summary>
+
+Given an anchor and $`N`$ candidates, InfoNCE is the cross-entropy of a softmax over similarity scores whose target is the positive. Dividing similarities by a temperature $`\tau`$ scales the logits: small $`\tau`$ concentrates the gradient on the hardest negatives; large $`\tau`$ weights all negatives equally.
 
 </details>
 
-<details>
-<summary><b>P9. Why are noise-prediction diffusion training and denoising autoencoders the same idea? (Modules 16, 20)</b></summary>
+**P9. Why are noise-prediction diffusion training and denoising autoencoders the same idea? (Modules 16, 20)**
 
-A denoising autoencoder trained with Gaussian corruption learns $r(\tilde{\mathbf{x}})-\tilde{\mathbf{x}}\approx\sigma^2\nabla\ln p(\tilde{\mathbf{x}})$, an estimate of the score. DDPM trains a network to predict the noise that was added, which is proportional to the score of the noised distribution, at many noise levels $t$; sampling then follows the learned score from noise to data.
+<details>
+<summary>Show answer</summary>
+
+A denoising autoencoder trained with Gaussian corruption learns $`r(\tilde{\mathbf{x}})-\tilde{\mathbf{x}}\approx\sigma^2\nabla\ln p(\tilde{\mathbf{x}})`$, an estimate of the score. DDPM trains a network to predict the noise that was added, which is proportional to the score of the noised distribution, at many noise levels $`t`$; sampling then follows the learned score from noise to data.
 
 </details>
 
+**P10. Show that a CNN and a Transformer are both message-passing networks. (Modules 11, 14, 21)**
+
 <details>
-<summary><b>P10. Show that a CNN and a Transformer are both message-passing networks. (Modules 11, 14, 21)</b></summary>
+<summary>Show answer</summary>
 
 A convolution is message passing on a grid graph where each node aggregates its neighbours with position-specific (shared) weights. Self-attention is message passing on a complete graph where the aggregation weights are computed from content. Graph attention networks sit between the two: attention restricted to graph neighbours.
 
@@ -79,7 +99,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 
 ### [Module 01 — Linear algebra & tensors](/anuxlab/deep-learning-systems/wiki/Module-01#conceptual-questions-and-answers)
 
-- Q1. Why does adding a bias vector $b\in\mathbb{R}^{d_{out}}$ to a $B\times d_{out}$ matrix work, and what would go wrong if it were shaped $(B,)$?
+- Q1. Why does adding a bias vector $`b\in\mathbb{R}^{d_{out}}`$ to a $`B\times d_{out}`$ matrix work, and what would go wrong if it were shaped $`(B,)`$?
 - Q2. Dot product versus cosine similarity — when do you use which?
 - Q3. What is the difference between the order of a tensor and the rank of a matrix?
 - Q4. Why does PyTorch store <code>nn.Linear</code> weights as (out, in)?
@@ -88,14 +108,14 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q7. Why is low-rank adaptation (LoRA) plausible?
 - Q8. What does a positive semidefinite Hessian tell you about a critical point?
 - Q9. Why does a large condition number slow down gradient descent?
-- Q10. Is $AB=BA$? Why does it matter for network design?
+- Q10. Is $`AB=BA`$? Why does it matter for network design?
 
 ### [Module 02 — Calculus & autodiff](/anuxlab/deep-learning-systems/wiki/Module-02#conceptual-questions-and-answers)
 
 - Q1. Why does the negative gradient give the direction of steepest descent?
 - Q2. Why is reverse mode used for training and not forward mode?
 - Q3. What is a vector–Jacobian product and why never build the Jacobian?
-- Q4. Derive $\partial L/\partial W$ for $Y=XW$.
+- Q4. Derive $`\partial L/\partial W`$ for $`Y=XW`$.
 - Q5. Why does ReLU not break backpropagation despite not being differentiable at 0?
 - Q6. What does the Hessian tell you that the gradient does not?
 - Q7. Why is the central difference more accurate than the forward difference?
@@ -112,8 +132,8 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q5. What is the gradient of softmax cross-entropy with respect to the logits?
 - Q6. Are uncorrelated variables independent?
 - Q7. Why does Monte Carlo estimation work in very high dimensions?
-- Q8. Why is the unbiased variance estimator divided by $n-1$?
-- Q9. What does mutual information measure and why is it $\ge 0$?
+- Q8. Why is the unbiased variance estimator divided by $`n-1`$?
+- Q9. What does mutual information measure and why is it $`\ge 0`$?
 - Q10. A model assigns probability 0.01 to the true class. Compare MSE and cross-entropy gradients.
 
 ### [Module 04 — Neurons & perceptrons](/anuxlab/deep-learning-systems/wiki/Module-04#conceptual-questions-and-answers)
@@ -122,7 +142,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q2. How do excitatory and inhibitory inputs map to weights?
 - Q3. Why can a single perceptron not compute XOR?
 - Q4. State the perceptron convergence theorem and its key assumption.
-- Q5. Why does the update rule move $\mathbf{w}$ toward $\mathbf{x}$ on a false negative?
+- Q5. Why does the update rule move $`\mathbf{w}`$ toward $`\mathbf{x}`$ on a false negative?
 - Q6. Why is NAND significant?
 - Q7. What changes between the perceptron and logistic regression?
 - Q8. What happens if you run the perceptron on non-separable data?
@@ -154,7 +174,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 ### [Module 07 — MLPs & backpropagation](/anuxlab/deep-learning-systems/wiki/Module-07#conceptual-questions-and-answers)
 
 - Q1. Why is backprop efficient compared with differentiating each weight separately?
-- Q2. Derive $\mathbf{\delta}^{(\ell)}$ in terms of $\mathbf{\delta}^{(\ell+1)}$.
+- Q2. Derive $`\mathbf{\delta}^{(\ell)}`$ in terms of $`\mathbf{\delta}^{(\ell+1)}`$.
 - Q3. Why must weights not all be initialised to the same value?
 - Q4. Why does the bias gradient sum over the batch?
 - Q5. How does a hidden layer solve XOR?
@@ -181,7 +201,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q3. Why does BatchNorm behave differently in train and eval mode?
 - Q4. Why do Transformers use LayerNorm rather than BatchNorm?
 - Q5. Why do residual connections make very deep networks trainable?
-- Q6. What is the role of $\gamma$ and $\beta$ in BatchNorm?
+- Q6. What is the role of $`\gamma`$ and $`\beta`$ in BatchNorm?
 - Q7. Pre-LN versus post-LN: which is more stable and why?
 - Q8. When do you choose GroupNorm?
 - Q9. How does RMSNorm differ from LayerNorm?
@@ -191,7 +211,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q1. State the bias–variance decomposition and say what each term means.
 - Q2. Why does L2 regularisation shrink weights, and how is it a prior?
 - Q3. Why does L1 yield sparse solutions while L2 does not?
-- Q4. Why scale activations by $1/(1-p)$ in dropout?
+- Q4. Why scale activations by $`1/(1-p)`$ in dropout?
 - Q5. Give three examples of data leakage.
 - Q6. What is double descent and does it contradict the bias–variance trade-off?
 - Q7. How does early stopping regularise?
@@ -202,7 +222,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 ### [Module 11 — Convolutional networks](/anuxlab/deep-learning-systems/wiki/Module-11#conceptual-questions-and-answers)
 
 - Q1. Why do CNNs need fewer parameters than dense networks on images?
-- Q2. Derive the output size formula for $n=32$, $k=5$, $p=0$, $s=1$.
+- Q2. Derive the output size formula for $`n=32`$, $`k=5`$, $`p=0`$, $`s=1`$.
 - Q3. Why stack small kernels instead of using one large kernel?
 - Q4. Why is the kernel gradient summed over spatial positions?
 - Q5. Equivariance versus invariance?
@@ -234,7 +254,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 
 ### [Module 14 — Transformers](/anuxlab/deep-learning-systems/wiki/Module-14#conceptual-questions-and-answers)
 
-- Q1. Why divide by $\sqrt{d_k}$?
+- Q1. Why divide by $`\sqrt{d_k}`$?
 - Q2. Why is self-attention permutation-equivariant and what is the consequence?
 - Q3. What does multi-head attention buy over single-head attention of the same width?
 - Q4. How are causal masks implemented and why before the softmax?
@@ -290,7 +310,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 ### [Module 19 — GANs](/anuxlab/deep-learning-systems/wiki/Module-19#conceptual-questions-and-answers)
 
 - Q1. Derive the optimal discriminator.
-- Q2. What does the generator minimise when $D$ is optimal?
+- Q2. What does the generator minimise when $`D`$ is optimal?
 - Q3. Why use the non-saturating generator loss?
 - Q4. What is mode collapse?
 - Q5. Why does the Wasserstein distance help?
@@ -300,7 +320,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 
 ### [Module 20 — Diffusion models](/anuxlab/deep-learning-systems/wiki/Module-20#conceptual-questions-and-answers)
 
-- Q1. Derive $q(\mathbf{x}_t\mid\mathbf{x}_0)$.
+- Q1. Derive $`q(\mathbf{x}_t\mid\mathbf{x}_0)`$.
 - Q2. Why is the training objective just noise prediction?
 - Q3. How is the noise predictor related to the score function?
 - Q4. Why is DDPM sampling slow and how does DDIM help?
@@ -319,7 +339,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q5. What does 1-WL expressivity mean?
 - Q6. Why does GraphSAGE sample neighbours?
 - Q7. What property must a graph readout satisfy?
-- Q8. What does the Laplacian quadratic form $\mathbf{x}^\top L\mathbf{x}$ measure?
+- Q8. What does the Laplacian quadratic form $`\mathbf{x}^\top L\mathbf{x}`$ measure?
 
 ### [Module 22 — Transfer & foundation models](/anuxlab/deep-learning-systems/wiki/Module-22#conceptual-questions-and-answers)
 
@@ -328,18 +348,18 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q3. State the domain-adaptation bound and interpret its terms.
 - Q4. How does gradient reversal align domains?
 - Q5. What is catastrophic forgetting and how does EWC reduce it?
-- Q6. Why does LoRA initialise $B=0$?
+- Q6. Why does LoRA initialise $`B=0`$?
 - Q7. What are the advantages of LoRA over full fine-tuning?
 - Q8. How do you detect negative transfer?
 
 ### [Module 23 — LLMs & multimodal](/anuxlab/deep-learning-systems/wiki/Module-23#conceptual-questions-and-answers)
 
 - Q1. Why sub-word tokenisation?
-- Q2. Derive the $6ND$ rule.
+- Q2. Derive the $`6ND`$ rule.
 - Q3. What did Chinchilla change?
 - Q4. Why is the KV cache needed and what dominates its size?
 - Q5. How does GQA help?
-- Q6. Compare top-$k$ and top-$p$ sampling.
+- Q6. Compare top-$`k`$ and top-$`p`$ sampling.
 - Q7. What does the KL term do in RLHF?
 - Q8. How does DPO relate to RLHF?
 - Q9. Why do LLMs hallucinate?
@@ -353,7 +373,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q4. State the completeness axiom of Integrated Gradients.
 - Q5. Why might a saliency map be misleading?
 - Q6. Explain FGSM and why high-dimensional inputs are vulnerable.
-- Q7. Why does distillation use temperature and a $T^2$ factor?
+- Q7. Why does distillation use temperature and a $`T^2`$ factor?
 - Q8. Why do fp16 training runs need loss scaling but bf16 usually do not?
 - Q9. Why can't all fairness criteria be satisfied at once?
 - Q10. What is in a model card?

@@ -77,7 +77,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 ## [Module 08 — Optimization & loss landscapes](/anuxlab/deep-learning-systems/wiki/Module-08)
 
 - Polyak, B. T. (1964). Some methods of speeding up the convergence of iteration methods. *USSR Comput. Math. Math. Phys.*, 4(5).
-- Nesterov, Y. (1983). A method for solving the convex programming problem with convergence rate $O(1/k^2)$. *Dokl. Akad. Nauk SSSR*, 269.
+- Nesterov, Y. (1983). A method for solving the convex programming problem with convergence rate $`O(1/k^2)`$. *Dokl. Akad. Nauk SSSR*, 269.
 - Duchi, J., Hazan, E., & Singer, Y. (2011). Adaptive subgradient methods. *JMLR*, 12.
 - Tieleman, T., & Hinton, G. (2012). Lecture 6.5 — RMSProp. *COURSERA: Neural Networks for Machine Learning*.
 - Kingma, D. P., & Ba, J. (2015). Adam: a method for stochastic optimization. *ICLR*. arXiv:1412.6980.

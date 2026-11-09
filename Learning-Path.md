@@ -16,10 +16,10 @@ Assumes school algebra and basic Python. About 8–10 hours per week.
 
 | Weeks | Modules | Focus | Checkpoint |
 |---|---|---|---|
-| 1–2 | [01](/anuxlab/deep-learning-systems/wiki/Module-01) , [02](/anuxlab/deep-learning-systems/wiki/Module-02) | tensors, SVD, gradients, autodiff | derive $\partial L/\partial W=X^\top G$ and verify with finite differences |
-| 3 | [03](/anuxlab/deep-learning-systems/wiki/Module-03) | probability, MLE, cross-entropy | derive softmax cross-entropy gradient $\mathbf{p}-\mathbf{y}$ |
+| 1–2 | [01](/anuxlab/deep-learning-systems/wiki/Module-01) , [02](/anuxlab/deep-learning-systems/wiki/Module-02) | tensors, SVD, gradients, autodiff | derive $`\partial L/\partial W=X^\top G`$ and verify with finite differences |
+| 3 | [03](/anuxlab/deep-learning-systems/wiki/Module-03) | probability, MLE, cross-entropy | derive softmax cross-entropy gradient $`\mathbf{p}-\mathbf{y}`$ |
 | 4 | [04](/anuxlab/deep-learning-systems/wiki/Module-04) → [05](/anuxlab/deep-learning-systems/wiki/Module-05) | perceptron, activations, universal approximation | solve XOR by hand with ReLU units |
-| 5 | [06](/anuxlab/deep-learning-systems/wiki/Module-06) | losses, gradient descent | explain why $\eta<2/L$ |
+| 5 | [06](/anuxlab/deep-learning-systems/wiki/Module-06) | losses, gradient descent | explain why $`\eta<2/L`$ |
 | 6 | [07](/anuxlab/deep-learning-systems/wiki/Module-07) | MLP and backprop | implement and gradient-check a 2-layer MLP in NumPy |
 | 7 | [08](/anuxlab/deep-learning-systems/wiki/Module-08) | optimizers and schedules | implement Adam from scratch |
 | 8 | [09](/anuxlab/deep-learning-systems/wiki/Module-09) → [10](/anuxlab/deep-learning-systems/wiki/Module-10) | initialization, normalization, regularization | derive He init; diagnose over/underfitting |

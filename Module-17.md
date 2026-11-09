@@ -41,29 +41,29 @@ Classic SSL tasks: predict rotation, solve jigsaw puzzles, colourise, inpaint, p
 
 ### Positive and negative pairs, metric learning
 
-Pair loss (Hadsell et al. 2006): $y\,d^2+(1-y)\max(0,m-d)^2$. **Triplet loss** (FaceNet, Schroff et al. 2015): for anchor $a$, positive $p$, negative $n$: $\ L=\max\bigl(0,\ d(a,p)-d(a,n)+m\bigr)$, which requires hard-negative mining to be effective. **Siamese networks** share weights between branches (Bromley et al. 1993). Embeddings are usually $\ell_2$-normalised so similarity is cosine.
+Pair loss (Hadsell et al. 2006): $`y\,d^2+(1-y)\max(0,m-d)^2`$. **Triplet loss** (FaceNet, Schroff et al. 2015): for anchor $`a`$, positive $`p`$, negative $`n`$: $`\ L=\max\bigl(0,\ d(a,p)-d(a,n)+m\bigr)`$, which requires hard-negative mining to be effective. **Siamese networks** share weights between branches (Bromley et al. 1993). Embeddings are usually $`\ell_2`$-normalised so similarity is cosine.
 
 ### InfoNCE / NT-Xent loss
 
-For an anchor $\mathbf{z}_i$ with its positive $\mathbf{z}_i^+$ and $N-1$ negatives $\mathbf{z}_k$, with similarity $s(\mathbf{u},\mathbf{v})=\mathbf{u}^\top\mathbf{v}/(\lVert\mathbf{u}\rVert\lVert\mathbf{v}\rVert)$ and temperature $\tau$:
+For an anchor $`\mathbf{z}_i`$ with its positive $`\mathbf{z}_i^+`$ and $`N-1`$ negatives $`\mathbf{z}_k`$, with similarity $`s(\mathbf{u},\mathbf{v})=\mathbf{u}^\top\mathbf{v}/(\lVert\mathbf{u}\rVert\lVert\mathbf{v}\rVert)`$ and temperature $`\tau`$:
 
-$$
+```math
 \mathcal{L}_i=-\ln\frac{\exp\bigl(s(\mathbf{z}_i,\mathbf{z}_i^+)/\tau\bigr)}{\exp\bigl(s(\mathbf{z}_i,\mathbf{z}_i^+)/\tau\bigr)+\sum_{k}\exp\bigl(s(\mathbf{z}_i,\mathbf{z}_k)/\tau\bigr)} .
-$$
+```
 
-This is exactly softmax cross-entropy where the "class" is *which candidate is the true positive* — an $N$-way classification. SimCLR's **NT-Xent** uses a batch of $2B$ views, treating the other $2B-2$ views as negatives.
+This is exactly softmax cross-entropy where the "class" is *which candidate is the true positive* — an $`N`$-way classification. SimCLR's **NT-Xent** uses a batch of $`2B`$ views, treating the other $`2B-2`$ views as negatives.
 
-**Mutual-information bound (van den Oord et al. 2018):** $I(\mathbf{x};\mathbf{c})\ge\ln N-\mathcal{L}_{\text{InfoNCE}}$, so minimising the loss maximises a lower bound on mutual information; the bound saturates at $\ln N$, so more negatives allow tighter bounds.
+**Mutual-information bound (van den Oord et al. 2018):** $`I(\mathbf{x};\mathbf{c})\ge\ln N-\mathcal{L}_{\text{InfoNCE}}`$, so minimising the loss maximises a lower bound on mutual information; the bound saturates at $`\ln N`$, so more negatives allow tighter bounds.
 
 ### Temperature, batch size, hard negatives and sampling bias
 
-Small $\tau$ sharpens the distribution and emphasises **hard negatives** (more discriminative but risks overweighting false negatives and unstable training); large $\tau$ treats all negatives alike. Uniformly sampled negatives may include *same-class* images (**false negatives**). Wang & Isola (2020) decompose the objective into **alignment** (positives close) and **uniformity** (embeddings spread over the hypersphere).
+Small $`\tau`$ sharpens the distribution and emphasises **hard negatives** (more discriminative but risks overweighting false negatives and unstable training); large $`\tau`$ treats all negatives alike. Uniformly sampled negatives may include *same-class* images (**false negatives**). Wang & Isola (2020) decompose the objective into **alignment** (positives close) and **uniformity** (embeddings spread over the hypersphere).
 
 ### SimCLR, MoCo and CLIP
 
-- **SimCLR** (Chen et al. 2020): strong augmentation (random crop, colour jitter, blur), nonlinear **projection head** $g$ (loss applied after $g$, features taken *before* $g$), large batches (thousands) for negatives.
-- **MoCo** (He et al. 2020): a FIFO **queue** of past key embeddings supplies many negatives with small batches; the key encoder is a **momentum** average of the query encoder, $\theta_k\leftarrow m\theta_k+(1-m)\theta_q$ with $m\approx0.999$, keeping keys consistent.
-- **CLIP** (Radford et al. 2021): symmetric InfoNCE between image and text embeddings in a batch of $B$ pairs; the $B\times B$ similarity matrix has positives on the diagonal. Enables zero-shot classification by comparing an image with text prompts.
+- **SimCLR** (Chen et al. 2020): strong augmentation (random crop, colour jitter, blur), nonlinear **projection head** $`g`$ (loss applied after $`g`$, features taken *before* $`g`$), large batches (thousands) for negatives.
+- **MoCo** (He et al. 2020): a FIFO **queue** of past key embeddings supplies many negatives with small batches; the key encoder is a **momentum** average of the query encoder, $`\theta_k\leftarrow m\theta_k+(1-m)\theta_q`$ with $`m\approx0.999`$, keeping keys consistent.
+- **CLIP** (Radford et al. 2021): symmetric InfoNCE between image and text embeddings in a batch of $`B`$ pairs; the $`B\times B`$ similarity matrix has positives on the diagonal. Enables zero-shot classification by comparing an image with text prompts.
 - **Supervised contrastive** (Khosla et al. 2020) treats all same-class samples as positives.
 
 ### Non-contrastive methods and collapse
@@ -76,9 +76,9 @@ Standard protocols: **linear probe** (frozen features + logistic regression), **
 
 ## Worked example
 
-Anchor with candidate cosine similarities $(0.9,\,0.2,\,0.1)$ — the first is the positive — and $\tau=0.5$: logits $(1.8,0.4,0.2)$; $\exp=(6.050,1.492,1.221)$; sum $=8.763$; $p_{+}=0.690$; $\mathcal{L}=-\ln0.690=0.371$. With $\tau=0.1$: logits $(9,2,1)$, $p_+\approx0.9988$, $\mathcal{L}\approx0.001$ — a sharper temperature lowers the loss on easy negatives; its gradient concentrates on the hardest negatives.
+Anchor with candidate cosine similarities $`(0.9,\,0.2,\,0.1)`$ — the first is the positive — and $`\tau=0.5`$: logits $`(1.8,0.4,0.2)`$; $`\exp=(6.050,1.492,1.221)`$; sum $`=8.763`$; $`p_{+}=0.690`$; $`\mathcal{L}=-\ln0.690=0.371`$. With $`\tau=0.1`$: logits $`(9,2,1)`$, $`p_+\approx0.9988`$, $`\mathcal{L}\approx0.001`$ — a sharper temperature lowers the loss on easy negatives; its gradient concentrates on the hardest negatives.
 
-**Bound:** with $N=3$ candidates, $\ln3-\mathcal{L}=1.099-0.371=0.728$ nats lower-bounds the mutual information.
+**Bound:** with $`N=3`$ candidates, $`\ln3-\mathcal{L}=1.099-0.371=0.728`$ nats lower-bounds the mutual information.
 
 ## Implementation
 
@@ -122,57 +122,73 @@ with torch.no_grad():
 
 ## Conceptual questions and answers
 
-<details>
-<summary><b>Q1. Why is InfoNCE a classification loss?</b></summary>
+**Q1. Why is InfoNCE a classification loss?**
 
-It is softmax cross-entropy over $N$ candidates where the correct "class" is the true positive; logits are similarities divided by $\tau$.
+<details>
+<summary>Show answer</summary>
+
+It is softmax cross-entropy over $`N`$ candidates where the correct "class" is the true positive; logits are similarities divided by $`\tau`$.
 
 </details>
 
-<details>
-<summary><b>Q2. What does temperature do?</b></summary>
+**Q2. What does temperature do?**
 
-It scales the logits: low $\tau$ sharpens the softmax, focusing gradients on hard negatives; high $\tau$ spreads weight over all negatives.
+<details>
+<summary>Show answer</summary>
+
+It scales the logits: low $`\tau`$ sharpens the softmax, focusing gradients on hard negatives; high $`\tau`$ spreads weight over all negatives.
 
 </details>
 
+**Q3. How does MoCo get many negatives with a small batch?**
+
 <details>
-<summary><b>Q3. How does MoCo get many negatives with a small batch?</b></summary>
+<summary>Show answer</summary>
 
 A queue stores embeddings from previous batches as negatives; a slowly updated momentum encoder keeps those stored keys consistent with current ones.
 
 </details>
 
+**Q4. How do BYOL/SimSiam avoid collapse without negatives?**
+
 <details>
-<summary><b>Q4. How do BYOL/SimSiam avoid collapse without negatives?</b></summary>
+<summary>Show answer</summary>
 
 Asymmetry — a predictor on one branch, stop-gradient and (for BYOL) a momentum target — together with normalisation prevents the trivial constant solution in practice.
 
 </details>
 
+**Q5. Why use a projection head and discard it later?**
+
 <details>
-<summary><b>Q5. Why use a projection head and discard it later?</b></summary>
+<summary>Show answer</summary>
 
 The contrastive loss encourages invariance to augmentations, discarding information (e.g. colour) possibly useful downstream; the head absorbs this loss of information so the backbone features stay richer.
 
 </details>
 
-<details>
-<summary><b>Q6. State the InfoNCE mutual information bound.</b></summary>
+**Q6. State the InfoNCE mutual information bound.**
 
-$I(X;C)\ge\ln N-\mathcal{L}_{\text{InfoNCE}}$; it cannot exceed $\ln N$, so large $N$ is needed to capture large MI.
+<details>
+<summary>Show answer</summary>
+
+$`I(X;C)\ge\ln N-\mathcal{L}_{\text{InfoNCE}}`$; it cannot exceed $`\ln N`$, so large $`N`$ is needed to capture large MI.
 
 </details>
 
+**Q7. What are false negatives?**
+
 <details>
-<summary><b>Q7. What are false negatives?</b></summary>
+<summary>Show answer</summary>
 
 Other samples in the batch that actually share the semantic class (or are duplicates) but are treated as negatives, pushing similar items apart.
 
 </details>
 
+**Q8. How does CLIP enable zero-shot classification?**
+
 <details>
-<summary><b>Q8. How does CLIP enable zero-shot classification?</b></summary>
+<summary>Show answer</summary>
 
 Embed class names as text prompts ("a photo of a {class}") and pick the class whose text embedding has the highest similarity to the image embedding.
 

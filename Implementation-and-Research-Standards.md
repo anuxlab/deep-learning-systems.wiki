@@ -34,7 +34,6 @@ Respect dataset licenses. Do not commit credentials, private data or sensitive i
 ## Status labels
 Use `Planned`, `In Progress`, `Implemented` or `Validated`. A notebook that runs once is not automatically validated.
 
-
 ## Where each topic lives
 
 Optimization, learning and regularization topics are covered in their module chapters: [Module 06](/anuxlab/deep-learning-systems/wiki/Module-06) (losses, ERM, gradient descent), [Module 07](/anuxlab/deep-learning-systems/wiki/Module-07) (forward/backpropagation), [Module 08](/anuxlab/deep-learning-systems/wiki/Module-08) (optimizers), [Module 09](/anuxlab/deep-learning-systems/wiki/Module-09) (initialization and normalization) and [Module 10](/anuxlab/deep-learning-systems/wiki/Module-10) (regularization and generalization). See the [Curriculum map](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) for every topic.

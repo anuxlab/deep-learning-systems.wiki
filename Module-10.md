@@ -42,52 +42,52 @@ Split **before** any preprocessing that uses statistics (scaling, imputation, fe
 
 ### Underfitting, overfitting and the generalisation gap
 
-Gap $=R(\hat\theta)-\hat R(\hat\theta)$ (Module 06). Learning curves (error vs training-set size or epochs) diagnose the regime: large persistent gap → overfitting (more data, regularisation); both errors high and close → underfitting (more capacity, better features, longer training).
+Gap $`=R(\hat\theta)-\hat R(\hat\theta)`$ (Module 06). Learning curves (error vs training-set size or epochs) diagnose the regime: large persistent gap → overfitting (more data, regularisation); both errors high and close → underfitting (more capacity, better features, longer training).
 
 ### Bias–variance trade-off
 
-For $y=f(x)+\varepsilon$, $\mathbb{E}\varepsilon=0$, $\mathrm{Var}\varepsilon=\sigma^2$, and an estimator $\hat f_{\mathcal{D}}$ trained on a random dataset $\mathcal{D}$:
+For $`y=f(x)+\varepsilon`$, $`\mathbb{E}\varepsilon=0`$, $`\mathrm{Var}\varepsilon=\sigma^2`$, and an estimator $`\hat f_{\mathcal{D}}`$ trained on a random dataset $`\mathcal{D}`$:
 
-$$
+```math
 \mathbb{E}_{\mathcal{D},\varepsilon}\bigl[(y-\hat f(x))^2\bigr]=\underbrace{\bigl(f(x)-\mathbb{E}_{\mathcal D}\hat f(x)\bigr)^2}_{\text{bias}^2}+\underbrace{\mathrm{Var}_{\mathcal D}\bigl(\hat f(x)\bigr)}_{\text{variance}}+\underbrace{\sigma^2}_{\text{irreducible}} .
-$$
+```
 
-*Derivation:* add and subtract $f$ and $\mathbb{E}\hat f$; cross terms vanish because $\varepsilon$ is independent of $\hat f$ with zero mean and $\mathbb{E}[\hat f-\mathbb{E}\hat f]=0$. Flexible models have low bias but high variance.
+*Derivation:* add and subtract $`f`$ and $`\mathbb{E}\hat f`$; cross terms vanish because $`\varepsilon`$ is independent of $`\hat f`$ with zero mean and $`\mathbb{E}[\hat f-\mathbb{E}\hat f]=0`$. Flexible models have low bias but high variance.
 
 ![Bias-variance trade-off with polynomial fits and double descent with min-norm least squares](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m10_bias_variance_double_descent.png)
 
-*Figure 10.1 — Left: polynomial regression (Legendre basis) on a noisy sine: bias² falls and variance rises with degree. Right: min-norm least squares with $p$ of $D=150$ Gaussian features and $n=40$ samples: test error peaks at the interpolation threshold $p=n$ and descends again. Original figure (`figures/make_figs_2.py`); the second model follows the min-norm setting studied by Belkin, Hsu & Xu (2019).*
+*Figure 10.1 — Left: polynomial regression (Legendre basis) on a noisy sine: bias² falls and variance rises with degree. Right: min-norm least squares with $`p`$ of $`D=150`$ Gaussian features and $`n=40`$ samples: test error peaks at the interpolation threshold $`p=n`$ and descends again. Original figure (`figures/make_figs_2.py`); the second model follows the min-norm setting studied by Belkin, Hsu & Xu (2019).*
 
 ### L1/L2 penalties and weight decay
 
-$L_{\text{reg}}=L+\frac\lambda2\lVert\mathbf{w}\rVert_2^2$ gives gradient $\nabla L+\lambda\mathbf{w}$, so SGD becomes **weight decay**: $\mathbf{w}\leftarrow(1-\eta\lambda)\mathbf{w}-\eta\nabla L$. For linear regression this is ridge: $\hat{\mathbf{w}}=(X^\top X+\lambda I)^{-1}X^\top\mathbf{y}$, which shrinks along small-singular-value directions by $\sigma_i^2/(\sigma_i^2+\lambda)$. **Bayesian view:** a Gaussian prior $\mathbf{w}\sim\mathcal{N}(0,\tau^2I)$ with Gaussian noise yields MAP = ridge with $\lambda=\sigma^2/\tau^2$. $L_1$ ($\lambda\lVert\mathbf{w}\rVert_1$) corresponds to a Laplace prior; its proximal step is soft-thresholding $\mathrm{sign}(w)\max(\lvert w\rvert-\eta\lambda,0)$, which produces exact zeros (sparsity).
+$`L_{\text{reg}}=L+\frac\lambda2\lVert\mathbf{w}\rVert_2^2`$ gives gradient $`\nabla L+\lambda\mathbf{w}`$, so SGD becomes **weight decay**: $`\mathbf{w}\leftarrow(1-\eta\lambda)\mathbf{w}-\eta\nabla L`$. For linear regression this is ridge: $`\hat{\mathbf{w}}=(X^\top X+\lambda I)^{-1}X^\top\mathbf{y}`$, which shrinks along small-singular-value directions by $`\sigma_i^2/(\sigma_i^2+\lambda)`$. **Bayesian view:** a Gaussian prior $`\mathbf{w}\sim\mathcal{N}(0,\tau^2I)`$ with Gaussian noise yields MAP = ridge with $`\lambda=\sigma^2/\tau^2`$. $`L_1`$ ($`\lambda\lVert\mathbf{w}\rVert_1`$) corresponds to a Laplace prior; its proximal step is soft-thresholding $`\mathrm{sign}(w)\max(\lvert w\rvert-\eta\lambda,0)`$, which produces exact zeros (sparsity).
 
 ### Dropout and stochastic regularisation
 
-During training, zero each activation independently with probability $p$ and (inverted dropout) multiply survivors by $1/(1-p)$, so $\mathbb{E}[\tilde a]=a$ and no change is needed at test time. It prevents co-adaptation and approximates averaging an exponential ensemble of thinned networks (Srivastava et al. 2014); for linear models it acts like an adaptive L2 penalty (Wager et al. 2013). **Stochastic depth/DropPath** randomly skips residual blocks. Use `model.eval()` to disable it.
+During training, zero each activation independently with probability $`p`$ and (inverted dropout) multiply survivors by $`1/(1-p)`$, so $`\mathbb{E}[\tilde a]=a`$ and no change is needed at test time. It prevents co-adaptation and approximates averaging an exponential ensemble of thinned networks (Srivastava et al. 2014); for linear models it acts like an adaptive L2 penalty (Wager et al. 2013). **Stochastic depth/DropPath** randomly skips residual blocks. Use `model.eval()` to disable it.
 
 ### Augmentation, label smoothing, input noise and parameter sharing
 
-**Augmentation** (flips, crops, colour jitter, noise, elastic deformations; cutout/RandAugment/AutoAugment) injects invariances. **Label smoothing** replaces one-hot targets by $(1-\varepsilon)\mathbf{y}+\varepsilon/K$, penalising over-confident logits. **Input/weight noise** acts as smoothness regularisation. **Parameter sharing** (convolution, recurrence) is a structural regulariser (Modules 11–12).
+**Augmentation** (flips, crops, colour jitter, noise, elastic deformations; cutout/RandAugment/AutoAugment) injects invariances. **Label smoothing** replaces one-hot targets by $`(1-\varepsilon)\mathbf{y}+\varepsilon/K`$, penalising over-confident logits. **Input/weight noise** acts as smoothness regularisation. **Parameter sharing** (convolution, recurrence) is a structural regulariser (Modules 11–12).
 
 ### Early stopping and ensembles
 
-Stop when validation loss stops improving and keep the best checkpoint. For gradient descent on a quadratic, stopping at time $t$ shrinks coefficients like ridge with $\lambda\sim1/(\eta t)$ (Goodfellow et al. 2016, §7.8). **Ensembles** average predictions of independently trained models; if $M$ models have variance $\sigma^2$ and pairwise correlation $\rho$, the ensemble variance is $\rho\sigma^2+\frac{1-\rho}{M}\sigma^2$ — diversity matters.
+Stop when validation loss stops improving and keep the best checkpoint. For gradient descent on a quadratic, stopping at time $`t`$ shrinks coefficients like ridge with $`\lambda\sim1/(\eta t)`$ (Goodfellow et al. 2016, §7.8). **Ensembles** average predictions of independently trained models; if $`M`$ models have variance $`\sigma^2`$ and pairwise correlation $`\rho`$, the ensemble variance is $`\rho\sigma^2+\frac{1-\rho}{M}\sigma^2`$ — diversity matters.
 
 ### Mixup, CutMix and related methods
 
-**Mixup** (Zhang et al. 2018): $\tilde{\mathbf{x}}=\lambda\mathbf{x}_i+(1-\lambda)\mathbf{x}_j$, $\tilde{\mathbf{y}}=\lambda\mathbf{y}_i+(1-\lambda)\mathbf{y}_j$, $\lambda\sim\mathrm{Beta}(\alpha,\alpha)$ — encourages linear behaviour between examples. **CutMix** pastes a patch from another image and mixes labels in proportion to area.
+**Mixup** (Zhang et al. 2018): $`\tilde{\mathbf{x}}=\lambda\mathbf{x}_i+(1-\lambda)\mathbf{x}_j`$, $`\tilde{\mathbf{y}}=\lambda\mathbf{y}_i+(1-\lambda)\mathbf{y}_j`$, $`\lambda\sim\mathrm{Beta}(\alpha,\alpha)`$ — encourages linear behaviour between examples. **CutMix** pastes a patch from another image and mixes labels in proportion to area.
 
 ### ERM, capacity, VC dimension and double descent
 
-Classical theory bounds the gap by capacity: for a hypothesis class of VC dimension $d_{VC}$ and $N$ samples, with probability $1-\delta$, $R(h)\le\hat R(h)+O\!\left(\sqrt{\frac{d_{VC}\ln(N/d_{VC})+\ln(1/\delta)}{N}}\right)$. Modern networks have $d_{VC}\gg N$ yet generalise: Zhang et al. (2017) showed they can fit random labels, so capacity alone does not explain generalisation. **Double descent** (Belkin et al. 2019; Nakkiran et al. 2020): beyond the interpolation threshold, test error can fall again as capacity grows (Figure 10.1, right). Implicit regularisation of SGD, minimum-norm solutions and architecture are leading explanations.
+Classical theory bounds the gap by capacity: for a hypothesis class of VC dimension $`d_{VC}`$ and $`N`$ samples, with probability $`1-\delta`$, $`R(h)\le\hat R(h)+O\!\left(\sqrt{\frac{d_{VC}\ln(N/d_{VC})+\ln(1/\delta)}{N}}\right)`$. Modern networks have $`d_{VC}\gg N`$ yet generalise: Zhang et al. (2017) showed they can fit random labels, so capacity alone does not explain generalisation. **Double descent** (Belkin et al. 2019; Nakkiran et al. 2020): beyond the interpolation threshold, test error can fall again as capacity grows (Figure 10.1, right). Implicit regularisation of SGD, minimum-norm solutions and architecture are leading explanations.
 
 ## Worked example
 
-**Ridge shrinkage.** Data $(1,2),(2,4),(3,6)$: $\sum xy=28$, $\sum x^2=14$. Unregularised $w=2$; ridge $w=\frac{28}{14+\lambda}$: $\lambda=14\Rightarrow w=1$.
-**Weight decay step.** $w=2$, $\eta=0.1$, $\lambda=0.5$, zero loss gradient: $w\leftarrow(1-0.05)\cdot2=1.9$.
-**Inverted dropout.** Keep prob $0.8$: surviving activations are multiplied by $1.25$, so their expectation is unchanged.
-**Bias–variance.** If bias²$=0.04$, variance$=0.09$, noise $\sigma^2=0.25$, expected squared error is $0.38$; a smoother model that trades variance $0.09\to0.03$ for bias² $0.04\to0.07$ lowers it to $0.35$.
+**Ridge shrinkage.** Data $`(1,2),(2,4),(3,6)`$: $`\sum xy=28`$, $`\sum x^2=14`$. Unregularised $`w=2`$; ridge $`w=\frac{28}{14+\lambda}`$: $`\lambda=14\Rightarrow w=1`$.
+**Weight decay step.** $`w=2`$, $`\eta=0.1`$, $`\lambda=0.5`$, zero loss gradient: $`w\leftarrow(1-0.05)\cdot2=1.9`$.
+**Inverted dropout.** Keep prob $`0.8`$: surviving activations are multiplied by $`1.25`$, so their expectation is unchanged.
+**Bias–variance.** If bias²$`=0.04`$, variance$`=0.09`$, noise $`\sigma^2=0.25`$, expected squared error is $`0.38`$; a smoother model that trades variance $`0.09\to0.03`$ for bias² $`0.04\to0.07`$ lowers it to $`0.35`$.
 
 ## Implementation
 
@@ -135,71 +135,91 @@ net = nn.Sequential(nn.Linear(256, 256), nn.ReLU(), nn.Dropout(0.1))
 
 ## Conceptual questions and answers
 
-<details>
-<summary><b>Q1. State the bias–variance decomposition and say what each term means.</b></summary>
+**Q1. State the bias–variance decomposition and say what each term means.**
 
-Expected squared error = bias² (systematic error of the average model) + variance (sensitivity to the training sample) + irreducible noise $\sigma^2$.
+<details>
+<summary>Show answer</summary>
+
+Expected squared error = bias² (systematic error of the average model) + variance (sensitivity to the training sample) + irreducible noise $`\sigma^2`$.
 
 </details>
 
-<details>
-<summary><b>Q2. Why does L2 regularisation shrink weights, and how is it a prior?</b></summary>
+**Q2. Why does L2 regularisation shrink weights, and how is it a prior?**
 
-Its gradient $\lambda\mathbf{w}$ pulls each weight toward 0 (weight decay). It is MAP estimation under a zero-mean Gaussian prior.
+<details>
+<summary>Show answer</summary>
+
+Its gradient $`\lambda\mathbf{w}`$ pulls each weight toward 0 (weight decay). It is MAP estimation under a zero-mean Gaussian prior.
 
 </details>
 
+**Q3. Why does L1 yield sparse solutions while L2 does not?**
+
 <details>
-<summary><b>Q3. Why does L1 yield sparse solutions while L2 does not?</b></summary>
+<summary>Show answer</summary>
 
 The L1 penalty has constant-magnitude gradient and a kink at 0, so the proximal step sets small weights exactly to 0; L2's gradient shrinks proportionally, approaching but rarely reaching 0.
 
 </details>
 
+**Q4. Why scale activations by $`1/(1-p)`$ in dropout?**
+
 <details>
-<summary><b>Q4. Why scale activations by $1/(1-p)$ in dropout?</b></summary>
+<summary>Show answer</summary>
 
 To keep the expected activation unchanged between training and inference, so no rescaling is needed at test time.
 
 </details>
 
+**Q5. Give three examples of data leakage.**
+
 <details>
-<summary><b>Q5. Give three examples of data leakage.</b></summary>
+<summary>Show answer</summary>
 
 Normalising with statistics from the full dataset; near-duplicate or same-patient samples in both train and test; features derived from the label or from the future in time-series problems.
 
 </details>
 
+**Q6. What is double descent and does it contradict the bias–variance trade-off?**
+
 <details>
-<summary><b>Q6. What is double descent and does it contradict the bias–variance trade-off?</b></summary>
+<summary>Show answer</summary>
 
 Test error rises to a peak at the interpolation threshold and then decreases again with more parameters. It refines rather than refutes the trade-off: beyond the threshold, the min-norm/implicitly regularised solution has lower variance.
 
 </details>
 
+**Q7. How does early stopping regularise?**
+
 <details>
-<summary><b>Q7. How does early stopping regularise?</b></summary>
+<summary>Show answer</summary>
 
 It limits how far optimisation moves from the (small) initialisation, equivalent for quadratics to an L2 penalty whose strength decreases with training time.
 
 </details>
 
-<details>
-<summary><b>Q8. Why does ensembling help and when does it not?</b></summary>
+**Q8. Why does ensembling help and when does it not?**
 
-It reduces variance by averaging; gains shrink as members become correlated ($\rho\to1$).
+<details>
+<summary>Show answer</summary>
+
+It reduces variance by averaging; gains shrink as members become correlated ($`\rho\to1`$).
 
 </details>
 
+**Q9. What does label smoothing do to the logits?**
+
 <details>
-<summary><b>Q9. What does label smoothing do to the logits?</b></summary>
+<summary>Show answer</summary>
 
 It caps the optimal logit gaps (the target is never exactly 1), reducing over-confidence and often improving calibration, though it can hurt distillation quality.
 
 </details>
 
+**Q10. Why can networks that fit random labels still generalise on real data?**
+
 <details>
-<summary><b>Q10. Why can networks that fit random labels still generalise on real data?</b></summary>
+<summary>Show answer</summary>
 
 Capacity is not the whole story: data structure, architecture inductive biases and the implicit bias of SGD favour simple, smooth solutions among the many interpolating ones.
 

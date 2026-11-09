@@ -8,6 +8,8 @@ An audit of the previous revision found that the 244 per-lesson pages (and the l
 ### Follow-up fix — GitHub math and link compatibility
 - GitHub's MathJax rejects some macros that KaTeX accepts. `\operatorname` (94 uses) was replaced by `\mathrm`; `\tfrac`, `\dfrac`, `\texttt`, `\textstyle`, `\lesssim`, `\varnothing` and `\boldsymbol` (now `\mathbf`; Greek symbols are no longer bold) were replaced by basic equivalents; the linter now rejects them.
 - Internal links and images are now root-relative / raw URLs so they work from any page, including the wiki root.
+- Plain dollar-delimited math was mangled by Markdown emphasis when a formula contained several underscores or backslashes (for example `u_i ... v_j`); 25 inline formulas were affected. All 1,931 inline formulas now use GitHub's code-span form and all 62 display equations use `math` fences, which are parsed before emphasis. The linter now rejects the old form.
+- Q&A: the question is now a normal paragraph and only the answer is collapsible, because Markdown and math are not processed inside a `summary` HTML block.
 
 ### Added
 - **24 fully rewritten chapters** (about 9,000 words of prose plus LaTeX, code and tables) with a fixed structure: overview, beginner intuition, core derivations (one subsection per original curriculum topic), hand-verified worked example, implementation, advanced topics, pitfalls, collapsible Q&A, and sources.

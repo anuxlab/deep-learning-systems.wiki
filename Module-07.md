@@ -35,33 +35,33 @@ flowchart LR
 
 ### Layers, neurons, weights, biases and hidden representations
 
-Layer $\ell$ has weight $W^{(\ell)}\in\mathbb{R}^{n_\ell\times n_{\ell-1}}$, bias $\mathbf{b}^{(\ell)}\in\mathbb{R}^{n_\ell}$; each row is one neuron. Parameter count of an MLP $784\to256\to10$: $784\cdot256+256+256\cdot10+10=203{,}530$. Hidden activations are learned features.
+Layer $`\ell`$ has weight $`W^{(\ell)}\in\mathbb{R}^{n_\ell\times n_{\ell-1}}`$, bias $`\mathbf{b}^{(\ell)}\in\mathbb{R}^{n_\ell}`$; each row is one neuron. Parameter count of an MLP $`784\to256\to10`$: $`784\cdot256+256+256\cdot10+10=203{,}530`$. Hidden activations are learned features.
 
 ### Forward propagation
 
-With $\mathbf{a}^{(0)}=\mathbf{x}$:
+With $`\mathbf{a}^{(0)}=\mathbf{x}`$:
 
-$$
+```math
 \mathbf{z}^{(\ell)}=W^{(\ell)}\mathbf{a}^{(\ell-1)}+\mathbf{b}^{(\ell)},\qquad \mathbf{a}^{(\ell)}=\phi^{(\ell)}\bigl(\mathbf{z}^{(\ell)}\bigr),\qquad L=\ell\bigl(\mathbf{a}^{(\Lambda)},\mathbf{y}\bigr).
-$$
+```
 
-For a batch (rows are examples): $Z^{(\ell)}=A^{(\ell-1)}W^{(\ell)\top}+\mathbf{1}\mathbf{b}^{(\ell)\top}$.
+For a batch (rows are examples): $`Z^{(\ell)}=A^{(\ell-1)}W^{(\ell)\top}+\mathbf{1}\mathbf{b}^{(\ell)\top}`$.
 
 ### Backpropagation: chain-rule derivation
 
-Define the **error signal** $\mathbf{\delta}^{(\ell)}=\partial L/\partial\mathbf{z}^{(\ell)}$. At the output, $\mathbf{\delta}^{(\Lambda)}=\nabla_{\mathbf{a}}L\odot\phi'(\mathbf{z}^{(\Lambda)})$ — for softmax+cross-entropy simply $\mathbf{p}-\mathbf{y}$, for linear+MSE $\hat{\mathbf{y}}-\mathbf{y}$. Since $\mathbf{z}^{(\ell+1)}=W^{(\ell+1)}\phi(\mathbf{z}^{(\ell)})+\mathbf{b}^{(\ell+1)}$, the chain rule gives
+Define the **error signal** $`\mathbf{\delta}^{(\ell)}=\partial L/\partial\mathbf{z}^{(\ell)}`$. At the output, $`\mathbf{\delta}^{(\Lambda)}=\nabla_{\mathbf{a}}L\odot\phi'(\mathbf{z}^{(\Lambda)})`$ — for softmax+cross-entropy simply $`\mathbf{p}-\mathbf{y}`$, for linear+MSE $`\hat{\mathbf{y}}-\mathbf{y}`$. Since $`\mathbf{z}^{(\ell+1)}=W^{(\ell+1)}\phi(\mathbf{z}^{(\ell)})+\mathbf{b}^{(\ell+1)}`$, the chain rule gives
 
-$$
+```math
 \mathbf{\delta}^{(\ell)}=\Bigl(W^{(\ell+1)\top}\mathbf{\delta}^{(\ell+1)}\Bigr)\odot\phi'\bigl(\mathbf{z}^{(\ell)}\bigr),\qquad
 \frac{\partial L}{\partial W^{(\ell)}}=\mathbf{\delta}^{(\ell)}\mathbf{a}^{(\ell-1)\top},\qquad
 \frac{\partial L}{\partial\mathbf{b}^{(\ell)}}=\mathbf{\delta}^{(\ell)}.
-$$
+```
 
-Interpretation: $W^\top\mathbf{\delta}$ routes blame backwards along the same connections; $\phi'$ gates it by how sensitive the unit was. Repeated multiplication by $W^\top$ and $\phi'$ is why gradients vanish or explode with depth (Module 09).
+Interpretation: $`W^\top\mathbf{\delta}`$ routes blame backwards along the same connections; $`\phi'`$ gates it by how sensitive the unit was. Repeated multiplication by $`W^\top`$ and $`\phi'`$ is why gradients vanish or explode with depth (Module 09).
 
 ### Gradients in batch (matrix) form
 
-For a mini-batch of size $B$ with mean loss: $\Delta^{(\ell)}=\bigl(\Delta^{(\ell+1)}W^{(\ell+1)}\bigr)\odot\phi'(Z^{(\ell)})$, $\ \partial L/\partial W^{(\ell)}=\frac1B\Delta^{(\ell)\top}A^{(\ell-1)}$, $\ \partial L/\partial\mathbf{b}^{(\ell)}=\frac1B\mathbf{1}^\top\Delta^{(\ell)}$, where $\Delta^{(\ell)}\in\mathbb{R}^{B\times n_\ell}$. Shapes: $(n_\ell\times B)(B\times n_{\ell-1})=n_\ell\times n_{\ell-1}$ ✓.
+For a mini-batch of size $`B`$ with mean loss: $`\Delta^{(\ell)}=\bigl(\Delta^{(\ell+1)}W^{(\ell+1)}\bigr)\odot\phi'(Z^{(\ell)})`$, $`\ \partial L/\partial W^{(\ell)}=\frac1B\Delta^{(\ell)\top}A^{(\ell-1)}`$, $`\ \partial L/\partial\mathbf{b}^{(\ell)}=\frac1B\mathbf{1}^\top\Delta^{(\ell)}`$, where $`\Delta^{(\ell)}\in\mathbb{R}^{B\times n_\ell}`$. Shapes: $`(n_\ell\times B)(B\times n_{\ell-1})=n_\ell\times n_{\ell-1}`$ ✓.
 
 ### XOR with hidden layers
 
@@ -73,11 +73,11 @@ A single unit cannot compute XOR (Module 04). With two or three hidden units the
 
 ### Regression and classification output layers
 
-| Task | Output activation | Loss | $\mathbf{\delta}^{(\Lambda)}$ |
+| Task | Output activation | Loss | $`\mathbf{\delta}^{(\Lambda)}`$ |
 |---|---|---|---|
-| Regression | identity | MSE | $\hat y-y$ |
-| Binary | sigmoid | BCE | $\hat p-y$ |
-| Multiclass | softmax | CE | $\mathbf{p}-\mathbf{y}$ |
+| Regression | identity | MSE | $`\hat y-y`$ |
+| Binary | sigmoid | BCE | $`\hat p-y`$ |
+| Multiclass | softmax | CE | $`\mathbf{p}-\mathbf{y}`$ |
 
 ### Training loop and gradient checking
 
@@ -85,13 +85,13 @@ Loop: shuffle → mini-batches → forward → loss → backward → optimiser s
 
 ## Worked example
 
-Network $2\to2\to1$, ReLU hidden, linear output, MSE $L=\frac12(\hat y-y)^2$. Take $\mathbf{x}=(1,2)$, $y=1$, $W^{(1)}=\begin{pmatrix}0.1&0.2\\0.3&0.4\end{pmatrix}$, $\mathbf{b}^{(1)}=\mathbf{0}$, $W^{(2)}=(0.5,\,-0.5)$, $b^{(2)}=0$.
+Network $`2\to2\to1`$, ReLU hidden, linear output, MSE $`L=\frac12(\hat y-y)^2`$. Take $`\mathbf{x}=(1,2)`$, $`y=1`$, $`W^{(1)}=\begin{pmatrix}0.1&0.2\\0.3&0.4\end{pmatrix}`$, $`\mathbf{b}^{(1)}=\mathbf{0}`$, $`W^{(2)}=(0.5,\,-0.5)`$, $`b^{(2)}=0`$.
 
-**Forward:** $\mathbf{z}^{(1)}=(0.5,1.1)$; $\mathbf{a}^{(1)}=(0.5,1.1)$ (both positive); $\hat y=0.25-0.55=-0.3$; $L=\frac12(1.3)^2=0.845$.
+**Forward:** $`\mathbf{z}^{(1)}=(0.5,1.1)`$; $`\mathbf{a}^{(1)}=(0.5,1.1)`$ (both positive); $`\hat y=0.25-0.55=-0.3`$; $`L=\frac12(1.3)^2=0.845`$.
 
-**Backward:** $\delta^{(2)}=\hat y-y=-1.3$. $\partial L/\partial W^{(2)}=\delta^{(2)}\mathbf{a}^{(1)\top}=(-0.65,-1.43)$, $\partial L/\partial b^{(2)}=-1.3$. Then $\mathbf{\delta}^{(1)}=(W^{(2)\top}\delta^{(2)})\odot\mathbb{1}[\mathbf{z}^{(1)}>0]=(-0.65,\,0.65)$, so $\partial L/\partial W^{(1)}=\mathbf{\delta}^{(1)}\mathbf{x}^\top=\begin{pmatrix}-0.65&-1.3\\0.65&1.3\end{pmatrix}$, $\partial L/\partial\mathbf{b}^{(1)}=(-0.65,0.65)$.
+**Backward:** $`\delta^{(2)}=\hat y-y=-1.3`$. $`\partial L/\partial W^{(2)}=\delta^{(2)}\mathbf{a}^{(1)\top}=(-0.65,-1.43)`$, $`\partial L/\partial b^{(2)}=-1.3`$. Then $`\mathbf{\delta}^{(1)}=(W^{(2)\top}\delta^{(2)})\odot\mathbb{1}[\mathbf{z}^{(1)}>0]=(-0.65,\,0.65)`$, so $`\partial L/\partial W^{(1)}=\mathbf{\delta}^{(1)}\mathbf{x}^\top=\begin{pmatrix}-0.65&-1.3\\0.65&1.3\end{pmatrix}`$, $`\partial L/\partial\mathbf{b}^{(1)}=(-0.65,0.65)`$.
 
-**Check:** $\hat y$ depends on $W^{(2)}_1$ with slope $a_1=0.5$, so $\partial L/\partial W^{(2)}_1=(\hat y-y)\cdot0.5=-0.65$ ✓.
+**Check:** $`\hat y`$ depends on $`W^{(2)}_1`$ with slope $`a_1=0.5`$, so $`\partial L/\partial W^{(2)}_1=(\hat y-y)\cdot0.5=-0.65`$ ✓.
 
 ## Implementation
 
@@ -117,12 +117,12 @@ class MLP:
         return gW, gb
 ```
 
-Validate with `num_grad` from Module 02: perturb one weight, compare $\frac{L(w+h)-L(w-h)}{2h}$ with `gW`. In PyTorch the same loop is `loss.backward(); optimizer.step()`.
+Validate with `num_grad` from Module 02: perturb one weight, compare $`\frac{L(w+h)-L(w-h)}{2h}`$ with `gW`. In PyTorch the same loop is `loss.backward(); optimizer.step()`.
 
 ## Advanced topics
 
 - **Computational cost:** backward ≈ 2× forward FLOPs; activation memory scales with depth × batch.
-- **Initialisation and normalisation** keep $\mathbf{\delta}$ well scaled (Module 09).
+- **Initialisation and normalisation** keep $`\mathbf{\delta}`$ well scaled (Module 09).
 - **Skip connections** add identity paths to the recursion (Module 09).
 - **Neural tangent kernel / lazy training:** in the infinite-width limit with suitable scaling, training linearises; finite networks learn features.
 - **Per-example gradients** for differential privacy and influence functions.
@@ -130,7 +130,7 @@ Validate with `num_grad` from Module 02: perturb one weight, compare $\frac{L(w+
 
 ## Pitfalls and best practices
 
-- Forgetting to apply $\phi'$ or to transpose $W$ in the recursion.
+- Forgetting to apply $`\phi'`$ or to transpose $`W`$ in the recursion.
 - Mixing mean and sum reductions between loss and gradient.
 - Initialising all weights equally (symmetry: neurons stay identical) — Module 09.
 - Not checking shapes: assert `grad.shape == param.shape`.
@@ -138,59 +138,75 @@ Validate with `num_grad` from Module 02: perturb one weight, compare $\frac{L(w+
 
 ## Conceptual questions and answers
 
-<details>
-<summary><b>Q1. Why is backprop efficient compared with differentiating each weight separately?</b></summary>
+**Q1. Why is backprop efficient compared with differentiating each weight separately?**
 
-Reverse-mode reuses $\mathbf{\delta}^{(\ell+1)}$ for every gradient in layer $\ell$ and earlier; total cost is $O(\#\text{weights})$ rather than $O(\#\text{weights}^2)$.
+<details>
+<summary>Show answer</summary>
+
+Reverse-mode reuses $`\mathbf{\delta}^{(\ell+1)}`$ for every gradient in layer $`\ell`$ and earlier; total cost is $`O(\#\text{weights})`$ rather than $`O(\#\text{weights}^2)`$.
 
 </details>
 
-<details>
-<summary><b>Q2. Derive $\mathbf{\delta}^{(\ell)}$ in terms of $\mathbf{\delta}^{(\ell+1)}$.</b></summary>
+**Q2. Derive $`\mathbf{\delta}^{(\ell)}`$ in terms of $`\mathbf{\delta}^{(\ell+1)}`$.**
 
-$\mathbf{\delta}^{(\ell)}=\bigl(\partial\mathbf{z}^{(\ell+1)}/\partial\mathbf{z}^{(\ell)}\bigr)^\top\mathbf{\delta}^{(\ell+1)}=\bigl(W^{(\ell+1)}\mathrm{diag}\phi'\bigr)^\top\mathbf{\delta}^{(\ell+1)}$, i.e. $(W^{(\ell+1)\top}\mathbf{\delta}^{(\ell+1)})\odot\phi'(\mathbf{z}^{(\ell)})$.
+<details>
+<summary>Show answer</summary>
+
+$`\mathbf{\delta}^{(\ell)}=\bigl(\partial\mathbf{z}^{(\ell+1)}/\partial\mathbf{z}^{(\ell)}\bigr)^\top\mathbf{\delta}^{(\ell+1)}=\bigl(W^{(\ell+1)}\mathrm{diag}\phi'\bigr)^\top\mathbf{\delta}^{(\ell+1)}`$, i.e. $`(W^{(\ell+1)\top}\mathbf{\delta}^{(\ell+1)})\odot\phi'(\mathbf{z}^{(\ell)})`$.
 
 </details>
 
+**Q3. Why must weights not all be initialised to the same value?**
+
 <details>
-<summary><b>Q3. Why must weights not all be initialised to the same value?</b></summary>
+<summary>Show answer</summary>
 
 Neurons in a layer would receive identical gradients and remain identical forever (symmetry), wasting capacity. Random initialisation breaks the symmetry.
 
 </details>
 
+**Q4. Why does the bias gradient sum over the batch?**
+
 <details>
-<summary><b>Q4. Why does the bias gradient sum over the batch?</b></summary>
+<summary>Show answer</summary>
 
 The same bias is broadcast to every example, so its total effect is the sum of per-example effects.
 
 </details>
 
-<details>
-<summary><b>Q5. How does a hidden layer solve XOR?</b></summary>
+**Q5. How does a hidden layer solve XOR?**
 
-It maps inputs into a feature space (e.g. $x_1+x_2$ and its thresholded version) where the classes become linearly separable for the output unit.
+<details>
+<summary>Show answer</summary>
+
+It maps inputs into a feature space (e.g. $`x_1+x_2`$ and its thresholded version) where the classes become linearly separable for the output unit.
 
 </details>
 
-<details>
-<summary><b>Q6. Why is softmax+cross-entropy preferred over softmax+MSE?</b></summary>
+**Q6. Why is softmax+cross-entropy preferred over softmax+MSE?**
 
-CE yields $\mathbf{p}-\mathbf{y}$, a non-vanishing gradient for wrong predictions, and is the likelihood under a categorical model; MSE multiplies by softmax derivatives that can vanish.
+<details>
+<summary>Show answer</summary>
+
+CE yields $`\mathbf{p}-\mathbf{y}`$, a non-vanishing gradient for wrong predictions, and is the likelihood under a categorical model; MSE multiplies by softmax derivatives that can vanish.
 
 </details>
 
-<details>
-<summary><b>Q7. What dominates the memory use of backprop?</b></summary>
+**Q7. What dominates the memory use of backprop?**
 
-Stored forward activations $\mathbf{a}^{(\ell)}$ needed for $\partial L/\partial W^{(\ell)}$ and $\phi'$; they scale with batch size and depth.
+<details>
+<summary>Show answer</summary>
+
+Stored forward activations $`\mathbf{a}^{(\ell)}`$ needed for $`\partial L/\partial W^{(\ell)}`$ and $`\phi'`$; they scale with batch size and depth.
 
 </details>
 
-<details>
-<summary><b>Q8. How would you verify your own backprop implementation?</b></summary>
+**Q8. How would you verify your own backprop implementation?**
 
-Compare with central finite differences on a tiny network in float64; expect relative error $\le 10^{-6}$.
+<details>
+<summary>Show answer</summary>
+
+Compare with central finite differences on a tiny network in float64; expect relative error $`\le 10^{-6}`$.
 
 </details>
 

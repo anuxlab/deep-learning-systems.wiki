@@ -21,7 +21,7 @@ After this module you should be able to:
 
 ## Beginner: the big picture
 
-Each node starts with a feature vector. In every layer it *asks its neighbours what they know*, combines the answers with its own state, and updates. After $K$ layers a node's representation depends on its $K$-hop neighbourhood. Crucially, relabelling the nodes must not change the answer: a GNN must be **permutation-equivariant** (node outputs permute with the nodes) or, for whole-graph outputs, **permutation-invariant**.
+Each node starts with a feature vector. In every layer it *asks its neighbours what they know*, combines the answers with its own state, and updates. After $`K`$ layers a node's representation depends on its $`K`$-hop neighbourhood. Crucially, relabelling the nodes must not change the answer: a GNN must be **permutation-equivariant** (node outputs permute with the nodes) or, for whole-graph outputs, **permutation-invariant**.
 
 ```mermaid
 flowchart LR
@@ -38,71 +38,71 @@ flowchart LR
 
 ### Graph notation and tasks
 
-$G=(V,E)$ with adjacency matrix $A\in\{0,1\}^{n\times n}$, degree matrix $D=\mathrm{diag}(A\mathbf{1})$, node features $X\in\mathbb{R}^{n\times d}$. Tasks: **node-level** (classify users), **edge-level** (link prediction, recommendation), **graph-level** (molecular property). Inductive vs transductive settings (unseen graphs vs a fixed graph).
+$`G=(V,E)`$ with adjacency matrix $`A\in\{0,1\}^{n\times n}`$, degree matrix $`D=\mathrm{diag}(A\mathbf{1})`$, node features $`X\in\mathbb{R}^{n\times d}`$. Tasks: **node-level** (classify users), **edge-level** (link prediction, recommendation), **graph-level** (molecular property). Inductive vs transductive settings (unseen graphs vs a fixed graph).
 
 ### Permutation equivariance
 
-For a permutation matrix $P$, a layer $F$ is equivariant if $F(PAP^\top,PX)=PF(A,X)$. Sum/mean/max aggregation over neighbours is order-independent, which gives this property automatically; a plain MLP on a flattened adjacency matrix would not.
+For a permutation matrix $`P`$, a layer $`F`$ is equivariant if $`F(PAP^\top,PX)=PF(A,X)`$. Sum/mean/max aggregation over neighbours is order-independent, which gives this property automatically; a plain MLP on a flattened adjacency matrix would not.
 
 ### Graph Laplacian and spectral view
 
-$L=D-A$ is PSD (Module 01) because $\mathbf{x}^\top L\mathbf{x}=\sum_{(i,j)\in E}(x_i-x_j)^2$ — it measures *non-smoothness* of a node signal. The normalised Laplacian $L_{sym}=I-D^{-1/2}AD^{-1/2}=U\Lambda U^\top$ has eigenvalues in $[0,2]$; the eigenvectors are graph Fourier modes (low eigenvalue = smooth). A spectral filter $g_\theta(L)\mathbf{x}=Ug_\theta(\Lambda)U^\top\mathbf{x}$ is expensive ($O(n^2)$, requires eigendecomposition). **ChebNet** (Defferrard et al. 2016) uses polynomials of $L$, which are $K$-localised and avoid the eigendecomposition.
+$`L=D-A`$ is PSD (Module 01) because $`\mathbf{x}^\top L\mathbf{x}=\sum_{(i,j)\in E}(x_i-x_j)^2`$ — it measures *non-smoothness* of a node signal. The normalised Laplacian $`L_{sym}=I-D^{-1/2}AD^{-1/2}=U\Lambda U^\top`$ has eigenvalues in $`[0,2]`$; the eigenvectors are graph Fourier modes (low eigenvalue = smooth). A spectral filter $`g_\theta(L)\mathbf{x}=Ug_\theta(\Lambda)U^\top\mathbf{x}`$ is expensive ($`O(n^2)`$, requires eigendecomposition). **ChebNet** (Defferrard et al. 2016) uses polynomials of $`L`$, which are $`K`$-localised and avoid the eigendecomposition.
 
 ### GCN: derivation and propagation rule
 
-Kipf & Welling (2017) take a first-order Chebyshev filter ($K=1$) with a single shared parameter, giving $\theta(I+D^{-1/2}AD^{-1/2})\mathbf{x}$. Since $I+D^{-1/2}AD^{-1/2}$ has eigenvalues in $[0,2]$ — repeated application causes exploding/vanishing — they apply the **renormalisation trick**: $\tilde A=A+I$ (self-loops), $\tilde D=\mathrm{diag}(\tilde A\mathbf{1})$,
+Kipf & Welling (2017) take a first-order Chebyshev filter ($`K=1`$) with a single shared parameter, giving $`\theta(I+D^{-1/2}AD^{-1/2})\mathbf{x}`$. Since $`I+D^{-1/2}AD^{-1/2}`$ has eigenvalues in $`[0,2]`$ — repeated application causes exploding/vanishing — they apply the **renormalisation trick**: $`\tilde A=A+I`$ (self-loops), $`\tilde D=\mathrm{diag}(\tilde A\mathbf{1})`$,
 
-$$
+```math
 H^{(\ell+1)}=\sigma\!\Bigl(\hat A\,H^{(\ell)}W^{(\ell)}\Bigr),\qquad\hat A=\tilde D^{-1/2}\tilde A\tilde D^{-1/2},\quad\text{i.e.}\quad \mathbf{h}_i'=\sigma\Bigl(\sum_{j\in\mathcal{N}(i)\cup\{i\}}\frac{1}{\sqrt{\tilde d_i\tilde d_j}}W^\top\mathbf{h}_j\Bigr).
-$$
+```
 
-Each layer is a feature transform $HW$ (as in an MLP) followed by neighbourhood smoothing $\hat A(\cdot)$. The self-loop lets a node keep its own information; symmetric normalisation stops high-degree nodes from dominating.
+Each layer is a feature transform $`HW`$ (as in an MLP) followed by neighbourhood smoothing $`\hat A(\cdot)`$. The self-loop lets a node keep its own information; symmetric normalisation stops high-degree nodes from dominating.
 
 ### Message passing neural networks
 
 General framework (Gilmer et al. 2017):
 
-$$
+```math
 \mathbf{m}_i^{(\ell)}=\mathrm{AGG}_{j\in\mathcal{N}(i)}\ \phi^{(\ell)}\bigl(\mathbf{h}_i^{(\ell)},\mathbf{h}_j^{(\ell)},\mathbf{e}_{ij}\bigr),\qquad\mathbf{h}_i^{(\ell+1)}=\psi^{(\ell)}\bigl(\mathbf{h}_i^{(\ell)},\mathbf{m}_i^{(\ell)}\bigr).
-$$
+```
 
 ### GraphSAGE and neighbourhood sampling
 
-GraphSAGE (Hamilton et al. 2017) learns an *inductive* aggregator: $\mathbf{h}_i'=\sigma\bigl(W\,[\mathbf{h}_i\,\Vert\,\mathrm{AGG}_{j\in\mathcal{S}(i)}\mathbf{h}_j]\bigr)$ with mean/LSTM/pooling aggregators over a **sampled** fixed-size neighbour set $\mathcal{S}(i)$, bounding memory for large graphs (mini-batching without loading the whole graph).
+GraphSAGE (Hamilton et al. 2017) learns an *inductive* aggregator: $`\mathbf{h}_i'=\sigma\bigl(W\,[\mathbf{h}_i\,\Vert\,\mathrm{AGG}_{j\in\mathcal{S}(i)}\mathbf{h}_j]\bigr)`$ with mean/LSTM/pooling aggregators over a **sampled** fixed-size neighbour set $`\mathcal{S}(i)`$, bounding memory for large graphs (mini-batching without loading the whole graph).
 
 ### Graph attention networks
 
 GAT (Veličković et al. 2018) learns neighbour weights:
 
-$$
+```math
 e_{ij}=\mathrm{LeakyReLU}\bigl(\mathbf{a}^\top[W\mathbf{h}_i\Vert W\mathbf{h}_j]\bigr),\quad\alpha_{ij}=\frac{\exp e_{ij}}{\sum_{k\in\mathcal{N}(i)}\exp e_{ik}},\quad\mathbf{h}_i'=\sigma\Bigl(\sum_{j\in\mathcal{N}(i)}\alpha_{ij}W\mathbf{h}_j\Bigr),
-$$
+```
 
 with multiple heads concatenated/averaged. It is self-attention (Module 14) *masked by the graph*; a Transformer is a GNN on a complete graph.
 
 ### Expressivity: GIN and the Weisfeiler–Lehman test
 
-Message-passing GNNs can distinguish graphs no better than the **1-WL colour-refinement test**. **GIN** (Xu et al. 2019) attains this bound with an injective sum aggregator: $\mathbf{h}_i'=\mathrm{MLP}\bigl((1+\epsilon)\mathbf{h}_i+\sum_{j\in\mathcal{N}(i)}\mathbf{h}_j\bigr)$. Mean/max aggregators lose multiset information (e.g. cannot count neighbours). Higher-order GNNs, positional/structural encodings (Laplacian eigenvectors), and graph Transformers go beyond 1-WL.
+Message-passing GNNs can distinguish graphs no better than the **1-WL colour-refinement test**. **GIN** (Xu et al. 2019) attains this bound with an injective sum aggregator: $`\mathbf{h}_i'=\mathrm{MLP}\bigl((1+\epsilon)\mathbf{h}_i+\sum_{j\in\mathcal{N}(i)}\mathbf{h}_j\bigr)`$. Mean/max aggregators lose multiset information (e.g. cannot count neighbours). Higher-order GNNs, positional/structural encodings (Laplacian eigenvectors), and graph Transformers go beyond 1-WL.
 
 ### Over-smoothing and over-squashing
 
-Repeated $\hat A^K\mathbf{x}$ converges toward the leading eigenspace of $\hat A$ (eigenvalue 1, vector $\propto\tilde D^{1/2}\mathbf{1}$ on a connected graph), so node features become indistinguishable (Li et al. 2018). Remedies: residual/skip connections, normalisation, dropping edges (DropEdge), shallow models with wide neighbourhoods. **Over-squashing**: information from exponentially many distant nodes must pass through fixed-size vectors along bottlenecks.
+Repeated $`\hat A^K\mathbf{x}`$ converges toward the leading eigenspace of $`\hat A`$ (eigenvalue 1, vector $`\propto\tilde D^{1/2}\mathbf{1}`$ on a connected graph), so node features become indistinguishable (Li et al. 2018). Remedies: residual/skip connections, normalisation, dropping edges (DropEdge), shallow models with wide neighbourhoods. **Over-squashing**: information from exponentially many distant nodes must pass through fixed-size vectors along bottlenecks.
 
 ![Node features before and after repeated GCN propagation (over-smoothing)](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m21_oversmoothing.png)
 
-*Figure 21.1 — Random features on a 30-node ring with one chord, propagated by $\hat A$ (no weights/nonlinearity). Left: features flatten with more layers. Right: their spread (standard deviation) decays geometrically — over-smoothing. Original figure (`figures/make_figs_2.py`).*
+*Figure 21.1 — Random features on a 30-node ring with one chord, propagated by $`\hat A`$ (no weights/nonlinearity). Left: features flatten with more layers. Right: their spread (standard deviation) decays geometrically — over-smoothing. Original figure (`figures/make_figs_2.py`).*
 
 ### Pooling, readout and tasks
 
-For graph-level prediction, **readout** $\mathbf{h}_G=\mathrm{READOUT}(\{\mathbf{h}_i\})$ must be permutation-invariant: sum, mean, max, attention (Set2Set), or hierarchical pooling (DiffPool, top-$k$). Link prediction scores node pairs, e.g. $\sigma(\mathbf{h}_i^\top\mathbf{h}_j)$. Applications: molecules and drug discovery, recommender systems, traffic and physics simulation, knowledge graphs (relational GCNs).
+For graph-level prediction, **readout** $`\mathbf{h}_G=\mathrm{READOUT}(\{\mathbf{h}_i\})`$ must be permutation-invariant: sum, mean, max, attention (Set2Set), or hierarchical pooling (DiffPool, top-$`k`$). Link prediction scores node pairs, e.g. $`\sigma(\mathbf{h}_i^\top\mathbf{h}_j)`$. Applications: molecules and drug discovery, recommender systems, traffic and physics simulation, knowledge graphs (relational GCNs).
 
 ## Worked example
 
-Path graph 1–2–3, $A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$. With self-loops the degrees are $\tilde d=(2,3,2)$, so $\hat A_{11}=\frac12$, $\hat A_{12}=1/\sqrt6=0.408$, $\hat A_{22}=\frac13$, $\hat A_{13}=0$. For scalar features $\mathbf{x}=(1,2,3)$ (take $W=1$):
+Path graph 1–2–3, $`A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}`$. With self-loops the degrees are $`\tilde d=(2,3,2)`$, so $`\hat A_{11}=\frac12`$, $`\hat A_{12}=1/\sqrt6=0.408`$, $`\hat A_{22}=\frac13`$, $`\hat A_{13}=0`$. For scalar features $`\mathbf{x}=(1,2,3)`$ (take $`W=1`$):
 
-$(\hat A\mathbf{x})_1=0.5\cdot1+0.408\cdot2=1.316$, $(\hat A\mathbf{x})_2=0.408\cdot1+0.333\cdot2+0.408\cdot3=2.300$, $(\hat A\mathbf{x})_3=0.408\cdot2+0.5\cdot3=2.316$.
+$`(\hat A\mathbf{x})_1=0.5\cdot1+0.408\cdot2=1.316`$, $`(\hat A\mathbf{x})_2=0.408\cdot1+0.333\cdot2+0.408\cdot3=2.300`$, $`(\hat A\mathbf{x})_3=0.408\cdot2+0.5\cdot3=2.316`$.
 
-Features $(1,2,3)\to(1.32,2.30,2.32)$: the spread has already shrunk — one step of smoothing.
+Features $`(1,2,3)\to(1.32,2.30,2.32)`$: the spread has already shrunk — one step of smoothing.
 
 ## Implementation
 
@@ -144,59 +144,75 @@ h = conv2(conv1(x, edge_index).relu(), edge_index)        # node classification
 
 ## Conceptual questions and answers
 
+**Q1. Why must GNN layers be permutation-equivariant?**
+
 <details>
-<summary><b>Q1. Why must GNN layers be permutation-equivariant?</b></summary>
+<summary>Show answer</summary>
 
 Node ordering is arbitrary; relabelling nodes must only relabel the outputs. Order-independent aggregation guarantees this.
 
 </details>
 
-<details>
-<summary><b>Q2. Why add self-loops and normalise in GCN?</b></summary>
+**Q2. Why add self-loops and normalise in GCN?**
 
-Self-loops include a node's own features in its update and stabilise the spectrum ($\hat A$'s eigenvalues lie in $(-1,1]$); symmetric normalisation prevents high-degree nodes from dominating sums.
+<details>
+<summary>Show answer</summary>
+
+Self-loops include a node's own features in its update and stabilise the spectrum ($`\hat A`$'s eigenvalues lie in $`(-1,1]`$); symmetric normalisation prevents high-degree nodes from dominating sums.
 
 </details>
 
+**Q3. What is the relation between GAT and a Transformer?**
+
 <details>
-<summary><b>Q3. What is the relation between GAT and a Transformer?</b></summary>
+<summary>Show answer</summary>
 
 GAT is multi-head attention restricted to graph neighbours; a Transformer applies it over a complete graph of tokens.
 
 </details>
 
+**Q4. Explain over-smoothing.**
+
 <details>
-<summary><b>Q4. Explain over-smoothing.</b></summary>
+<summary>Show answer</summary>
 
 Repeated neighbourhood averaging acts like low-pass filtering; with many layers all nodes of a connected component converge to nearly identical features, destroying discriminative information.
 
 </details>
 
+**Q5. What does 1-WL expressivity mean?**
+
 <details>
-<summary><b>Q5. What does 1-WL expressivity mean?</b></summary>
+<summary>Show answer</summary>
 
 Standard message-passing GNNs cannot distinguish graphs that colour refinement cannot, e.g. some regular graphs; GIN with sum aggregation achieves exactly this bound.
 
 </details>
 
+**Q6. Why does GraphSAGE sample neighbours?**
+
 <details>
-<summary><b>Q6. Why does GraphSAGE sample neighbours?</b></summary>
+<summary>Show answer</summary>
 
 Neighbourhood size grows exponentially with depth; sampling a fixed number bounds memory/compute per node, enabling mini-batch training and inductive generalisation.
 
 </details>
 
+**Q7. What property must a graph readout satisfy?**
+
 <details>
-<summary><b>Q7. What property must a graph readout satisfy?</b></summary>
+<summary>Show answer</summary>
 
 Permutation invariance: sum, mean, max or attention-pooling of node embeddings.
 
 </details>
 
-<details>
-<summary><b>Q8. What does the Laplacian quadratic form $\mathbf{x}^\top L\mathbf{x}$ measure?</b></summary>
+**Q8. What does the Laplacian quadratic form $`\mathbf{x}^\top L\mathbf{x}`$ measure?**
 
-$\sum_{(i,j)\in E}(x_i-x_j)^2$: total variation of the signal across edges — small for smooth signals.
+<details>
+<summary>Show answer</summary>
+
+$`\sum_{(i,j)\in E}(x_i-x_j)^2`$: total variation of the signal across edges — small for smooth signals.
 
 </details>
 

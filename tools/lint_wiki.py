@@ -31,7 +31,16 @@ for name, f in pages.items():
     anchors[name] = s
 
 for name, f in pages.items():
-    raw = open(f, encoding="utf8").read(); body = strip_code(raw)
+    raw = open(f, encoding="utf8").read()
+    # --- GitHub-robust syntax: math must be written $`...`$ (inline) or in ```math fences (display)
+    plain = strip_code(raw)
+    for m in re.finditer(r"(?<!\$)\$([^$\n]+)\$(?!\$)", re.sub(r"\$\$.*?\$\$", "", plain, flags=re.S)):
+        if re.search(r"[_*\\]", m.group(1)): errors.append(f"{name}: plain $...$ with _ * or \\ can be mangled by Markdown; use $`...`$ -> {m.group(0)[:50]}")
+    if "$$" in plain: errors.append(f"{name}: bare $$ block; use a ```math fence")
+    # normalise the robust syntax back to plain $ form so the remaining checks can run
+    raw = re.sub(r"```math\n(.*?)\n```", lambda m: "$$\n" + m.group(1) + "\n$$", raw, flags=re.S)
+    raw = re.sub(r"\$`([^`\n]+)`\$", lambda m: "$" + m.group(1) + "$", raw)
+    body = strip_code(raw)
     # ---- links
     for m in re.finditer(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)\)", body):
         u = m.group(1)

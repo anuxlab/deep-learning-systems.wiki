@@ -45,11 +45,11 @@ flowchart LR
 
 From true/false positives and negatives (TP, FP, FN, TN):
 
-$$
+```math
 \text{accuracy}=\frac{TP+TN}{N},\ \ \text{precision}=\frac{TP}{TP+FP},\ \ \text{recall (TPR)}=\frac{TP}{TP+FN},\ \ \text{FPR}=\frac{FP}{FP+TN},\ \ F_1=\frac{2PR}{P+R}.
-$$
+```
 
-$F_1$ is the harmonic mean of precision and recall (it punishes imbalance between them); $F_\beta$ weights recall $\beta$ times as much. Multiclass: **macro** (average per-class metrics, equal class weight), **micro** (pool counts), **weighted**. Regression: MAE, RMSE, $R^2$, quantile loss; ranking: NDCG, MAP; generation: BLEU/ROUGE, learned metrics and human evaluation.
+$`F_1`$ is the harmonic mean of precision and recall (it punishes imbalance between them); $`F_\beta`$ weights recall $`\beta`$ times as much. Multiclass: **macro** (average per-class metrics, equal class weight), **micro** (pool counts), **weighted**. Regression: MAE, RMSE, $`R^2`$, quantile loss; ranking: NDCG, MAP; generation: BLEU/ROUGE, learned metrics and human evaluation.
 
 ### ROC, PR curves and imbalance
 
@@ -65,38 +65,38 @@ Always report a trivial baseline (majority class, last-value forecast, simple li
 
 ### Calibration
 
-A model is **calibrated** if among predictions with confidence $p$, the fraction correct is $p$. Partition into $M$ confidence bins $B_m$:
+A model is **calibrated** if among predictions with confidence $`p`$, the fraction correct is $`p`$. Partition into $`M`$ confidence bins $`B_m`$:
 
-$$
+```math
 \mathrm{ECE}=\sum_{m=1}^{M}\frac{\lvert B_m\rvert}{n}\,\bigl\lvert\mathrm{acc}(B_m)-\mathrm{conf}(B_m)\bigr\rvert .
-$$
+```
 
-Modern deep nets are typically over-confident (Guo et al. 2017). **Temperature scaling** fits one scalar $T>0$ on validation data by minimising NLL of $\mathrm{softmax}(\mathbf{z}/T)$ — it does not change the argmax (accuracy) but fixes confidence. Other measures: Brier score $\frac1n\sum(p-y)^2$ (a proper scoring rule), reliability diagrams, conformal prediction for coverage guarantees.
+Modern deep nets are typically over-confident (Guo et al. 2017). **Temperature scaling** fits one scalar $`T>0`$ on validation data by minimising NLL of $`\mathrm{softmax}(\mathbf{z}/T)`$ — it does not change the argmax (accuracy) but fixes confidence. Other measures: Brier score $`\frac1n\sum(p-y)^2`$ (a proper scoring rule), reliability diagrams, conformal prediction for coverage guarantees.
 
 ### Interpretability and attribution
 
-- **Saliency:** $\lvert\partial F/\partial x_i\rvert$ (Simonyan et al. 2014) — noisy.
-- **Integrated Gradients** (Sundararajan et al. 2017): attribute to feature $i$ the path integral from a baseline $x'$:
+- **Saliency:** $`\lvert\partial F/\partial x_i\rvert`$ (Simonyan et al. 2014) — noisy.
+- **Integrated Gradients** (Sundararajan et al. 2017): attribute to feature $`i`$ the path integral from a baseline $`x'`$:
 
-$$
+```math
 \mathrm{IG}_i(x)=(x_i-x_i')\int_0^1\frac{\partial F\bigl(x'+\alpha(x-x')\bigr)}{\partial x_i}\,d\alpha,\qquad\sum_i\mathrm{IG}_i=F(x)-F(x')\ \ (\text{completeness}).
-$$
+```
 
-- **Grad-CAM** (Selvaraju et al. 2017): weight a conv layer's feature maps by the spatially averaged gradients of the class score: $L=\mathrm{ReLU}\bigl(\sum_k\alpha_kA^k\bigr)$, $\alpha_k=\frac1Z\sum_{ij}\partial y^c/\partial A^k_{ij}$.
-- **SHAP** (Lundberg & Lee 2017): Shapley values $\phi_i=\sum_{S\subseteq F\setminus\{i\}}\frac{\lvert S\rvert!(\lvert F\rvert-\lvert S\rvert-1)!}{\lvert F\rvert!}\bigl[f(S\cup\{i\})-f(S)\bigr]$.
+- **Grad-CAM** (Selvaraju et al. 2017): weight a conv layer's feature maps by the spatially averaged gradients of the class score: $`L=\mathrm{ReLU}\bigl(\sum_k\alpha_kA^k\bigr)`$, $`\alpha_k=\frac1Z\sum_{ij}\partial y^c/\partial A^k_{ij}`$.
+- **SHAP** (Lundberg & Lee 2017): Shapley values $`\phi_i=\sum_{S\subseteq F\setminus\{i\}}\frac{\lvert S\rvert!(\lvert F\rvert-\lvert S\rvert-1)!}{\lvert F\rvert!}\bigl[f(S\cup\{i\})-f(S)\bigr]`$.
 - **Caveat:** attribution maps can look plausible while being independent of the model (Adebayo et al. 2018 "sanity checks"); validate with randomisation tests and faithfulness metrics. Prefer interpretability claims backed by interventions.
 
 ### Adversarial robustness and distribution shift
 
-**Adversarial examples** are tiny perturbations that flip predictions (Szegedy et al. 2014). **FGSM** (Goodfellow et al. 2015): $\mathbf{x}'=\mathbf{x}+\epsilon\mathrm{sign}(\nabla_{\mathbf{x}}L(\theta,\mathbf{x},y))$ — a one-step maximisation of the linearised loss under an $\ell_\infty$ budget; **PGD** iterates with projection. **Adversarial training** solves $\min_\theta\mathbb{E}\bigl[\max_{\lVert\delta\rVert\le\epsilon}L(\theta,x+\delta,y)\bigr]$ (Madry et al. 2018): the strongest empirical defence, at higher cost and some clean-accuracy loss. **Distribution shift:** covariate, label and concept shift (Module 22); evaluate on corrupted (ImageNet-C), natural-shift and OOD sets; **OOD detection** baselines use maximum softmax probability (Hendrycks & Gimpel 2017) or energy scores. Monitor input and prediction drift in production.
+**Adversarial examples** are tiny perturbations that flip predictions (Szegedy et al. 2014). **FGSM** (Goodfellow et al. 2015): $`\mathbf{x}'=\mathbf{x}+\epsilon\mathrm{sign}(\nabla_{\mathbf{x}}L(\theta,\mathbf{x},y))`$ — a one-step maximisation of the linearised loss under an $`\ell_\infty`$ budget; **PGD** iterates with projection. **Adversarial training** solves $`\min_\theta\mathbb{E}\bigl[\max_{\lVert\delta\rVert\le\epsilon}L(\theta,x+\delta,y)\bigr]`$ (Madry et al. 2018): the strongest empirical defence, at higher cost and some clean-accuracy loss. **Distribution shift:** covariate, label and concept shift (Module 22); evaluate on corrupted (ImageNet-C), natural-shift and OOD sets; **OOD detection** baselines use maximum softmax probability (Hendrycks & Gimpel 2017) or energy scores. Monitor input and prediction drift in production.
 
 ### Efficiency: precision, memory and compression
 
-- **Mixed precision:** compute in fp16/bf16 with fp32 master weights; fp16 needs **loss scaling** (multiply loss by $S$ so small gradients do not underflow), bf16 has fp32's exponent range and usually does not (Micikevicius et al. 2018).
-- **Activation checkpointing:** store a subset of activations and recompute the rest (Module 02): memory $O(\sqrt L)$ for $L$ layers at the cost of one extra forward pass (Chen et al. 2016).
-- **Quantisation:** map floats to integers, $q=\mathrm{clip}\bigl(\mathrm{round}(x/s)+z\bigr)$, $\hat x=s(q-z)$; int8/int4 weights shrink memory 4–8× and speed inference; post-training quantisation vs quantisation-aware training (Jacob et al. 2018).
+- **Mixed precision:** compute in fp16/bf16 with fp32 master weights; fp16 needs **loss scaling** (multiply loss by $`S`$ so small gradients do not underflow), bf16 has fp32's exponent range and usually does not (Micikevicius et al. 2018).
+- **Activation checkpointing:** store a subset of activations and recompute the rest (Module 02): memory $`O(\sqrt L)`$ for $`L`$ layers at the cost of one extra forward pass (Chen et al. 2016).
+- **Quantisation:** map floats to integers, $`q=\mathrm{clip}\bigl(\mathrm{round}(x/s)+z\bigr)`$, $`\hat x=s(q-z)`$; int8/int4 weights shrink memory 4–8× and speed inference; post-training quantisation vs quantisation-aware training (Jacob et al. 2018).
 - **Pruning:** remove low-magnitude weights/structures; the **lottery ticket hypothesis** (Frankle & Carbin 2019) finds sparse trainable sub-networks.
-- **Knowledge distillation** (Hinton et al. 2015): train a small *student* on the teacher's temperature-softened outputs: $L=(1-\alpha)\,\mathrm{CE}(y,\mathbf{p}_s)+\alpha\,T^2\,D_{KL}\bigl(\mathbf{p}_t^{(T)}\Vert\mathbf{p}_s^{(T)}\bigr)$; the $T^2$ factor keeps gradient magnitudes comparable.
+- **Knowledge distillation** (Hinton et al. 2015): train a small *student* on the teacher's temperature-softened outputs: $`L=(1-\alpha)\,\mathrm{CE}(y,\mathbf{p}_s)+\alpha\,T^2\,D_{KL}\bigl(\mathbf{p}_t^{(T)}\Vert\mathbf{p}_s^{(T)}\bigr)`$; the $`T^2`$ factor keeps gradient magnitudes comparable.
 - Measure **latency, throughput, memory, energy** on target hardware, not just FLOPs.
 
 ### Reproducibility and experiment management
@@ -105,18 +105,18 @@ Record code version, data version/hash, config, seeds, library/CUDA versions, ha
 
 ### Ethics, fairness, privacy and documentation
 
-**Group fairness** criteria: demographic parity $P(\hat y=1\mid A=a)$ equal across groups; equalised odds (equal TPR and FPR); calibration within groups — in general not simultaneously satisfiable when base rates differ (Kleinberg et al. 2017; Chouldechova 2017), so the choice is a value judgement made with stakeholders. **Privacy:** models can memorise training data; **differential privacy** via DP-SGD clips each per-example gradient to norm $C$ and adds Gaussian noise $\mathcal{N}(0,\sigma^2C^2I)$ to the sum (Abadi et al. 2016). **Documentation:** *Model Cards* (Mitchell et al. 2019) and *Datasheets for Datasets* (Gebru et al. 2021) state intended use, data provenance, metrics by subgroup, limitations. Consider consent and licensing of data, environmental cost, dual use and misuse (deepfakes, surveillance), human oversight and recourse.
+**Group fairness** criteria: demographic parity $`P(\hat y=1\mid A=a)`$ equal across groups; equalised odds (equal TPR and FPR); calibration within groups — in general not simultaneously satisfiable when base rates differ (Kleinberg et al. 2017; Chouldechova 2017), so the choice is a value judgement made with stakeholders. **Privacy:** models can memorise training data; **differential privacy** via DP-SGD clips each per-example gradient to norm $`C`$ and adds Gaussian noise $`\mathcal{N}(0,\sigma^2C^2I)`$ to the sum (Abadi et al. 2016). **Documentation:** *Model Cards* (Mitchell et al. 2019) and *Datasheets for Datasets* (Gebru et al. 2021) state intended use, data provenance, metrics by subgroup, limitations. Consider consent and licensing of data, environmental cost, dual use and misuse (deepfakes, surveillance), human oversight and recourse.
 
 ## Worked example
 
-**Confusion matrix:** TP=80, FP=20, FN=40, TN=860 ($N=1000$, prevalence 12%).
-Accuracy $=0.94$ (but majority-class baseline $=0.88$); precision $=0.80$; recall $=0.667$; $F_1=0.727$; FPR $=20/880=0.023$.
+**Confusion matrix:** TP=80, FP=20, FN=40, TN=860 ($`N=1000`$, prevalence 12%).
+Accuracy $`=0.94`$ (but majority-class baseline $`=0.88`$); precision $`=0.80`$; recall $`=0.667`$; $`F_1=0.727`$; FPR $`=20/880=0.023`$.
 
-**ECE (two bins, 5 examples each):** bin A: mean confidence $0.9$, accuracy $0.8$ ⇒ gap $0.1$; bin B: confidence $0.6$, accuracy $0.4$ ⇒ gap $0.2$. $\mathrm{ECE}=0.5(0.1)+0.5(0.2)=0.15$ — over-confident.
+**ECE (two bins, 5 examples each):** bin A: mean confidence $`0.9`$, accuracy $`0.8`$ ⇒ gap $`0.1`$; bin B: confidence $`0.6`$, accuracy $`0.4`$ ⇒ gap $`0.2`$. $`\mathrm{ECE}=0.5(0.1)+0.5(0.2)=0.15`$ — over-confident.
 
-**Quantisation:** $s=1/127$; $x=0.3\to q=\mathrm{round}(38.1)=38\to\hat x=38/127=0.2992$, error $8\times10^{-4}$.
+**Quantisation:** $`s=1/127`$; $`x=0.3\to q=\mathrm{round}(38.1)=38\to\hat x=38/127=0.2992`$, error $`8\times10^{-4}`$.
 
-**FGSM:** for $\mathbf{w}=(0.5,-1)$ in a linear scorer $f=\mathbf{w}^\top\mathbf{x}$, the loss-increasing perturbation direction is $-\mathrm{sign}(\mathbf{w})\cdot y$ per coordinate; with $\epsilon=0.1$ every coordinate moves by $0.1$ and the score changes by $\epsilon\lVert\mathbf{w}\rVert_1=0.15$ — in $d$ dimensions the change grows with $d$, which is why high-dimensional inputs are fragile.
+**FGSM:** for $`\mathbf{w}=(0.5,-1)`$ in a linear scorer $`f=\mathbf{w}^\top\mathbf{x}`$, the loss-increasing perturbation direction is $`-\mathrm{sign}(\mathbf{w})\cdot y`$ per coordinate; with $`\epsilon=0.1`$ every coordinate moves by $`0.1`$ and the score changes by $`\epsilon\lVert\mathbf{w}\rVert_1=0.15`$ — in $`d`$ dimensions the change grows with $`d`$, which is why high-dimensional inputs are fragile.
 
 ## Implementation
 
@@ -175,71 +175,91 @@ def distill_loss(zs, zt, y, T=4.0, alpha=0.7):
 
 ## Conceptual questions and answers
 
+**Q1. Why is accuracy misleading for imbalanced data, and what should you report?**
+
 <details>
-<summary><b>Q1. Why is accuracy misleading for imbalanced data, and what should you report?</b></summary>
+<summary>Show answer</summary>
 
 A majority-class predictor scores high accuracy while being useless. Report precision, recall/F1, PR curves/AP, confusion matrices and costs, compared with a prevalence baseline.
 
 </details>
 
+**Q2. ROC vs precision–recall curves?**
+
 <details>
-<summary><b>Q2. ROC vs precision–recall curves?</b></summary>
+<summary>Show answer</summary>
 
 ROC (TPR vs FPR) is insensitive to class prevalence and may look good when negatives dominate; PR curves reflect the false-positive burden relative to true positives and are preferred under heavy imbalance.
 
 </details>
 
-<details>
-<summary><b>Q3. What is calibration and how does temperature scaling fix over-confidence?</b></summary>
+**Q3. What is calibration and how does temperature scaling fix over-confidence?**
 
-Calibration means confidence equals empirical accuracy. Temperature scaling divides logits by a scalar $T>1$ fitted on validation NLL, softening probabilities without changing predicted classes.
+<details>
+<summary>Show answer</summary>
+
+Calibration means confidence equals empirical accuracy. Temperature scaling divides logits by a scalar $`T>1`$ fitted on validation NLL, softening probabilities without changing predicted classes.
 
 </details>
 
-<details>
-<summary><b>Q4. State the completeness axiom of Integrated Gradients.</b></summary>
+**Q4. State the completeness axiom of Integrated Gradients.**
 
-Attributions sum to $F(x)-F(x')$, the difference in model output between the input and the baseline.
+<details>
+<summary>Show answer</summary>
+
+Attributions sum to $`F(x)-F(x')`$, the difference in model output between the input and the baseline.
 
 </details>
 
+**Q5. Why might a saliency map be misleading?**
+
 <details>
-<summary><b>Q5. Why might a saliency map be misleading?</b></summary>
+<summary>Show answer</summary>
 
 It can be insensitive to the model's parameters and merely reflect image edges (Adebayo et al. 2018); gradients also saturate. Validate with randomisation tests and interventions.
 
 </details>
 
-<details>
-<summary><b>Q6. Explain FGSM and why high-dimensional inputs are vulnerable.</b></summary>
+**Q6. Explain FGSM and why high-dimensional inputs are vulnerable.**
 
-FGSM steps by $\epsilon\mathrm{sign}(\nabla_xL)$. Per-coordinate changes are tiny, but their effects add across $d$ dimensions ($\epsilon\lVert\nabla\rVert_1$), changing the logit substantially.
+<details>
+<summary>Show answer</summary>
+
+FGSM steps by $`\epsilon\mathrm{sign}(\nabla_xL)`$. Per-coordinate changes are tiny, but their effects add across $`d`$ dimensions ($`\epsilon\lVert\nabla\rVert_1`$), changing the logit substantially.
 
 </details>
 
-<details>
-<summary><b>Q7. Why does distillation use temperature and a $T^2$ factor?</b></summary>
+**Q7. Why does distillation use temperature and a $`T^2`$ factor?**
 
-Higher $T$ softens the teacher's probabilities, revealing relative similarities between wrong classes ("dark knowledge"); gradients scale as $1/T^2$, so multiplying by $T^2$ keeps the loss balanced.
+<details>
+<summary>Show answer</summary>
+
+Higher $`T`$ softens the teacher's probabilities, revealing relative similarities between wrong classes ("dark knowledge"); gradients scale as $`1/T^2`$, so multiplying by $`T^2`$ keeps the loss balanced.
 
 </details>
 
+**Q8. Why do fp16 training runs need loss scaling but bf16 usually do not?**
+
 <details>
-<summary><b>Q8. Why do fp16 training runs need loss scaling but bf16 usually do not?</b></summary>
+<summary>Show answer</summary>
 
 fp16 has a narrow exponent range, so small gradients underflow; bf16 has the same exponent range as fp32 (with fewer mantissa bits).
 
 </details>
 
+**Q9. Why can't all fairness criteria be satisfied at once?**
+
 <details>
-<summary><b>Q9. Why can't all fairness criteria be satisfied at once?</b></summary>
+<summary>Show answer</summary>
 
 With different base rates across groups, calibration and equal error rates are mathematically incompatible (except for perfect prediction), so one must choose criteria according to context and values.
 
 </details>
 
+**Q10. What is in a model card?**
+
 <details>
-<summary><b>Q10. What is in a model card?</b></summary>
+<summary>Show answer</summary>
 
 Intended use and out-of-scope uses, training/evaluation data, metrics (including by subgroup), limitations, ethical considerations and versioning.
 

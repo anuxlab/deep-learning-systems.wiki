@@ -14,10 +14,10 @@ Use the same H2 headings in every chapter so sidebar anchors keep working:
 
 ## Mathematics (GitHub-flavoured LaTeX)
 
-- Inline `$...$` with **no space** after the opening or before the closing `$`; display math in `$$ ... $$` blocks on their own lines.
+- **Syntax.** Write inline math as dollar, backtick, formula, backtick, dollar, and display math inside a fenced code block whose language is `math`. GitHub parses these as code *before* Markdown emphasis, so underscores, asterisks and backslashes in formulas cannot be misread (plain dollar-delimited math broke on formulas such as `u_i ... v_j`). No space padding inside the delimiters.
 - Use `\lVert x\rVert` and `\lvert x\rvert` (not `|x|`) so tables do not break; use `\mid` for conditioning.
 - **GitHub restricts which LaTeX macros it renders.** `\operatorname` is rejected ("The following macros are not allowed"): write `\mathrm{softmax}` instead. Also avoid `\newcommand`, `\def`, `\require`, `\href`, `\class`, `\style`, `\tfrac`, `\dfrac`, `\texttt`, `\boldsymbol` and `\bm` (use `\mathbf{...}`). The linter enforces this list.
-- Use `aligned` inside `$$` (not `align`). No Unicode maths symbols outside `$...$`. Keep equations out of code spans.
+- Use `aligned` inside display math (not `align`). No Unicode maths symbols outside math. Do not put equations in ordinary code spans.
 - Define symbols and tensor shapes next to the equation; follow the [notation cheat sheet](/anuxlab/deep-learning-systems/wiki/Mathematical-Foundations).
 
 ## Diagrams and figures

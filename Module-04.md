@@ -36,47 +36,47 @@ flowchart LR
 
 ### Biological neuron and excitatory/inhibitory inputs
 
-Excitatory synapses push the neuron toward firing, inhibitory ones away. In artificial units this is the sign of a weight: $w_i>0$ excitatory, $w_i<0$ inhibitory.
+Excitatory synapses push the neuron toward firing, inhibitory ones away. In artificial units this is the sign of a weight: $`w_i>0`$ excitatory, $`w_i<0`$ inhibitory.
 
 ### McCulloch–Pitts threshold neuron
 
-The 1943 model takes binary inputs $x_i\in\{0,1\}$ and fires when the excitatory count reaches a threshold $\theta$, unless any inhibitory input is active (absolute veto):
+The 1943 model takes binary inputs $`x_i\in\{0,1\}`$ and fires when the excitatory count reaches a threshold $`\theta`$, unless any inhibitory input is active (absolute veto):
 
-$$
+```math
 y=\mathbf{1}\!\left[\sum_ix_i\ge\theta\right]\ \text{(and no inhibitory input active).}
-$$
+```
 
 ### Boolean functions
 
-With weights $w_i=1$ and bias $b=-\theta$:
+With weights $`w_i=1`$ and bias $`b=-\theta`$:
 
-| Function | Weights, bias (fires if $\mathbf{w}^\top\mathbf{x}+b\ge0$) |
+| Function | Weights, bias (fires if $`\mathbf{w}^\top\mathbf{x}+b\ge0`$) |
 |---|---|
-| AND | $w=(1,1)$, $b=-2$ |
-| OR | $w=(1,1)$, $b=-1$ |
-| NOT | $w=-1$, $b=0$ |
-| NAND | $w=(-1,-1)$, $b=1$ |
-| NOR | $w=(-1,-1)$, $b=0$ |
+| AND | $`w=(1,1)`$, $`b=-2`$ |
+| OR | $`w=(1,1)`$, $`b=-1`$ |
+| NOT | $`w=-1`$, $`b=0`$ |
+| NAND | $`w=(-1,-1)`$, $`b=1`$ |
+| NOR | $`w=(-1,-1)`$, $`b=0`$ |
 
 NAND alone is functionally complete, so networks of threshold units can compute any Boolean function — but may need hidden layers.
 
 ### Geometric decision boundaries and hyperplanes
 
-A unit with weights $\mathbf{w}$ and bias $b$ splits input space by the hyperplane $\mathbf{w}^\top\mathbf{x}+b=0$. The vector $\mathbf{w}$ is normal to it, and the signed distance of a point is $(\mathbf{w}^\top\mathbf{x}+b)/\lVert\mathbf{w}\rVert$. The bias shifts the plane away from the origin.
+A unit with weights $`\mathbf{w}`$ and bias $`b`$ splits input space by the hyperplane $`\mathbf{w}^\top\mathbf{x}+b=0`$. The vector $`\mathbf{w}`$ is normal to it, and the signed distance of a point is $`(\mathbf{w}^\top\mathbf{x}+b)/\lVert\mathbf{w}\rVert`$. The bias shifts the plane away from the origin.
 
 ### Perceptron with real-valued inputs, vector form
 
-Rosenblatt's perceptron generalises to real weights and inputs: $\hat y=\mathbf{1}[\mathbf{w}^\top\mathbf{x}+b\ge0]$. Absorbing the bias via $\tilde{\mathbf{x}}=(1,\mathbf{x})$, $\tilde{\mathbf{w}}=(b,\mathbf{w})$ gives $\hat y=\mathbf{1}[\tilde{\mathbf{w}}^\top\tilde{\mathbf{x}}\ge0]$.
+Rosenblatt's perceptron generalises to real weights and inputs: $`\hat y=\mathbf{1}[\mathbf{w}^\top\mathbf{x}+b\ge0]`$. Absorbing the bias via $`\tilde{\mathbf{x}}=(1,\mathbf{x})`$, $`\tilde{\mathbf{w}}=(b,\mathbf{w})`$ gives $`\hat y=\mathbf{1}[\tilde{\mathbf{w}}^\top\tilde{\mathbf{x}}\ge0]`$.
 
 ### Perceptron learning algorithm
 
-For labels $y\in\{0,1\}$ and learning rate $\eta>0$, on each example:
+For labels $`y\in\{0,1\}`$ and learning rate $`\eta>0`$, on each example:
 
-$$
+```math
 \mathbf{w}\leftarrow\mathbf{w}+\eta\,(y-\hat y)\,\mathbf{x},\qquad b\leftarrow b+\eta\,(y-\hat y).
-$$
+```
 
-Nothing changes when the prediction is correct. A false negative ($y=1,\hat y=0$) moves $\mathbf{w}$ toward $\mathbf{x}$, increasing its score; a false positive moves it away.
+Nothing changes when the prediction is correct. A false negative ($`y=1,\hat y=0`$) moves $`\mathbf{w}`$ toward $`\mathbf{x}`$, increasing its score; a false positive moves it away.
 
 ![AND is linearly separable; XOR is not](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m04_perceptron_xor.png)
 
@@ -84,21 +84,21 @@ Nothing changes when the prediction is correct. A false negative ($y=1,\hat y=0$
 
 ### Linear separability and the convergence theorem
 
-**Novikoff (1962).** If the data lie within radius $R$ ($\lVert\tilde{\mathbf{x}}\rVert\le R$) and some unit vector $\mathbf{w}^\star$ separates them with margin $\gamma$ ($y_i'\,\mathbf{w}^{\star\top}\tilde{\mathbf{x}}_i\ge\gamma$ with $y'=\pm1$), the perceptron makes at most $(R/\gamma)^2$ mistakes.
+**Novikoff (1962).** If the data lie within radius $`R`$ ($`\lVert\tilde{\mathbf{x}}\rVert\le R`$) and some unit vector $`\mathbf{w}^\star`$ separates them with margin $`\gamma`$ ($`y_i'\,\mathbf{w}^{\star\top}\tilde{\mathbf{x}}_i\ge\gamma`$ with $`y'=\pm1`$), the perceptron makes at most $`(R/\gamma)^2`$ mistakes.
 
-*Proof sketch.* After $k$ mistakes, each update adds $y'\tilde{\mathbf{x}}$ to $\mathbf{w}$, so $\mathbf{w}_k^\top\mathbf{w}^\star\ge k\gamma$. Also $\lVert\mathbf{w}_{k}\rVert^2\le\lVert\mathbf{w}_{k-1}\rVert^2+R^2$ (the cross term is $\le0$ on a mistake), so $\lVert\mathbf{w}_k\rVert^2\le kR^2$. Combining with Cauchy–Schwarz, $k\gamma\le\lVert\mathbf{w}_k\rVert\le\sqrt kR$, hence $k\le(R/\gamma)^2$. ∎
+*Proof sketch.* After $`k`$ mistakes, each update adds $`y'\tilde{\mathbf{x}}`$ to $`\mathbf{w}`$, so $`\mathbf{w}_k^\top\mathbf{w}^\star\ge k\gamma`$. Also $`\lVert\mathbf{w}_{k}\rVert^2\le\lVert\mathbf{w}_{k-1}\rVert^2+R^2`$ (the cross term is $`\le0`$ on a mistake), so $`\lVert\mathbf{w}_k\rVert^2\le kR^2`$. Combining with Cauchy–Schwarz, $`k\gamma\le\lVert\mathbf{w}_k\rVert\le\sqrt kR`$, hence $`k\le(R/\gamma)^2`$. ∎
 
 If the data are not separable, the algorithm never converges — it cycles.
 
 ### XOR is not linearly separable
 
-Suppose $\mathbf{w}=(w_1,w_2)$, $b$ solve XOR. Then $b<0$ (for $(0,0)$), $w_1+b\ge0$, $w_2+b\ge0$, and $w_1+w_2+b<0$. Adding the middle two: $w_1+w_2+2b\ge0$, so $w_1+w_2+b\ge-b>0$, contradicting the last. ∎ A hidden layer fixes this (Worked example, Module 05, Module 07).
+Suppose $`\mathbf{w}=(w_1,w_2)`$, $`b`$ solve XOR. Then $`b<0`$ (for $`(0,0)`$), $`w_1+b\ge0`$, $`w_2+b\ge0`$, and $`w_1+w_2+b<0`$. Adding the middle two: $`w_1+w_2+2b\ge0`$, so $`w_1+w_2+b\ge-b>0`$, contradicting the last. ∎ A hidden layer fixes this (Worked example, Module 05, Module 07).
 
 ## Worked example
 
-Learn AND with $\eta=1$, starting at $\mathbf{w}=(0,0)$, $b=0$, cycling through $(0,0),(0,1),(1,0),(1,1)$:
+Learn AND with $`\eta=1`$, starting at $`\mathbf{w}=(0,0)`$, $`b=0`$, cycling through $`(0,0),(0,1),(1,0),(1,1)`$:
 
-| Epoch | End weights $\mathbf{w}$ | End bias | Mistakes |
+| Epoch | End weights $`\mathbf{w}`$ | End bias | Mistakes |
 |---|---|---|---|
 | 1 | (1, 1) | 0 | 2 |
 | 2 | (2, 1) | −1 | 3 |
@@ -107,7 +107,7 @@ Learn AND with $\eta=1$, starting at $\mathbf{w}=(0,0)$, $b=0$, cycling through 
 | 5 | (2, 1) | −3 | 1 |
 | 6 | (2, 1) | −3 | 0 |
 
-Final check: $(1,1)\to2+1-3=0\ge0$ fires; $(1,0)\to-1$, $(0,1)\to-2$, $(0,0)\to-3$ do not. ✓ (The long wandering is typical: the perceptron stops at *a* separator, not the best one.)
+Final check: $`(1,1)\to2+1-3=0\ge0`$ fires; $`(1,0)\to-1`$, $`(0,1)\to-2`$, $`(0,0)\to-3`$ do not. ✓ (The long wandering is typical: the perceptron stops at *a* separator, not the best one.)
 
 ## Implementation
 
@@ -131,7 +131,7 @@ print(train_perceptron(X, np.array([0,1,1,0])))   # XOR: never reaches 0 mistake
 
 ## Advanced topics
 
-- **Margin and SVMs:** among all separators, the maximum-margin one generalises best by margin bounds; the perceptron bound $(R/\gamma)^2$ is the first such result.
+- **Margin and SVMs:** among all separators, the maximum-margin one generalises best by margin bounds; the perceptron bound $`(R/\gamma)^2`$ is the first such result.
 - **Kernel perceptron:** replace dot products with kernels to separate data nonlinearly.
 - **Averaged/voted perceptron** improves stability for non-separable data.
 - **Logistic regression** replaces the hard threshold with a sigmoid and a probabilistic loss, making training differentiable (Module 06).
@@ -143,61 +143,77 @@ print(train_perceptron(X, np.array([0,1,1,0])))   # XOR: never reaches 0 mistake
 - Treating biological analogy as literal.
 - Forgetting the bias term (the boundary is then forced through the origin).
 - Running the perceptron on non-separable data and expecting convergence.
-- Using $\{0,1\}$ and $\{-1,+1\}$ label conventions inconsistently.
+- Using $`\{0,1\}`$ and $`\{-1,+1\}`$ label conventions inconsistently.
 
 ## Conceptual questions and answers
 
-<details>
-<summary><b>Q1. What is the role of the bias?</b></summary>
+**Q1. What is the role of the bias?**
 
-It shifts the decision hyperplane away from the origin; without it, every boundary passes through $\mathbf{0}$ and many simple functions (e.g. AND) are unreachable.
+<details>
+<summary>Show answer</summary>
+
+It shifts the decision hyperplane away from the origin; without it, every boundary passes through $`\mathbf{0}`$ and many simple functions (e.g. AND) are unreachable.
 
 </details>
 
+**Q2. How do excitatory and inhibitory inputs map to weights?**
+
 <details>
-<summary><b>Q2. How do excitatory and inhibitory inputs map to weights?</b></summary>
+<summary>Show answer</summary>
 
 Positive weights are excitatory, negative weights inhibitory; magnitude is synaptic strength.
 
 </details>
 
+**Q3. Why can a single perceptron not compute XOR?**
+
 <details>
-<summary><b>Q3. Why can a single perceptron not compute XOR?</b></summary>
+<summary>Show answer</summary>
 
 XOR's positive and negative points cannot be separated by one hyperplane; the four linear inequalities are mutually inconsistent (proof above).
 
 </details>
 
-<details>
-<summary><b>Q4. State the perceptron convergence theorem and its key assumption.</b></summary>
+**Q4. State the perceptron convergence theorem and its key assumption.**
 
-If the data are linearly separable with margin $\gamma$ and bounded by radius $R$, the algorithm makes at most $(R/\gamma)^2$ mistakes. The key assumption is linear separability.
+<details>
+<summary>Show answer</summary>
+
+If the data are linearly separable with margin $`\gamma`$ and bounded by radius $`R`$, the algorithm makes at most $`(R/\gamma)^2`$ mistakes. The key assumption is linear separability.
 
 </details>
 
-<details>
-<summary><b>Q5. Why does the update rule move $\mathbf{w}$ toward $\mathbf{x}$ on a false negative?</b></summary>
+**Q5. Why does the update rule move $`\mathbf{w}`$ toward $`\mathbf{x}`$ on a false negative?**
 
-Adding $\eta\mathbf{x}$ increases $\mathbf{w}^\top\mathbf{x}$ by $\eta\lVert\mathbf{x}\rVert^2>0$, pushing the score above the threshold.
+<details>
+<summary>Show answer</summary>
+
+Adding $`\eta\mathbf{x}`$ increases $`\mathbf{w}^\top\mathbf{x}`$ by $`\eta\lVert\mathbf{x}\rVert^2>0`$, pushing the score above the threshold.
 
 </details>
 
+**Q6. Why is NAND significant?**
+
 <details>
-<summary><b>Q6. Why is NAND significant?</b></summary>
+<summary>Show answer</summary>
 
 It is functionally complete: any Boolean function can be built from NAND gates, so threshold networks are universal for Boolean logic given enough depth.
 
 </details>
 
+**Q7. What changes between the perceptron and logistic regression?**
+
 <details>
-<summary><b>Q7. What changes between the perceptron and logistic regression?</b></summary>
+<summary>Show answer</summary>
 
 The hard step becomes a smooth sigmoid, the output a probability, the loss cross-entropy, and training uses gradients rather than mistake-driven updates.
 
 </details>
 
+**Q8. What happens if you run the perceptron on non-separable data?**
+
 <details>
-<summary><b>Q8. What happens if you run the perceptron on non-separable data?</b></summary>
+<summary>Show answer</summary>
 
 It never reaches zero mistakes; weights cycle indefinitely, so you need a stopping rule or a different algorithm.
 

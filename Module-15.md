@@ -22,7 +22,7 @@ After this module you should be able to:
 
 ## Beginner: the big picture
 
-"Dog bites man" and "man bites dog" contain the same words; only order distinguishes them. We must tell the model each token's position. Two broad ideas: **absolute** — add a position vector to the token embedding; **relative** — make the attention score depend on *distance* $i-j$ between query and key. Relative schemes usually generalise better to different sequence lengths.
+"Dog bites man" and "man bites dog" contain the same words; only order distinguishes them. We must tell the model each token's position. Two broad ideas: **absolute** — add a position vector to the token embedding; **relative** — make the attention score depend on *distance* $`i-j`$ between query and key. Relative schemes usually generalise better to different sequence lengths.
 
 ![Sinusoidal positional encoding and its offset-dependent similarity](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m15_positional_encoding.png)
 
@@ -46,37 +46,37 @@ flowchart TD
 
 ### Why content-only attention lacks order
 
-Module 14 showed $\mathrm{Attn}(PX)=P\mathrm{Attn}(X)$. Without position information the output set is the same for any ordering of the inputs.
+Module 14 showed $`\mathrm{Attn}(PX)=P\mathrm{Attn}(X)`$. Without position information the output set is the same for any ordering of the inputs.
 
 ### Constant and one-hot positional representations
 
-A constant vector added to every token carries no information. One-hot positions ($\mathbf{e}_{pos}\in\mathbb{R}^{T_{max}}$) are unambiguous but have dimension tied to the maximum length, cannot generalise to unseen positions and treat all positions as unrelated (no notion of "near").
+A constant vector added to every token carries no information. One-hot positions ($`\mathbf{e}_{pos}\in\mathbb{R}^{T_{max}}`$) are unambiguous but have dimension tied to the maximum length, cannot generalise to unseen positions and treat all positions as unrelated (no notion of "near").
 
 ### Learned positional embeddings
 
-A trainable table $P\in\mathbb{R}^{T_{max}\times d}$, input $\mathbf{x}_i+\mathbf{p}_i$ (BERT, GPT-2). Simple and flexible, but undefined beyond $T_{max}$ and each row is trained only on sequences that reach that position.
+A trainable table $`P\in\mathbb{R}^{T_{max}\times d}`$, input $`\mathbf{x}_i+\mathbf{p}_i`$ (BERT, GPT-2). Simple and flexible, but undefined beyond $`T_{max}`$ and each row is trained only on sequences that reach that position.
 
 ### Sinusoidal encoding and frequency interpretation
 
-$$
+```math
 PE_{(pos,2i)}=\sin\!\Bigl(\frac{pos}{10000^{2i/d}}\Bigr),\qquad PE_{(pos,2i+1)}=\cos\!\Bigl(\frac{pos}{10000^{2i/d}}\Bigr).
-$$
+```
 
-Each pair $(2i,2i+1)$ is a point on a circle rotating with angular frequency $\omega_i=10000^{-2i/d}$ — a geometric progression of wavelengths from $2\pi$ to $2\pi\cdot10^4$, like digits of a clock. **Relative shift property:** with $\mathbf{u}_{pos}=(\sin\omega p,\cos\omega p)$,
+Each pair $`(2i,2i+1)`$ is a point on a circle rotating with angular frequency $`\omega_i=10000^{-2i/d}`$ — a geometric progression of wavelengths from $`2\pi`$ to $`2\pi\cdot10^4`$, like digits of a clock. **Relative shift property:** with $`\mathbf{u}_{pos}=(\sin\omega p,\cos\omega p)`$,
 
-$$
+```math
 \begin{pmatrix}\sin\omega(p+k)\\\cos\omega(p+k)\end{pmatrix}=\begin{pmatrix}\cos\omega k&\sin\omega k\\-\sin\omega k&\cos\omega k\end{pmatrix}\begin{pmatrix}\sin\omega p\\\cos\omega p\end{pmatrix},
-$$
+```
 
-so $PE_{pos+k}$ is a fixed linear (rotation) function of $PE_{pos}$ — letting attention learn to attend by offset. Moreover $PE_p\cdot PE_q=\sum_i\cos\bigl(\omega_i(p-q)\bigr)$ depends only on $p-q$ (Figure 15.1, right).
+so $`PE_{pos+k}`$ is a fixed linear (rotation) function of $`PE_{pos}`$ — letting attention learn to attend by offset. Moreover $`PE_p\cdot PE_q=\sum_i\cos\bigl(\omega_i(p-q)\bigr)`$ depends only on $`p-q`$ (Figure 15.1, right).
 
 ### Relative positions: Shaw et al. and Transformer-XL
 
-Shaw et al. (2018) add learned relative embeddings $\mathbf{a}_{ij}^K$ (clipped to a maximum distance) into the score: $e_{ij}=\mathbf{q}_i^\top(\mathbf{k}_j+\mathbf{a}^K_{ij})/\sqrt{d}$. Transformer-XL (Dai et al. 2019) decomposes the score into content–content, content–position, global content bias and global position bias terms with sinusoidal relative encodings and learned vectors $\mathbf{u},\mathbf{v}$, and caches previous segments for longer context.
+Shaw et al. (2018) add learned relative embeddings $`\mathbf{a}_{ij}^K`$ (clipped to a maximum distance) into the score: $`e_{ij}=\mathbf{q}_i^\top(\mathbf{k}_j+\mathbf{a}^K_{ij})/\sqrt{d}`$. Transformer-XL (Dai et al. 2019) decomposes the score into content–content, content–position, global content bias and global position bias terms with sinusoidal relative encodings and learned vectors $`\mathbf{u},\mathbf{v}`$, and caches previous segments for longer context.
 
 ### T5 relative position bias
 
-T5 adds a learned scalar $b_{h,\,\mathrm{bucket}(i-j)}$ per head to the logits; distances are bucketed (exact for small, logarithmic for large), sharing parameters across positions and extrapolating coarsely to long distances.
+T5 adds a learned scalar $`b_{h,\,\mathrm{bucket}(i-j)}`$ per head to the logits; distances are bucketed (exact for small, logarithmic for large), sharing parameters across positions and extrapolating coarsely to long distances.
 
 ### DeBERTa disentangled attention
 
@@ -84,27 +84,27 @@ DeBERTa (He et al. 2021) represents each token with separate content and positio
 
 ### Rotary position embedding (RoPE)
 
-Su et al. (2021): rotate query and key by an angle proportional to position. For a 2-D pair, $R_m=\begin{pmatrix}\cos m\theta&-\sin m\theta\\\sin m\theta&\cos m\theta\end{pmatrix}$ and $\tilde{\mathbf{q}}_m=R_m\mathbf{q}$, $\tilde{\mathbf{k}}_n=R_n\mathbf{k}$. Since $R_m^\top R_n=R_{n-m}$:
+Su et al. (2021): rotate query and key by an angle proportional to position. For a 2-D pair, $`R_m=\begin{pmatrix}\cos m\theta&-\sin m\theta\\\sin m\theta&\cos m\theta\end{pmatrix}`$ and $`\tilde{\mathbf{q}}_m=R_m\mathbf{q}`$, $`\tilde{\mathbf{k}}_n=R_n\mathbf{k}`$. Since $`R_m^\top R_n=R_{n-m}`$:
 
-$$
+```math
 \tilde{\mathbf{q}}_m^\top\tilde{\mathbf{k}}_n=\mathbf{q}^\top R_m^\top R_n\mathbf{k}=\mathbf{q}^\top R_{n-m}\mathbf{k}
-$$
+```
 
-— the score depends only on the **relative offset** $n-m$ while the embeddings stay absolute-looking. In $d$ dimensions, split into $d/2$ pairs with frequencies $\theta_i=10000^{-2i/d}$ (block-diagonal rotation); the cost is element-wise, with no extra parameters. Distant tokens' scores decay with distance on average. RoPE is used in LLaMA-family and many other LLMs.
+— the score depends only on the **relative offset** $`n-m`$ while the embeddings stay absolute-looking. In $`d`$ dimensions, split into $`d/2`$ pairs with frequencies $`\theta_i=10000^{-2i/d}`$ (block-diagonal rotation); the cost is element-wise, with no extra parameters. Distant tokens' scores decay with distance on average. RoPE is used in LLaMA-family and many other LLMs.
 
 ### ALiBi
 
-Press et al. (2022) add a fixed linear penalty to the logits: $e_{ij}=\mathbf{q}_i^\top\mathbf{k}_j/\sqrt d-m_h\,(i-j)$ for $j\le i$, with head-specific slopes forming a geometric sequence (e.g. $2^{-8h/H}$). No positional embeddings are used; the bias encourages recency and enables training on short sequences with inference on longer ones.
+Press et al. (2022) add a fixed linear penalty to the logits: $`e_{ij}=\mathbf{q}_i^\top\mathbf{k}_j/\sqrt d-m_h\,(i-j)`$ for $`j\le i`$, with head-specific slopes forming a geometric sequence (e.g. $`2^{-8h/H}`$). No positional embeddings are used; the bias encourages recency and enables training on short sequences with inference on longer ones.
 
 ### Context length and position extrapolation
 
-Models fail on lengths far beyond training because unseen rotation angles/embeddings are out of distribution. Remedies for RoPE: **Position Interpolation** rescales positions $m\to m\,L/L'$ so extended positions fall inside the trained range, followed by brief fine-tuning (Chen et al. 2023); **NTK-aware** scaling enlarges the frequency base; **YaRN** interpolates by frequency band and adjusts attention temperature (Peng et al. 2023). Long-context ability also requires data, not just positional tricks ("lost in the middle", Liu et al. 2024).
+Models fail on lengths far beyond training because unseen rotation angles/embeddings are out of distribution. Remedies for RoPE: **Position Interpolation** rescales positions $`m\to m\,L/L'`$ so extended positions fall inside the trained range, followed by brief fine-tuning (Chen et al. 2023); **NTK-aware** scaling enlarges the frequency base; **YaRN** interpolates by frequency band and adjusts attention temperature (Peng et al. 2023). Long-context ability also requires data, not just positional tricks ("lost in the middle", Liu et al. 2024).
 
 ## Worked example
 
-**Sinusoidal** ($d=4$, $pos=1$): $\omega_0=1$, $\omega_1=10000^{-0.5}=0.01$. $PE_1=(\sin1,\cos1,\sin0.01,\cos0.01)=(0.841,0.540,0.010,1.000)$.
+**Sinusoidal** ($`d=4`$, $`pos=1`$): $`\omega_0=1`$, $`\omega_1=10000^{-0.5}=0.01`$. $`PE_1=(\sin1,\cos1,\sin0.01,\cos0.01)=(0.841,0.540,0.010,1.000)`$.
 
-**RoPE, $d=2$,** $\theta=\pi/2$, $\mathbf{q}=\mathbf{k}=(1,0)$. Position $m=1$: $R_1\mathbf{q}=(0,1)$; position $n=3$: $R_3\mathbf{k}=(\cos\frac{3\pi}2,\sin\frac{3\pi}2)=(0,-1)$; score $=-1$. Shifting both by 2 (positions 3 and 5): $R_3\mathbf{q}=(0,-1)$, $R_5\mathbf{k}=(\cos\frac{5\pi}2,\sin\frac{5\pi}2)=(0,1)$; score $=-1$ — identical, since the offset is still 2.
+**RoPE, $`d=2`$,** $`\theta=\pi/2`$, $`\mathbf{q}=\mathbf{k}=(1,0)`$. Position $`m=1`$: $`R_1\mathbf{q}=(0,1)`$; position $`n=3`$: $`R_3\mathbf{k}=(\cos\frac{3\pi}2,\sin\frac{3\pi}2)=(0,-1)`$; score $`=-1`$. Shifting both by 2 (positions 3 and 5): $`R_3\mathbf{q}=(0,-1)`$, $`R_5\mathbf{k}=(\cos\frac{5\pi}2,\sin\frac{5\pi}2)=(0,1)`$; score $`=-1`$ — identical, since the offset is still 2.
 
 ## Implementation
 
@@ -146,65 +146,81 @@ def alibi_bias(H, T):
 
 ## Pitfalls and best practices
 
-- Applying RoPE to values or to the wrong head dimension (it is applied to $Q$ and $K$ only).
+- Applying RoPE to values or to the wrong head dimension (it is applied to $`Q`$ and $`K`$ only).
 - Mismatched RoPE base/scale between training and inference checkpoints.
 - Adding absolute sinusoids and RoPE together.
-- Assuming a model trained at length $L$ works at $4L$ without extension or evaluation.
+- Assuming a model trained at length $`L`$ works at $`4L`$ without extension or evaluation.
 - Evaluating extrapolation only by perplexity.
 
 ## Conceptual questions and answers
 
+**Q1. Why add positional information at all?**
+
 <details>
-<summary><b>Q1. Why add positional information at all?</b></summary>
+<summary>Show answer</summary>
 
 Self-attention is permutation-equivariant; without positions the model cannot distinguish orderings of the same tokens.
 
 </details>
 
-<details>
-<summary><b>Q2. What is the main advantage of sinusoidal over learned embeddings?</b></summary>
+**Q2. What is the main advantage of sinusoidal over learned embeddings?**
 
-It is defined for any position (potentially extrapolating) and has a built-in relative-shift structure, with no parameters. Learned embeddings are limited to $T_{max}$ but can fit the data better within it.
+<details>
+<summary>Show answer</summary>
+
+It is defined for any position (potentially extrapolating) and has a built-in relative-shift structure, with no parameters. Learned embeddings are limited to $`T_{max}`$ but can fit the data better within it.
 
 </details>
 
-<details>
-<summary><b>Q3. Show that the RoPE score depends only on relative position.</b></summary>
+**Q3. Show that the RoPE score depends only on relative position.**
 
-$\tilde{\mathbf{q}}_m^\top\tilde{\mathbf{k}}_n=\mathbf{q}^\top R_m^\top R_n\mathbf{k}=\mathbf{q}^\top R_{n-m}\mathbf{k}$ because rotations compose: $R_m^\top R_n=R_{n-m}$.
+<details>
+<summary>Show answer</summary>
+
+$`\tilde{\mathbf{q}}_m^\top\tilde{\mathbf{k}}_n=\mathbf{q}^\top R_m^\top R_n\mathbf{k}=\mathbf{q}^\top R_{n-m}\mathbf{k}`$ because rotations compose: $`R_m^\top R_n=R_{n-m}`$.
 
 </details>
 
+**Q4. How does ALiBi allow inference on longer sequences than training?**
+
 <details>
-<summary><b>Q4. How does ALiBi allow inference on longer sequences than training?</b></summary>
+<summary>Show answer</summary>
 
 The linear distance penalty is defined for any distance and is not learned, so no unseen embeddings arise; it also biases toward nearby tokens.
 
 </details>
 
+**Q5. Why do high-frequency RoPE dimensions complicate position interpolation?**
+
 <details>
-<summary><b>Q5. Why do high-frequency RoPE dimensions complicate position interpolation?</b></summary>
+<summary>Show answer</summary>
 
 Uniformly compressing positions reduces the resolution of high-frequency components that distinguish adjacent tokens; NTK-aware/YaRN rules scale frequencies selectively.
 
 </details>
 
-<details>
-<summary><b>Q6. How does T5's relative bias differ from RoPE?</b></summary>
+**Q6. How does T5's relative bias differ from RoPE?**
 
-T5 adds a learned scalar per (head, distance bucket) to logits; RoPE rotates $Q$/$K$ with fixed frequencies and adds no parameters.
+<details>
+<summary>Show answer</summary>
+
+T5 adds a learned scalar per (head, distance bucket) to logits; RoPE rotates $`Q`$/$`K`$ with fixed frequencies and adds no parameters.
 
 </details>
 
+**Q7. Why are absolute one-hot positions a poor choice?**
+
 <details>
-<summary><b>Q7. Why are absolute one-hot positions a poor choice?</b></summary>
+<summary>Show answer</summary>
 
 Dimension grows with maximum length, nearby positions are no more similar than distant ones, and unseen positions have no representation.
 
 </details>
 
+**Q8. Does a longer context window mean the model uses all of it well?**
+
 <details>
-<summary><b>Q8. Does a longer context window mean the model uses all of it well?</b></summary>
+<summary>Show answer</summary>
 
 No; models often under-use information in the middle of long inputs, so evaluate long-context retrieval and reasoning explicitly.
 

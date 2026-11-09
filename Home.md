@@ -79,7 +79,7 @@ A self-contained, beginner-to-advanced course in deep learning: **24 modules** t
 
 ## Conventions
 
-- **Math** uses GitHub's LaTeX: inline `$x^2$` and display `$$ ... $$`. Notation is fixed across chapters — see the [cheat sheet](/anuxlab/deep-learning-systems/wiki/Mathematical-Foundations).
+- **Math** is rendered by GitHub's built-in LaTeX support, written in the markdown-safe form that GitHub recommends. Notation is fixed across chapters — see the [cheat sheet](/anuxlab/deep-learning-systems/wiki/Mathematical-Foundations).
 - **Diagrams** are Mermaid flowcharts (rendered natively by GitHub). **Figures** are original, computed with NumPy/Matplotlib; scripts are in the repository's `figures/` folder — see [Figures and attribution](/anuxlab/deep-learning-systems/wiki/Figures-and-Attribution).
 - **Sources** are cited at the end of every chapter and aggregated in [References](/anuxlab/deep-learning-systems/wiki/References).
 - **Code** is minimal and educational; always gradient-check new layers ([Module 02](/anuxlab/deep-learning-systems/wiki/Module-02)).

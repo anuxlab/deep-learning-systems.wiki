@@ -21,11 +21,11 @@ After this module you should be able to:
 
 ## Beginner: the big picture
 
-Instead of connecting every pixel to every neuron, a CNN slides a small **filter** (e.g. $3\times3$) across the image and computes the same weighted sum at each location, producing a **feature map**. Early filters detect edges and colours; deeper ones combine them into textures, parts and objects.
+Instead of connecting every pixel to every neuron, a CNN slides a small **filter** (e.g. $`3\times3`$) across the image and computes the same weighted sum at each location, producing a **feature map**. Early filters detect edges and colours; deeper ones combine them into textures, parts and objects.
 
 ![Edge-detecting filters applied to a synthetic image](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m11_conv_filters.png)
 
-*Figure 11.1 — A synthetic image filtered with Sobel kernels: $K_x$ responds to vertical edges, $K_y$ to horizontal edges. Original figure (`figures/make_figs_2.py`).*
+*Figure 11.1 — A synthetic image filtered with Sobel kernels: $`K_x`$ responds to vertical edges, $`K_y`$ to horizontal edges. Original figure (`figures/make_figs_2.py`).*
 
 ```mermaid
 flowchart LR
@@ -36,17 +36,17 @@ flowchart LR
 
 ### Fully connected versus convolutional models
 
-A $224\times224\times3$ image has 150,528 inputs; one dense layer to 1,000 units needs $\approx1.5\times10^8$ weights and ignores spatial structure. A $3\times3$ conv with 64 output channels needs $3\cdot3\cdot3\cdot64+64=1{,}792$ parameters and is reused at every location.
+A $`224\times224\times3`$ image has 150,528 inputs; one dense layer to 1,000 units needs $`\approx1.5\times10^8`$ weights and ignores spatial structure. A $`3\times3`$ conv with 64 output channels needs $`3\cdot3\cdot3\cdot64+64=1{,}792`$ parameters and is reused at every location.
 
 ### Grids, channels, filters and feature maps
 
-Input $X\in\mathbb{R}^{C_{in}\times H\times W}$; a layer has $C_{out}$ filters $K\in\mathbb{R}^{C_{in}\times k\times k}$. Output channel $o$ at $(i,j)$:
+Input $`X\in\mathbb{R}^{C_{in}\times H\times W}`$; a layer has $`C_{out}`$ filters $`K\in\mathbb{R}^{C_{in}\times k\times k}`$. Output channel $`o`$ at $`(i,j)`$:
 
-$$
+```math
 Y_{o,i,j}=b_o+\sum_{c=1}^{C_{in}}\sum_{u=0}^{k-1}\sum_{v=0}^{k-1}K_{o,c,u,v}\,X_{c,\,si+u,\,sj+v}.
-$$
+```
 
-(Deep-learning "convolution" is technically *cross-correlation*, without kernel flipping; it makes no difference for learned filters.) Parameters: $C_{out}(C_{in}k^2+1)$.
+(Deep-learning "convolution" is technically *cross-correlation*, without kernel flipping; it makes no difference for learned filters.) Parameters: $`C_{out}(C_{in}k^2+1)`$.
 
 ### 1D, 2D and 3D convolution
 
@@ -54,17 +54,17 @@ $$
 
 ### Kernel size, stride, padding, dilation and output size
 
-For input size $n$, kernel $k$, padding $p$, stride $s$, dilation $d$:
+For input size $`n`$, kernel $`k`$, padding $`p`$, stride $`s`$, dilation $`d`$:
 
-$$
+```math
 n_{out}=\Bigl\lfloor\frac{n+2p-d(k-1)-1}{s}\Bigr\rfloor+1 .
-$$
+```
 
-"Same" padding ($p=\frac{k-1}2$, $s=1$) preserves size. Example: AlexNet's first layer, $n=224$, $k=11$, $s=4$, $p=2$: $\lfloor\frac{224+4-11}{4}\rfloor+1=55$. **Dilation** spaces kernel taps to enlarge the field without more parameters. **Transposed convolution** upsamples (decoders, GAN generators).
+"Same" padding ($`p=\frac{k-1}2`$, $`s=1`$) preserves size. Example: AlexNet's first layer, $`n=224`$, $`k=11`$, $`s=4`$, $`p=2`$: $`\lfloor\frac{224+4-11}{4}\rfloor+1=55`$. **Dilation** spaces kernel taps to enlarge the field without more parameters. **Transposed convolution** upsamples (decoders, GAN generators).
 
 ### Receptive field and parameter count
 
-The receptive field $r$ and cumulative stride ("jump") $j$ obey $r_\ell=r_{\ell-1}+(k_\ell-1)j_{\ell-1}$, $j_\ell=j_{\ell-1}s_\ell$, $r_0=j_0=1$. Three stacked $3\times3$ stride-1 layers give $r=7$ — the same as one $7\times7$ layer but with $27C^2$ rather than $49C^2$ parameters and two extra nonlinearities (the VGG argument). Effective receptive fields are Gaussian-shaped and smaller than the theoretical size (Luo et al. 2016).
+The receptive field $`r`$ and cumulative stride ("jump") $`j`$ obey $`r_\ell=r_{\ell-1}+(k_\ell-1)j_{\ell-1}`$, $`j_\ell=j_{\ell-1}s_\ell`$, $`r_0=j_0=1`$. Three stacked $`3\times3`$ stride-1 layers give $`r=7`$ — the same as one $`7\times7`$ layer but with $`27C^2`$ rather than $`49C^2`$ parameters and two extra nonlinearities (the VGG argument). Effective receptive fields are Gaussian-shaped and smaller than the theoretical size (Luo et al. 2016).
 
 ### Pooling and downsampling
 
@@ -76,11 +76,11 @@ After feature extraction: global average pool → linear → softmax (modern), o
 
 ### Convolution backpropagation and shared-filter gradients
 
-With upstream gradient $G=\partial L/\partial Y$: the kernel gradient is the correlation of the input with $G$, $\ \partial L/\partial K_{o,c,u,v}=\sum_{i,j}G_{o,i,j}X_{c,i+u,j+v}$ — **summed over all positions**, because the filter is shared; the input gradient is the "full" convolution of $G$ with the spatially flipped kernel. Biases accumulate $\sum_{i,j}G_{o,i,j}$.
+With upstream gradient $`G=\partial L/\partial Y`$: the kernel gradient is the correlation of the input with $`G`$, $`\ \partial L/\partial K_{o,c,u,v}=\sum_{i,j}G_{o,i,j}X_{c,i+u,j+v}`$ — **summed over all positions**, because the filter is shared; the input gradient is the "full" convolution of $`G`$ with the spatially flipped kernel. Biases accumulate $`\sum_{i,j}G_{o,i,j}`$.
 
 ### Locality, weight sharing and translation equivariance
 
-Shifting the input shifts the feature map: $\mathrm{conv}(T_a x)=T_a\,\mathrm{conv}(x)$ (**equivariance**). Pooling and global pooling add approximate **invariance**. Striding and boundary effects break exact equivariance, and CNNs are not rotation- or scale-equivariant unless designed to be.
+Shifting the input shifts the feature map: $`\mathrm{conv}(T_a x)=T_a\,\mathrm{conv}(x)`$ (**equivariance**). Pooling and global pooling add approximate **invariance**. Striding and boundary effects break exact equivariance, and CNNs are not rotation- or scale-equivariant unless designed to be.
 
 ### Architecture families
 
@@ -88,15 +88,15 @@ Shifting the input shifts the feature map: $\mathrm{conv}(T_a x)=T_a\,\mathrm{co
 |---|---|
 | LeNet-5 (1998) | conv–pool–dense; digit recognition |
 | AlexNet (2012) | ReLU, dropout, GPUs, large-scale ImageNet |
-| VGG (2014) | stacks of $3\times3$ convs, depth |
-| Inception/GoogLeNet | multi-scale parallel branches, $1\times1$ bottlenecks |
+| VGG (2014) | stacks of $`3\times3`$ convs, depth |
+| Inception/GoogLeNet | multi-scale parallel branches, $`1\times1`$ bottlenecks |
 | ResNet (2015) | residual connections, 50–152 layers |
 | DenseNet (2017) | concatenate all earlier feature maps |
 | EfficientNet (2019) | compound scaling of depth/width/resolution |
 | MobileNet / ShuffleNet | depthwise separable convs, channel shuffle |
 | ConvNeXt (2022) | ResNet modernised with Transformer-era design choices |
 
-**Depthwise separable convolution** factorises a conv into a per-channel spatial filter ($k^2C_{in}$ weights) and a $1\times1$ pointwise mix ($C_{in}C_{out}$). Cost ratio versus a standard conv: $\frac{1}{C_{out}}+\frac1{k^2}\approx\frac19$ for $k=3$ and large $C_{out}$.
+**Depthwise separable convolution** factorises a conv into a per-channel spatial filter ($`k^2C_{in}`$ weights) and a $`1\times1`$ pointwise mix ($`C_{in}C_{out}`$). Cost ratio versus a standard conv: $`\frac{1}{C_{out}}+\frac1{k^2}\approx\frac19`$ for $`k=3`$ and large $`C_{out}`$.
 
 ### Signals, volumes and benchmark datasets
 
@@ -104,9 +104,9 @@ Shifting the input shifts the feature map: $\mathrm{conv}(T_a x)=T_a\,\mathrm{co
 
 ## Worked example
 
-A $3\times3$ patch $\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}$ with kernel $\begin{pmatrix}1&0&-1\\1&0&-1\\1&0&-1\end{pmatrix}$ gives $(1-3)+(4-6)+(7-9)=-6$. The response is negative because intensity *increases* from left to right (the kernel computes left minus right); a patch that darkens to the right would respond positively, and a flat patch gives $0$. A $5\times5$ input, $3\times3$ kernel, $s=1,p=0$ yields a $3\times3$ map ($\lfloor\frac{5-3}{1}\rfloor+1$); with $p=1$ it stays $5\times5$.
+A $`3\times3`$ patch $`\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}`$ with kernel $`\begin{pmatrix}1&0&-1\\1&0&-1\\1&0&-1\end{pmatrix}`$ gives $`(1-3)+(4-6)+(7-9)=-6`$. The response is negative because intensity *increases* from left to right (the kernel computes left minus right); a patch that darkens to the right would respond positively, and a flat patch gives $`0`$. A $`5\times5`$ input, $`3\times3`$ kernel, $`s=1,p=0`$ yields a $`3\times3`$ map ($`\lfloor\frac{5-3}{1}\rfloor+1`$); with $`p=1`$ it stays $`5\times5`$.
 
-**Parameters:** $64\to128$ channels, $3\times3$: $128(64\cdot9+1)=73{,}856$; depthwise separable: $64\cdot9+64\cdot128=8{,}768$ (plus biases) — about $8.4\times$ fewer.
+**Parameters:** $`64\to128`$ channels, $`3\times3`$: $`128(64\cdot9+1)=73{,}856`$; depthwise separable: $`64\cdot9+64\cdot128=8{,}768`$ (plus biases) — about $`8.4\times`$ fewer.
 
 ## Implementation
 
@@ -153,57 +153,73 @@ block = nn.Sequential(nn.Conv2d(3, 64, 3, padding=1, bias=False), nn.BatchNorm2d
 
 ## Conceptual questions and answers
 
+**Q1. Why do CNNs need fewer parameters than dense networks on images?**
+
 <details>
-<summary><b>Q1. Why do CNNs need fewer parameters than dense networks on images?</b></summary>
+<summary>Show answer</summary>
 
 Local connectivity limits each unit to a small patch and weight sharing reuses one filter at every location, so parameters do not grow with image size.
 
 </details>
 
-<details>
-<summary><b>Q2. Derive the output size formula for $n=32$, $k=5$, $p=0$, $s=1$.</b></summary>
+**Q2. Derive the output size formula for $`n=32`$, $`k=5`$, $`p=0`$, $`s=1`$.**
 
-$\lfloor(32-5)/1\rfloor+1=28$.
+<details>
+<summary>Show answer</summary>
+
+$`\lfloor(32-5)/1\rfloor+1=28`$.
 
 </details>
 
-<details>
-<summary><b>Q3. Why stack small kernels instead of using one large kernel?</b></summary>
+**Q3. Why stack small kernels instead of using one large kernel?**
 
-Same receptive field with fewer parameters ($27C^2$ vs $49C^2$ for $7\times7$) and more nonlinearities, giving more expressive features.
+<details>
+<summary>Show answer</summary>
+
+Same receptive field with fewer parameters ($`27C^2`$ vs $`49C^2`$ for $`7\times7`$) and more nonlinearities, giving more expressive features.
 
 </details>
 
+**Q4. Why is the kernel gradient summed over spatial positions?**
+
 <details>
-<summary><b>Q4. Why is the kernel gradient summed over spatial positions?</b></summary>
+<summary>Show answer</summary>
 
 The same kernel weights are used at every location, so each location contributes to their gradient.
 
 </details>
 
+**Q5. Equivariance versus invariance?**
+
 <details>
-<summary><b>Q5. Equivariance versus invariance?</b></summary>
+<summary>Show answer</summary>
 
 Equivariant: the output shifts with the input (convolution). Invariant: the output is unchanged (approximately obtained by pooling over positions for classification).
 
 </details>
 
+**Q6. What problem do residual connections solve in CNNs?**
+
 <details>
-<summary><b>Q6. What problem do residual connections solve in CNNs?</b></summary>
+<summary>Show answer</summary>
 
 Degradation/vanishing gradients in very deep plain stacks; shortcuts let layers learn residuals and give gradients an identity path (Module 09).
 
 </details>
 
-<details>
-<summary><b>Q7. How much does a depthwise separable convolution save?</b></summary>
+**Q7. How much does a depthwise separable convolution save?**
 
-About $\frac1{C_{out}}+\frac1{k^2}$ of the cost: roughly 8–9× for $3\times3$ kernels.
+<details>
+<summary>Show answer</summary>
+
+About $`\frac1{C_{out}}+\frac1{k^2}`$ of the cost: roughly 8–9× for $`3\times3`$ kernels.
 
 </details>
 
+**Q8. Why use global average pooling?**
+
 <details>
-<summary><b>Q8. Why use global average pooling?</b></summary>
+<summary>Show answer</summary>
 
 It removes huge dense layers, reduces overfitting, handles variable input size and gives class-activation interpretability.
 
