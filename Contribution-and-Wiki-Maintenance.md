@@ -16,14 +16,19 @@ Use the same H2 headings in every chapter so sidebar anchors keep working:
 
 - Inline `$...$` with **no space** after the opening or before the closing `$`; display math in `$$ ... $$` blocks on their own lines.
 - Use `\lVert x\rVert` and `\lvert x\rvert` (not `|x|`) so tables do not break; use `\mid` for conditioning.
+- **GitHub restricts which LaTeX macros it renders.** `\operatorname` is rejected ("The following macros are not allowed"): write `\mathrm{softmax}` instead. Also avoid `\newcommand`, `\def`, `\require`, `\href`, `\class`, `\style`, `\tfrac`, `\dfrac`, `\texttt`, `\boldsymbol` and `\bm` (use `\mathbf{...}`). The linter enforces this list.
 - Use `aligned` inside `$$` (not `align`). No Unicode maths symbols outside `$...$`. Keep equations out of code spans.
-- Define symbols and tensor shapes next to the equation; follow the [notation cheat sheet](Mathematical-Foundations).
+- Define symbols and tensor shapes next to the equation; follow the [notation cheat sheet](/anuxlab/deep-learning-systems/wiki/Mathematical-Foundations).
 
 ## Diagrams and figures
 
 - Diagrams: fenced `mermaid` blocks; quote node labels that contain punctuation (`A["text (x)"]`); no `$` inside Mermaid.
-- Figures: put images in `images/` and reference them as `![alt](images/name.png)`; add a caption naming the source. Generate plots with scripts committed to `figures/`.
-- Third-party material: record author, URL, licence and modifications in [Figures and attribution](Figures-and-Attribution); do not copy images with unclear licences.
+- Figures: store images in `images/` and embed them with the raw URL `![alt](https://raw.githubusercontent.com/wiki/OWNER/REPO/images/name.png)` (the build does this automatically); add a caption naming the source. Generate plots with scripts committed to `figures/`.
+- Third-party material: record author, URL, licence and modifications in [Figures and attribution](/anuxlab/deep-learning-systems/wiki/Figures-and-Attribution); do not copy images with unclear licences.
+
+## Links
+
+Use root-relative wiki paths — `[text](/OWNER/REPO/wiki/Module-01#core-concepts-and-derivations)` — or `[[Text|Page-Name]]` wiki links. Plain relative links such as `(Module-01)` depend on the URL of the page that contains them and can break on the wiki root page.
 
 ## Questions and answers
 

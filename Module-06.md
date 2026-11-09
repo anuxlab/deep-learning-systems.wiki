@@ -1,8 +1,8 @@
 # Module 06 — Loss Functions, Gradient Descent and Empirical Risk Minimization
 
-⬅️ [Module 05](Module-05) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 07](Module-07) ➡️
+⬅️ [Module 05](/anuxlab/deep-learning-systems/wiki/Module-05) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 07](/anuxlab/deep-learning-systems/wiki/Module-07) ➡️
 
-> **Level:** Intermediate · **Prerequisites:** [Module 02](Module-02), [Module 03](Module-03) · **Time:** about 7–8 hours
+> **Level:** Intermediate · **Prerequisites:** [Module 02](/anuxlab/deep-learning-systems/wiki/Module-02), [Module 03](/anuxlab/deep-learning-systems/wiki/Module-03) · **Time:** about 7–8 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -40,15 +40,15 @@ For data $\{(\mathbf{x}_i,y_i)\}_{i=1}^N$ and model $f_\theta$, the **objective*
 
 ### 0–1 loss and differentiable surrogates
 
-The 0–1 loss $\mathbf{1}[y\ne\operatorname{sign}f(x)]$ is the quantity we care about but is piecewise constant (zero gradient, NP-hard to minimise exactly). Convex **surrogates** of the margin $m=yf(\mathbf{x})$ — hinge $\max(0,1-m)$, logistic $\ln(1+e^{-m})$, exponential $e^{-m}$ — upper-bound it (suitably scaled) and are minimised by gradient methods. The hinge, logistic and exponential surrogates are all *classification-calibrated*: minimising them (over a sufficiently rich model class) recovers the Bayes-optimal classifier (Bartlett, Jordan & McAuliffe 2006); only the logistic loss also yields calibrated probabilities.
+The 0–1 loss $\mathbf{1}[y\ne\mathrm{sign}f(x)]$ is the quantity we care about but is piecewise constant (zero gradient, NP-hard to minimise exactly). Convex **surrogates** of the margin $m=yf(\mathbf{x})$ — hinge $\max(0,1-m)$, logistic $\ln(1+e^{-m})$, exponential $e^{-m}$ — upper-bound it (suitably scaled) and are minimised by gradient methods. The hinge, logistic and exponential surrogates are all *classification-calibrated*: minimising them (over a sufficiently rich model class) recovers the Bayes-optimal classifier (Bartlett, Jordan & McAuliffe 2006); only the logistic loss also yields calibrated probabilities.
 
-![Regression losses and classification surrogates](images/m06_losses.png)
+![Regression losses and classification surrogates](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m06_losses.png)
 
 *Figure 6.1 — Left: MSE, MAE and Huber as functions of the residual. Right: 0–1 loss and its convex surrogates as functions of the margin. Original figure (`figures/make_figs_1.py`).*
 
 ### MSE, MAE and Huber
 
-$\ell_{MSE}=\frac12r^2$ (gradient $r$; Gaussian MLE; sensitive to outliers), $\ell_{MAE}=\lvert r\rvert$ (gradient $\operatorname{sign}r$; Laplace MLE; robust; estimates the median), Huber: quadratic for $\lvert r\rvert\le\delta$, linear beyond — smooth near 0 and robust in the tails. MSE is minimised by the conditional **mean**, MAE by the conditional **median**.
+$\ell_{MSE}=\frac12r^2$ (gradient $r$; Gaussian MLE; sensitive to outliers), $\ell_{MAE}=\lvert r\rvert$ (gradient $\mathrm{sign}r$; Laplace MLE; robust; estimates the median), Huber: quadratic for $\lvert r\rvert\le\delta$, linear beyond — smooth near 0 and robust in the tails. MSE is minimised by the conditional **mean**, MAE by the conditional **median**.
 
 ### Binary and categorical cross-entropy
 
@@ -205,4 +205,4 @@ No. It may reflect overfitting; judge by held-out data (Modules 10, 24).
 
 ---
 
-⬅️ [Module 05](Module-05) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 07](Module-07) ➡️
+⬅️ [Module 05](/anuxlab/deep-learning-systems/wiki/Module-05) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 07](/anuxlab/deep-learning-systems/wiki/Module-07) ➡️

@@ -8,6 +8,8 @@ root = sys.argv[1] if len(sys.argv) > 1 else "."
 files = sorted(glob.glob(os.path.join(root, "*.md")))
 pages = {os.path.basename(f)[:-3]: f for f in files}
 errors, warns = [], []
+BLOCKED = {"operatorname", "DeclareMathOperator", "newcommand", "renewcommand", "def", "require", "href", "url", "class", "style",
+           "cssId", "unicode", "tfrac", "dfrac", "texttt", "textstyle", "bm", "boldsymbol", "lesssim", "varnothing"}   # rejected or unverified on GitHub
 UNICODE_MATH = "√Σ∈∇∂ᵀ²₂ⁿ≈≤≥∑∫∞→×εθλ"
 
 def slug(h):
@@ -34,6 +36,7 @@ for name, f in pages.items():
     for m in re.finditer(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)\)", body):
         u = m.group(1)
         if re.match(r"(https?:|mailto:)", u): continue
+        u = re.sub(r"^/[^/]+/[^/]+/wiki/", "", u)               # root-relative wiki path -> page name
         page, _, frag = u.partition("#")
         page = page or name
         if page.endswith(".md"): page = page[:-3]
@@ -42,7 +45,8 @@ for name, f in pages.items():
     for m in re.finditer(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]", body):
         if m.group(1).strip() not in pages: errors.append(f"{name}: broken wiki link -> [[{m.group(1)}]]")
     for m in re.finditer(r"!\[[^\]]*\]\(([^)\s]+)\)", body):
-        if not re.match(r"https?:", m.group(1)) and not os.path.exists(os.path.join(root, m.group(1))):
+        u = re.sub(r"^https://raw\.githubusercontent\.com/wiki/[^/]+/[^/]+/", "", m.group(1))
+        if not re.match(r"https?:", u) and not os.path.exists(os.path.join(root, u)):
             errors.append(f"{name}: missing image {m.group(1)}")
     # ---- math
     nodisp = re.sub(r"\$\$.*?\$\$", lambda m: "\n" * m.group(0).count("\n"), body, flags=re.S)
@@ -59,6 +63,9 @@ for name, f in pages.items():
         outside = re.sub(r"\$[^$]+\$", "", l2); outside = re.sub(r"`[^`]*`", "", outside)
         if any(c in outside for c in UNICODE_MATH if c not in "θλε→×²") and not outside.lstrip().startswith("|"):
             warns.append(f"{name}:{i}: unicode math symbol outside $...$")
+    for mm in re.findall(r"\$\$(.*?)\$\$", body, re.S) + re.findall(r"(?<!\$)\$([^$\n]+)\$(?!\$)", nodisp):
+        for mac in set(re.findall(r"\\([A-Za-z]+)", mm)) & BLOCKED:
+            errors.append(f"{name}: macro \\{mac} is not allowed by GitHub's math renderer (in: {mm.strip()[:50]})")
     for m in re.finditer(r"\\begin\{(align|eqnarray|equation)\*?\}", body):
         errors.append(f"{name}: use aligned inside $$, not {m.group(1)}")
     # ---- mermaid

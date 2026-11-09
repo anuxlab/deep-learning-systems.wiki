@@ -1,8 +1,8 @@
 # Module 21 — Graph Neural Networks and Graph Convolutional Networks
 
-⬅️ [Module 20](Module-20) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 22](Module-22) ➡️
+⬅️ [Module 20](/anuxlab/deep-learning-systems/wiki/Module-20) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 22](/anuxlab/deep-learning-systems/wiki/Module-22) ➡️
 
-> **Level:** Advanced · **Prerequisites:** Modules [01](Module-01) (eigendecomposition), [07](Module-07), [14](Module-14) · **Time:** about 8–9 hours
+> **Level:** Advanced · **Prerequisites:** Modules [01](/anuxlab/deep-learning-systems/wiki/Module-01) (eigendecomposition), [07](/anuxlab/deep-learning-systems/wiki/Module-07), [14](/anuxlab/deep-learning-systems/wiki/Module-14) · **Time:** about 8–9 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -38,7 +38,7 @@ flowchart LR
 
 ### Graph notation and tasks
 
-$G=(V,E)$ with adjacency matrix $A\in\{0,1\}^{n\times n}$, degree matrix $D=\operatorname{diag}(A\mathbf{1})$, node features $X\in\mathbb{R}^{n\times d}$. Tasks: **node-level** (classify users), **edge-level** (link prediction, recommendation), **graph-level** (molecular property). Inductive vs transductive settings (unseen graphs vs a fixed graph).
+$G=(V,E)$ with adjacency matrix $A\in\{0,1\}^{n\times n}$, degree matrix $D=\mathrm{diag}(A\mathbf{1})$, node features $X\in\mathbb{R}^{n\times d}$. Tasks: **node-level** (classify users), **edge-level** (link prediction, recommendation), **graph-level** (molecular property). Inductive vs transductive settings (unseen graphs vs a fixed graph).
 
 ### Permutation equivariance
 
@@ -50,7 +50,7 @@ $L=D-A$ is PSD (Module 01) because $\mathbf{x}^\top L\mathbf{x}=\sum_{(i,j)\in E
 
 ### GCN: derivation and propagation rule
 
-Kipf & Welling (2017) take a first-order Chebyshev filter ($K=1$) with a single shared parameter, giving $\theta(I+D^{-1/2}AD^{-1/2})\mathbf{x}$. Since $I+D^{-1/2}AD^{-1/2}$ has eigenvalues in $[0,2]$ — repeated application causes exploding/vanishing — they apply the **renormalisation trick**: $\tilde A=A+I$ (self-loops), $\tilde D=\operatorname{diag}(\tilde A\mathbf{1})$,
+Kipf & Welling (2017) take a first-order Chebyshev filter ($K=1$) with a single shared parameter, giving $\theta(I+D^{-1/2}AD^{-1/2})\mathbf{x}$. Since $I+D^{-1/2}AD^{-1/2}$ has eigenvalues in $[0,2]$ — repeated application causes exploding/vanishing — they apply the **renormalisation trick**: $\tilde A=A+I$ (self-loops), $\tilde D=\mathrm{diag}(\tilde A\mathbf{1})$,
 
 $$
 H^{(\ell+1)}=\sigma\!\Bigl(\hat A\,H^{(\ell)}W^{(\ell)}\Bigr),\qquad\hat A=\tilde D^{-1/2}\tilde A\tilde D^{-1/2},\quad\text{i.e.}\quad \mathbf{h}_i'=\sigma\Bigl(\sum_{j\in\mathcal{N}(i)\cup\{i\}}\frac{1}{\sqrt{\tilde d_i\tilde d_j}}W^\top\mathbf{h}_j\Bigr).
@@ -63,42 +63,42 @@ Each layer is a feature transform $HW$ (as in an MLP) followed by neighbourhood 
 General framework (Gilmer et al. 2017):
 
 $$
-\mathbf{m}_i^{(\ell)}=\operatorname{AGG}_{j\in\mathcal{N}(i)}\ \phi^{(\ell)}\bigl(\mathbf{h}_i^{(\ell)},\mathbf{h}_j^{(\ell)},\mathbf{e}_{ij}\bigr),\qquad\mathbf{h}_i^{(\ell+1)}=\psi^{(\ell)}\bigl(\mathbf{h}_i^{(\ell)},\mathbf{m}_i^{(\ell)}\bigr).
+\mathbf{m}_i^{(\ell)}=\mathrm{AGG}_{j\in\mathcal{N}(i)}\ \phi^{(\ell)}\bigl(\mathbf{h}_i^{(\ell)},\mathbf{h}_j^{(\ell)},\mathbf{e}_{ij}\bigr),\qquad\mathbf{h}_i^{(\ell+1)}=\psi^{(\ell)}\bigl(\mathbf{h}_i^{(\ell)},\mathbf{m}_i^{(\ell)}\bigr).
 $$
 
 ### GraphSAGE and neighbourhood sampling
 
-GraphSAGE (Hamilton et al. 2017) learns an *inductive* aggregator: $\mathbf{h}_i'=\sigma\bigl(W\,[\mathbf{h}_i\,\Vert\,\operatorname{AGG}_{j\in\mathcal{S}(i)}\mathbf{h}_j]\bigr)$ with mean/LSTM/pooling aggregators over a **sampled** fixed-size neighbour set $\mathcal{S}(i)$, bounding memory for large graphs (mini-batching without loading the whole graph).
+GraphSAGE (Hamilton et al. 2017) learns an *inductive* aggregator: $\mathbf{h}_i'=\sigma\bigl(W\,[\mathbf{h}_i\,\Vert\,\mathrm{AGG}_{j\in\mathcal{S}(i)}\mathbf{h}_j]\bigr)$ with mean/LSTM/pooling aggregators over a **sampled** fixed-size neighbour set $\mathcal{S}(i)$, bounding memory for large graphs (mini-batching without loading the whole graph).
 
 ### Graph attention networks
 
 GAT (Veličković et al. 2018) learns neighbour weights:
 
 $$
-e_{ij}=\operatorname{LeakyReLU}\bigl(\mathbf{a}^\top[W\mathbf{h}_i\Vert W\mathbf{h}_j]\bigr),\quad\alpha_{ij}=\frac{\exp e_{ij}}{\sum_{k\in\mathcal{N}(i)}\exp e_{ik}},\quad\mathbf{h}_i'=\sigma\Bigl(\sum_{j\in\mathcal{N}(i)}\alpha_{ij}W\mathbf{h}_j\Bigr),
+e_{ij}=\mathrm{LeakyReLU}\bigl(\mathbf{a}^\top[W\mathbf{h}_i\Vert W\mathbf{h}_j]\bigr),\quad\alpha_{ij}=\frac{\exp e_{ij}}{\sum_{k\in\mathcal{N}(i)}\exp e_{ik}},\quad\mathbf{h}_i'=\sigma\Bigl(\sum_{j\in\mathcal{N}(i)}\alpha_{ij}W\mathbf{h}_j\Bigr),
 $$
 
 with multiple heads concatenated/averaged. It is self-attention (Module 14) *masked by the graph*; a Transformer is a GNN on a complete graph.
 
 ### Expressivity: GIN and the Weisfeiler–Lehman test
 
-Message-passing GNNs can distinguish graphs no better than the **1-WL colour-refinement test**. **GIN** (Xu et al. 2019) attains this bound with an injective sum aggregator: $\mathbf{h}_i'=\operatorname{MLP}\bigl((1+\epsilon)\mathbf{h}_i+\sum_{j\in\mathcal{N}(i)}\mathbf{h}_j\bigr)$. Mean/max aggregators lose multiset information (e.g. cannot count neighbours). Higher-order GNNs, positional/structural encodings (Laplacian eigenvectors), and graph Transformers go beyond 1-WL.
+Message-passing GNNs can distinguish graphs no better than the **1-WL colour-refinement test**. **GIN** (Xu et al. 2019) attains this bound with an injective sum aggregator: $\mathbf{h}_i'=\mathrm{MLP}\bigl((1+\epsilon)\mathbf{h}_i+\sum_{j\in\mathcal{N}(i)}\mathbf{h}_j\bigr)$. Mean/max aggregators lose multiset information (e.g. cannot count neighbours). Higher-order GNNs, positional/structural encodings (Laplacian eigenvectors), and graph Transformers go beyond 1-WL.
 
 ### Over-smoothing and over-squashing
 
 Repeated $\hat A^K\mathbf{x}$ converges toward the leading eigenspace of $\hat A$ (eigenvalue 1, vector $\propto\tilde D^{1/2}\mathbf{1}$ on a connected graph), so node features become indistinguishable (Li et al. 2018). Remedies: residual/skip connections, normalisation, dropping edges (DropEdge), shallow models with wide neighbourhoods. **Over-squashing**: information from exponentially many distant nodes must pass through fixed-size vectors along bottlenecks.
 
-![Node features before and after repeated GCN propagation (over-smoothing)](images/m21_oversmoothing.png)
+![Node features before and after repeated GCN propagation (over-smoothing)](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m21_oversmoothing.png)
 
 *Figure 21.1 — Random features on a 30-node ring with one chord, propagated by $\hat A$ (no weights/nonlinearity). Left: features flatten with more layers. Right: their spread (standard deviation) decays geometrically — over-smoothing. Original figure (`figures/make_figs_2.py`).*
 
 ### Pooling, readout and tasks
 
-For graph-level prediction, **readout** $\mathbf{h}_G=\operatorname{READOUT}(\{\mathbf{h}_i\})$ must be permutation-invariant: sum, mean, max, attention (Set2Set), or hierarchical pooling (DiffPool, top-$k$). Link prediction scores node pairs, e.g. $\sigma(\mathbf{h}_i^\top\mathbf{h}_j)$. Applications: molecules and drug discovery, recommender systems, traffic and physics simulation, knowledge graphs (relational GCNs).
+For graph-level prediction, **readout** $\mathbf{h}_G=\mathrm{READOUT}(\{\mathbf{h}_i\})$ must be permutation-invariant: sum, mean, max, attention (Set2Set), or hierarchical pooling (DiffPool, top-$k$). Link prediction scores node pairs, e.g. $\sigma(\mathbf{h}_i^\top\mathbf{h}_j)$. Applications: molecules and drug discovery, recommender systems, traffic and physics simulation, knowledge graphs (relational GCNs).
 
 ## Worked example
 
-Path graph 1–2–3, $A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$. With self-loops the degrees are $\tilde d=(2,3,2)$, so $\hat A_{11}=\tfrac12$, $\hat A_{12}=1/\sqrt6=0.408$, $\hat A_{22}=\tfrac13$, $\hat A_{13}=0$. For scalar features $\mathbf{x}=(1,2,3)$ (take $W=1$):
+Path graph 1–2–3, $A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$. With self-loops the degrees are $\tilde d=(2,3,2)$, so $\hat A_{11}=\frac12$, $\hat A_{12}=1/\sqrt6=0.408$, $\hat A_{22}=\frac13$, $\hat A_{13}=0$. For scalar features $\mathbf{x}=(1,2,3)$ (take $W=1$):
 
 $(\hat A\mathbf{x})_1=0.5\cdot1+0.408\cdot2=1.316$, $(\hat A\mathbf{x})_2=0.408\cdot1+0.333\cdot2+0.408\cdot3=2.300$, $(\hat A\mathbf{x})_3=0.408\cdot2+0.5\cdot3=2.316$.
 
@@ -215,4 +215,4 @@ $\sum_{(i,j)\in E}(x_i-x_j)^2$: total variation of the signal across edges — s
 
 ---
 
-⬅️ [Module 20](Module-20) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 22](Module-22) ➡️
+⬅️ [Module 20](/anuxlab/deep-learning-systems/wiki/Module-20) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 22](/anuxlab/deep-learning-systems/wiki/Module-22) ➡️

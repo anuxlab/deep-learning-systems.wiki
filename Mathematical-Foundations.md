@@ -1,6 +1,6 @@
 # Mathematical Notation and Cheat Sheet
 
-One page of notation and identities used throughout the wiki. Derivations are in [Module 01](Module-01), [02](Module-02) and [03](Module-03).
+One page of notation and identities used throughout the wiki. Derivations are in [Module 01](/anuxlab/deep-learning-systems/wiki/Module-01), [02](/anuxlab/deep-learning-systems/wiki/Module-02) and [03](/anuxlab/deep-learning-systems/wiki/Module-03).
 
 ## Notation
 
@@ -16,7 +16,7 @@ One page of notation and identities used throughout the wiki. Derivations are in
 | $\nabla_\theta L$ | gradient (same shape as $\theta$); $J$ Jacobian; $H$ Hessian |
 | $B,\ T,\ d,\ h$ | batch size, sequence length, model width, number of heads |
 | $d_k,\ d_{ff}$ | key/query width, feed-forward hidden width |
-| $\mathbb{E},\ \operatorname{Var},\ \operatorname{Cov}$ | expectation, variance, covariance |
+| $\mathbb{E},\ \mathrm{Var},\ \mathrm{Cov}$ | expectation, variance, covariance |
 | $p,\ q$ | distributions; $p_\theta$ is a model |
 | $D_{KL}(p\Vert q)$ | KL divergence; $H(p)$ entropy; $H(p,q)$ cross-entropy; $I(X;Y)$ mutual information |
 | $\sigma(\cdot)$ | logistic sigmoid (not a standard deviation, unless written $\sigma_i$ for singular values or $\sigma^2$ for variance) |
@@ -26,7 +26,7 @@ One page of notation and identities used throughout the wiki. Derivations are in
 
 ## Linear algebra
 
-- $(AB)^\top=B^\top A^\top$; $\ (AB)^{-1}=B^{-1}A^{-1}$; $\ \operatorname{tr}(AB)=\operatorname{tr}(BA)$; $\ \lVert A\rVert_F^2=\operatorname{tr}(A^\top A)$.
+- $(AB)^\top=B^\top A^\top$; $\ (AB)^{-1}=B^{-1}A^{-1}$; $\ \mathrm{tr}(AB)=\mathrm{tr}(BA)$; $\ \lVert A\rVert_F^2=\mathrm{tr}(A^\top A)$.
 - Eigendecomposition (symmetric): $A=Q\Lambda Q^\top$. SVD: $A=U\Sigma V^\top$, $\ \sigma_i=\sqrt{\lambda_i(A^\top A)}$.
 - Best rank-$k$ approximation: truncate the SVD; error $\sqrt{\sum_{i>k}\sigma_i^2}$ (Frobenius).
 - Condition number $\kappa(A)=\sigma_{\max}/\sigma_{\min}$. PSD $\Leftrightarrow$ all eigenvalues $\ge0$.
@@ -38,14 +38,14 @@ One page of notation and identities used throughout the wiki. Derivations are in
 |---|---|
 | $\mathbf{a}^\top\mathbf{x}$ | $\mathbf{a}$ |
 | $\mathbf{x}^\top A\mathbf{x}$ | $(A+A^\top)\mathbf{x}$ |
-| $\tfrac12\lVert X\mathbf{w}-\mathbf{y}\rVert^2$ | $X^\top(X\mathbf{w}-\mathbf{y})$ |
+| $\frac12\lVert X\mathbf{w}-\mathbf{y}\rVert^2$ | $X^\top(X\mathbf{w}-\mathbf{y})$ |
 | $\lVert\mathbf{x}\rVert_2$ | $\mathbf{x}/\lVert\mathbf{x}\rVert_2$ |
 | $Y=XW$ with $G=\partial L/\partial Y$ | $\partial L/\partial W=X^\top G,\ \ \partial L/\partial X=GW^\top$ |
 | softmax cross-entropy | $\partial L/\partial\mathbf{z}=\mathbf{p}-\mathbf{y}$ |
 | sigmoid | $\sigma'=\sigma(1-\sigma)$ |
 | $\tanh$ | $1-\tanh^2$ |
 
-Chain rule: $J_{g\circ f}=J_gJ_f$. Taylor: $f(\mathbf{x}+\boldsymbol\delta)\approx f+\nabla f^\top\boldsymbol\delta+\tfrac12\boldsymbol\delta^\top H\boldsymbol\delta$.
+Chain rule: $J_{g\circ f}=J_gJ_f$. Taylor: $f(\mathbf{x}+\mathbf{\delta})\approx f+\nabla f^\top\mathbf{\delta}+\frac12\mathbf{\delta}^\top H\mathbf{\delta}$.
 
 ## Probability and information
 
@@ -67,7 +67,7 @@ Chain rule: $J_{g\circ f}=J_gJ_f$. Taylor: $f(\mathbf{x}+\boldsymbol\delta)\appr
 
 ## Self-check (answers in the linked modules)
 
-1. What is the shape of $\partial L/\partial W$ if $W\in\mathbb{R}^{m\times n}$? ([02](Module-02))
-2. Why is $\hat{\mathbf{y}}=XW$ with no nonlinearity no more expressive with depth? ([05](Module-05))
-3. What does $D_{KL}(p\Vert q)=0$ imply? ([03](Module-03))
-4. Which singular value controls the spectral norm of $A$? ([01](Module-01))
+1. What is the shape of $\partial L/\partial W$ if $W\in\mathbb{R}^{m\times n}$? ([02](/anuxlab/deep-learning-systems/wiki/Module-02))
+2. Why is $\hat{\mathbf{y}}=XW$ with no nonlinearity no more expressive with depth? ([05](/anuxlab/deep-learning-systems/wiki/Module-05))
+3. What does $D_{KL}(p\Vert q)=0$ imply? ([03](/anuxlab/deep-learning-systems/wiki/Module-03))
+4. Which singular value controls the spectral norm of $A$? ([01](/anuxlab/deep-learning-systems/wiki/Module-01))

@@ -1,8 +1,8 @@
 # Module 02 — Calculus, Multivariable Calculus and Automatic Differentiation
 
-⬅️ [Module 01](Module-01) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 03](Module-03) ➡️
+⬅️ [Module 01](/anuxlab/deep-learning-systems/wiki/Module-01) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 03](/anuxlab/deep-learning-systems/wiki/Module-03) ➡️
 
-> **Level:** Foundational · **Prerequisites:** [Module 01](Module-01), single-variable calculus · **Time:** about 7–9 hours
+> **Level:** Foundational · **Prerequisites:** [Module 01](/anuxlab/deep-learning-systems/wiki/Module-01), single-variable calculus · **Time:** about 7–9 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -67,17 +67,17 @@ By Cauchy–Schwarz, $\nabla f^\top\mathbf{u}\le\lVert\nabla f\rVert$ with equal
 
 ### Jacobians and vector-valued functions
 
-For $\mathbf{f}:\mathbb{R}^n\to\mathbb{R}^m$ the **Jacobian** $J\in\mathbb{R}^{m\times n}$ has $J_{ij}=\partial f_i/\partial x_j$ and gives the best linear approximation $\mathbf{f}(\mathbf{x}+\boldsymbol\delta)\approx\mathbf{f}(\mathbf{x})+J\boldsymbol\delta$. The chain rule becomes a matrix product: $J_{\mathbf{g}\circ\mathbf{f}}=J_{\mathbf{g}}\,J_{\mathbf{f}}$. Elementwise activations have *diagonal* Jacobians $\operatorname{diag}(\phi'(\mathbf{z}))$; softmax has the dense Jacobian $\operatorname{diag}(\mathbf{p})-\mathbf{p}\mathbf{p}^\top$.
+For $\mathbf{f}:\mathbb{R}^n\to\mathbb{R}^m$ the **Jacobian** $J\in\mathbb{R}^{m\times n}$ has $J_{ij}=\partial f_i/\partial x_j$ and gives the best linear approximation $\mathbf{f}(\mathbf{x}+\mathbf{\delta})\approx\mathbf{f}(\mathbf{x})+J\mathbf{\delta}$. The chain rule becomes a matrix product: $J_{\mathbf{g}\circ\mathbf{f}}=J_{\mathbf{g}}\,J_{\mathbf{f}}$. Elementwise activations have *diagonal* Jacobians $\mathrm{diag}(\phi'(\mathbf{z}))$; softmax has the dense Jacobian $\mathrm{diag}(\mathbf{p})-\mathbf{p}\mathbf{p}^\top$.
 
 ### Hessians, curvature and Taylor approximation
 
 The Hessian $H_{ij}=\partial^2f/\partial x_i\partial x_j$ is symmetric (for $C^2$ functions). The second-order Taylor expansion is
 
 $$
-f(\mathbf{x}+\boldsymbol\delta)\approx f(\mathbf{x})+\nabla f(\mathbf{x})^\top\boldsymbol\delta+\tfrac12\boldsymbol\delta^\top H\boldsymbol\delta .
+f(\mathbf{x}+\mathbf{\delta})\approx f(\mathbf{x})+\nabla f(\mathbf{x})^\top\mathbf{\delta}+\frac12\mathbf{\delta}^\top H\mathbf{\delta} .
 $$
 
-Curvature along a unit direction $\mathbf{u}$ is $\mathbf{u}^\top H\mathbf{u}$, bounded by the extreme eigenvalues. Minimising this quadratic yields **Newton's step** $\boldsymbol\delta=-H^{-1}\nabla f$; gradient descent with step $\eta$ is stable only if $\eta<2/\lambda_{\max}(H)$ (Module 08).
+Curvature along a unit direction $\mathbf{u}$ is $\mathbf{u}^\top H\mathbf{u}$, bounded by the extreme eigenvalues. Minimising this quadratic yields **Newton's step** $\mathbf{\delta}=-H^{-1}\nabla f$; gradient descent with step $\eta$ is stable only if $\eta<2/\lambda_{\max}(H)$ (Module 08).
 
 ### Computational graphs and reverse-mode autodiff
 
@@ -97,7 +97,7 @@ Reverse mode never forms $J$. Given the upstream adjoint $\mathbf{v}=\partial L/
 Use the rule: **the gradient has the same shape as the variable.** Derivation for $Y=XW$ with upstream gradient $G=\partial L/\partial Y\in\mathbb{R}^{B\times d_{out}}$: since $dY=X\,dW$,
 
 $$
-dL=\langle G,\,X\,dW\rangle_F=\operatorname{tr}\!\left(G^\top X\,dW\right)=\langle X^\top G,\,dW\rangle_F\;\Longrightarrow\;\frac{\partial L}{\partial W}=X^\top G,\qquad \frac{\partial L}{\partial X}=GW^\top,\qquad \frac{\partial L}{\partial b}=\mathbf{1}^\top G .
+dL=\langle G,\,X\,dW\rangle_F=\mathrm{tr}\!\left(G^\top X\,dW\right)=\langle X^\top G,\,dW\rangle_F\;\Longrightarrow\;\frac{\partial L}{\partial W}=X^\top G,\qquad \frac{\partial L}{\partial X}=GW^\top,\qquad \frac{\partial L}{\partial b}=\mathbf{1}^\top G .
 $$
 
 Shape check: $X^\top G$ is $(d_{in}\times B)(B\times d_{out})=d_{in}\times d_{out}$ ✓. The bias gradient sums over the batch because $b$ was broadcast.
@@ -246,4 +246,4 @@ Run a gradient check against central finite differences on a tiny deterministic 
 
 ---
 
-⬅️ [Module 01](Module-01) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 03](Module-03) ➡️
+⬅️ [Module 01](/anuxlab/deep-learning-systems/wiki/Module-01) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 03](/anuxlab/deep-learning-systems/wiki/Module-03) ➡️

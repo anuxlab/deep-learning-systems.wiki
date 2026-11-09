@@ -1,8 +1,8 @@
 # Module 23 — Large Language Models and Multimodal Deep Learning
 
-⬅️ [Module 22](Module-22) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 24](Module-24) ➡️
+⬅️ [Module 22](/anuxlab/deep-learning-systems/wiki/Module-22) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 24](/anuxlab/deep-learning-systems/wiki/Module-24) ➡️
 
-> **Level:** Advanced · **Prerequisites:** Modules [03](Module-03), [14](Module-14), [15](Module-15), [22](Module-22) · **Time:** about 10–12 hours
+> **Level:** Advanced · **Prerequisites:** Modules [03](/anuxlab/deep-learning-systems/wiki/Module-03), [14](/anuxlab/deep-learning-systems/wiki/Module-14), [15](/anuxlab/deep-learning-systems/wiki/Module-15), [22](/anuxlab/deep-learning-systems/wiki/Module-22) · **Time:** about 10–12 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -64,7 +64,7 @@ $$
 
 ### Decoding strategies
 
-Given logits $\mathbf{z}$: **greedy** (argmax), **temperature** $\operatorname{softmax}(\mathbf{z}/\tau)$ ($\tau<1$ sharper, $>1$ flatter), **top-$k$** (sample among the $k$ most likely), **top-$p$/nucleus** (smallest set with cumulative probability $\ge p$; Holtzman et al. 2020), beam search (good for translation, poor for open-ended text — repetitive/generic). Greedy and beam can degenerate into repetition; sampling needs truncation to avoid the unreliable low-probability tail.
+Given logits $\mathbf{z}$: **greedy** (argmax), **temperature** $\mathrm{softmax}(\mathbf{z}/\tau)$ ($\tau<1$ sharper, $>1$ flatter), **top-$k$** (sample among the $k$ most likely), **top-$p$/nucleus** (smallest set with cumulative probability $\ge p$; Holtzman et al. 2020), beam search (good for translation, poor for open-ended text — repetitive/generic). Greedy and beam can degenerate into repetition; sampling needs truncation to avoid the unreliable low-probability tail.
 
 ### Instruction tuning and alignment: SFT, RLHF, DPO
 
@@ -73,7 +73,7 @@ Given logits $\mathbf{z}$: **greedy** (argmax), **temperature** $\operatorname{s
 3. **DPO** (Rafailov et al. 2023) eliminates the explicit reward model and RL loop. Since the optimum of the KL-regularised objective satisfies $r(x,y)=\beta\ln\frac{\pi^\star(y|x)}{\pi_{ref}(y|x)}+\text{const}(x)$, plugging into Bradley–Terry gives
 
 $$
-L_{DPO}=-\mathbb{E}\Bigl[\ln\sigma\Bigl(\beta\ln\tfrac{\pi_\theta(y_w|x)}{\pi_{ref}(y_w|x)}-\beta\ln\tfrac{\pi_\theta(y_l|x)}{\pi_{ref}(y_l|x)}\Bigr)\Bigr].
+L_{DPO}=-\mathbb{E}\Bigl[\ln\sigma\Bigl(\beta\ln\frac{\pi_\theta(y_w|x)}{\pi_{ref}(y_w|x)}-\beta\ln\frac{\pi_\theta(y_l|x)}{\pi_{ref}(y_l|x)}\Bigr)\Bigr].
 $$
 
 Newer variants include RL from verifiable rewards (for math/code), AI-feedback and rule-based preference data, and rejection-sampling fine-tuning.
@@ -236,4 +236,4 @@ A vision encoder turns the image into patch embeddings; a projector (linear/MLP/
 
 ---
 
-⬅️ [Module 22](Module-22) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 24](Module-24) ➡️
+⬅️ [Module 22](/anuxlab/deep-learning-systems/wiki/Module-22) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 24](/anuxlab/deep-learning-systems/wiki/Module-24) ➡️

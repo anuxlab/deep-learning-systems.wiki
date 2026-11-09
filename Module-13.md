@@ -1,8 +1,8 @@
 # Module 13 — Sequence-to-Sequence Learning and Attention Mechanisms
 
-⬅️ [Module 12](Module-12) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 14](Module-14) ➡️
+⬅️ [Module 12](/anuxlab/deep-learning-systems/wiki/Module-12) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 14](/anuxlab/deep-learning-systems/wiki/Module-14) ➡️
 
-> **Level:** Intermediate · **Prerequisites:** [Module 12](Module-12), [Module 03](Module-03) · **Time:** about 6–7 hours
+> **Level:** Intermediate · **Prerequisites:** [Module 12](/anuxlab/deep-learning-systems/wiki/Module-12), [Module 03](/anuxlab/deep-learning-systems/wiki/Module-03) · **Time:** about 6–7 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -80,7 +80,7 @@ The weights $\alpha_{t\cdot}$ form a probability distribution (the *alignment*);
 
 ## Worked example
 
-**Attention numerically.** Scores $\mathbf{e}=(2,1,0)$ over encoder states $\mathbf{h}_1=(1,0)$, $\mathbf{h}_2=(0,1)$, $\mathbf{h}_3=(1,1)$. $\boldsymbol\alpha=\operatorname{softmax}\mathbf{e}=(0.665,0.245,0.090)$, so $\mathbf{c}=0.665(1,0)+0.245(0,1)+0.090(1,1)=(0.755,0.335)$.
+**Attention numerically.** Scores $\mathbf{e}=(2,1,0)$ over encoder states $\mathbf{h}_1=(1,0)$, $\mathbf{h}_2=(0,1)$, $\mathbf{h}_3=(1,1)$. $\mathbf{\alpha}=\mathrm{softmax}\mathbf{e}=(0.665,0.245,0.090)$, so $\mathbf{c}=0.665(1,0)+0.245(0,1)+0.090(1,1)=(0.755,0.335)$.
 
 **Beam search ($B=2$) beating greedy.** Step 1: A 0.5, B 0.4, C 0.1. Greedy commits to A. Step 2: after A the best continuation has probability 0.4; after B it is 0.9. Sequence scores: greedy $A\!\to\!x$: $0.5\cdot0.4=0.20$; beam search keeps both A and B, finds $B\!\to\!x'$: $0.4\cdot0.9=0.36$, and returns it. Greedy's early commitment cost it a better overall sequence.
 
@@ -201,4 +201,4 @@ Not necessarily: they show where information is read, but other pathways and dow
 
 ---
 
-⬅️ [Module 12](Module-12) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 14](Module-14) ➡️
+⬅️ [Module 12](/anuxlab/deep-learning-systems/wiki/Module-12) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 14](/anuxlab/deep-learning-systems/wiki/Module-14) ➡️

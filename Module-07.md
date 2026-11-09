@@ -1,8 +1,8 @@
 # Module 07 — Feedforward Neural Networks and Backpropagation
 
-⬅️ [Module 06](Module-06) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 08](Module-08) ➡️
+⬅️ [Module 06](/anuxlab/deep-learning-systems/wiki/Module-06) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 08](/anuxlab/deep-learning-systems/wiki/Module-08) ➡️
 
-> **Level:** Intermediate · **Prerequisites:** Modules [02](Module-02), [05](Module-05), [06](Module-06) · **Time:** about 8–10 hours
+> **Level:** Intermediate · **Prerequisites:** Modules [02](/anuxlab/deep-learning-systems/wiki/Module-02), [05](/anuxlab/deep-learning-systems/wiki/Module-05), [06](/anuxlab/deep-learning-systems/wiki/Module-06) · **Time:** about 8–10 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -49,15 +49,15 @@ For a batch (rows are examples): $Z^{(\ell)}=A^{(\ell-1)}W^{(\ell)\top}+\mathbf{
 
 ### Backpropagation: chain-rule derivation
 
-Define the **error signal** $\boldsymbol\delta^{(\ell)}=\partial L/\partial\mathbf{z}^{(\ell)}$. At the output, $\boldsymbol\delta^{(\Lambda)}=\nabla_{\mathbf{a}}L\odot\phi'(\mathbf{z}^{(\Lambda)})$ — for softmax+cross-entropy simply $\mathbf{p}-\mathbf{y}$, for linear+MSE $\hat{\mathbf{y}}-\mathbf{y}$. Since $\mathbf{z}^{(\ell+1)}=W^{(\ell+1)}\phi(\mathbf{z}^{(\ell)})+\mathbf{b}^{(\ell+1)}$, the chain rule gives
+Define the **error signal** $\mathbf{\delta}^{(\ell)}=\partial L/\partial\mathbf{z}^{(\ell)}$. At the output, $\mathbf{\delta}^{(\Lambda)}=\nabla_{\mathbf{a}}L\odot\phi'(\mathbf{z}^{(\Lambda)})$ — for softmax+cross-entropy simply $\mathbf{p}-\mathbf{y}$, for linear+MSE $\hat{\mathbf{y}}-\mathbf{y}$. Since $\mathbf{z}^{(\ell+1)}=W^{(\ell+1)}\phi(\mathbf{z}^{(\ell)})+\mathbf{b}^{(\ell+1)}$, the chain rule gives
 
 $$
-\boldsymbol\delta^{(\ell)}=\Bigl(W^{(\ell+1)\top}\boldsymbol\delta^{(\ell+1)}\Bigr)\odot\phi'\bigl(\mathbf{z}^{(\ell)}\bigr),\qquad
-\frac{\partial L}{\partial W^{(\ell)}}=\boldsymbol\delta^{(\ell)}\mathbf{a}^{(\ell-1)\top},\qquad
-\frac{\partial L}{\partial\mathbf{b}^{(\ell)}}=\boldsymbol\delta^{(\ell)}.
+\mathbf{\delta}^{(\ell)}=\Bigl(W^{(\ell+1)\top}\mathbf{\delta}^{(\ell+1)}\Bigr)\odot\phi'\bigl(\mathbf{z}^{(\ell)}\bigr),\qquad
+\frac{\partial L}{\partial W^{(\ell)}}=\mathbf{\delta}^{(\ell)}\mathbf{a}^{(\ell-1)\top},\qquad
+\frac{\partial L}{\partial\mathbf{b}^{(\ell)}}=\mathbf{\delta}^{(\ell)}.
 $$
 
-Interpretation: $W^\top\boldsymbol\delta$ routes blame backwards along the same connections; $\phi'$ gates it by how sensitive the unit was. Repeated multiplication by $W^\top$ and $\phi'$ is why gradients vanish or explode with depth (Module 09).
+Interpretation: $W^\top\mathbf{\delta}$ routes blame backwards along the same connections; $\phi'$ gates it by how sensitive the unit was. Repeated multiplication by $W^\top$ and $\phi'$ is why gradients vanish or explode with depth (Module 09).
 
 ### Gradients in batch (matrix) form
 
@@ -67,13 +67,13 @@ For a mini-batch of size $B$ with mean loss: $\Delta^{(\ell)}=\bigl(\Delta^{(\el
 
 A single unit cannot compute XOR (Module 04). With two or three hidden units the model learns a representation in which the classes are separable; the figure shows a network trained from scratch by exactly the recursion above.
 
-![Training loss and learned XOR decision regions for a 2-3-1 tanh network](images/m07_xor_mlp.png)
+![Training loss and learned XOR decision regions for a 2-3-1 tanh network](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m07_xor_mlp.png)
 
 *Figure 7.1 — A 2–3–1 tanh network trained with full-batch gradient descent on XOR reaches loss ≈ 0.001 and carves a non-linear decision region. Original figure computed with NumPy backprop (`figures/make_figs_1.py`).*
 
 ### Regression and classification output layers
 
-| Task | Output activation | Loss | $\boldsymbol\delta^{(\Lambda)}$ |
+| Task | Output activation | Loss | $\mathbf{\delta}^{(\Lambda)}$ |
 |---|---|---|---|
 | Regression | identity | MSE | $\hat y-y$ |
 | Binary | sigmoid | BCE | $\hat p-y$ |
@@ -85,11 +85,11 @@ Loop: shuffle → mini-batches → forward → loss → backward → optimiser s
 
 ## Worked example
 
-Network $2\to2\to1$, ReLU hidden, linear output, MSE $L=\tfrac12(\hat y-y)^2$. Take $\mathbf{x}=(1,2)$, $y=1$, $W^{(1)}=\begin{pmatrix}0.1&0.2\\0.3&0.4\end{pmatrix}$, $\mathbf{b}^{(1)}=\mathbf{0}$, $W^{(2)}=(0.5,\,-0.5)$, $b^{(2)}=0$.
+Network $2\to2\to1$, ReLU hidden, linear output, MSE $L=\frac12(\hat y-y)^2$. Take $\mathbf{x}=(1,2)$, $y=1$, $W^{(1)}=\begin{pmatrix}0.1&0.2\\0.3&0.4\end{pmatrix}$, $\mathbf{b}^{(1)}=\mathbf{0}$, $W^{(2)}=(0.5,\,-0.5)$, $b^{(2)}=0$.
 
-**Forward:** $\mathbf{z}^{(1)}=(0.5,1.1)$; $\mathbf{a}^{(1)}=(0.5,1.1)$ (both positive); $\hat y=0.25-0.55=-0.3$; $L=\tfrac12(1.3)^2=0.845$.
+**Forward:** $\mathbf{z}^{(1)}=(0.5,1.1)$; $\mathbf{a}^{(1)}=(0.5,1.1)$ (both positive); $\hat y=0.25-0.55=-0.3$; $L=\frac12(1.3)^2=0.845$.
 
-**Backward:** $\delta^{(2)}=\hat y-y=-1.3$. $\partial L/\partial W^{(2)}=\delta^{(2)}\mathbf{a}^{(1)\top}=(-0.65,-1.43)$, $\partial L/\partial b^{(2)}=-1.3$. Then $\boldsymbol\delta^{(1)}=(W^{(2)\top}\delta^{(2)})\odot\mathbb{1}[\mathbf{z}^{(1)}>0]=(-0.65,\,0.65)$, so $\partial L/\partial W^{(1)}=\boldsymbol\delta^{(1)}\mathbf{x}^\top=\begin{pmatrix}-0.65&-1.3\\0.65&1.3\end{pmatrix}$, $\partial L/\partial\mathbf{b}^{(1)}=(-0.65,0.65)$.
+**Backward:** $\delta^{(2)}=\hat y-y=-1.3$. $\partial L/\partial W^{(2)}=\delta^{(2)}\mathbf{a}^{(1)\top}=(-0.65,-1.43)$, $\partial L/\partial b^{(2)}=-1.3$. Then $\mathbf{\delta}^{(1)}=(W^{(2)\top}\delta^{(2)})\odot\mathbb{1}[\mathbf{z}^{(1)}>0]=(-0.65,\,0.65)$, so $\partial L/\partial W^{(1)}=\mathbf{\delta}^{(1)}\mathbf{x}^\top=\begin{pmatrix}-0.65&-1.3\\0.65&1.3\end{pmatrix}$, $\partial L/\partial\mathbf{b}^{(1)}=(-0.65,0.65)$.
 
 **Check:** $\hat y$ depends on $W^{(2)}_1$ with slope $a_1=0.5$, so $\partial L/\partial W^{(2)}_1=(\hat y-y)\cdot0.5=-0.65$ ✓.
 
@@ -122,7 +122,7 @@ Validate with `num_grad` from Module 02: perturb one weight, compare $\frac{L(w+
 ## Advanced topics
 
 - **Computational cost:** backward ≈ 2× forward FLOPs; activation memory scales with depth × batch.
-- **Initialisation and normalisation** keep $\boldsymbol\delta$ well scaled (Module 09).
+- **Initialisation and normalisation** keep $\mathbf{\delta}$ well scaled (Module 09).
 - **Skip connections** add identity paths to the recursion (Module 09).
 - **Neural tangent kernel / lazy training:** in the infinite-width limit with suitable scaling, training linearises; finite networks learn features.
 - **Per-example gradients** for differential privacy and influence functions.
@@ -141,14 +141,14 @@ Validate with `num_grad` from Module 02: perturb one weight, compare $\frac{L(w+
 <details>
 <summary><b>Q1. Why is backprop efficient compared with differentiating each weight separately?</b></summary>
 
-Reverse-mode reuses $\boldsymbol\delta^{(\ell+1)}$ for every gradient in layer $\ell$ and earlier; total cost is $O(\#\text{weights})$ rather than $O(\#\text{weights}^2)$.
+Reverse-mode reuses $\mathbf{\delta}^{(\ell+1)}$ for every gradient in layer $\ell$ and earlier; total cost is $O(\#\text{weights})$ rather than $O(\#\text{weights}^2)$.
 
 </details>
 
 <details>
-<summary><b>Q2. Derive $\boldsymbol\delta^{(\ell)}$ in terms of $\boldsymbol\delta^{(\ell+1)}$.</b></summary>
+<summary><b>Q2. Derive $\mathbf{\delta}^{(\ell)}$ in terms of $\mathbf{\delta}^{(\ell+1)}$.</b></summary>
 
-$\boldsymbol\delta^{(\ell)}=\bigl(\partial\mathbf{z}^{(\ell+1)}/\partial\mathbf{z}^{(\ell)}\bigr)^\top\boldsymbol\delta^{(\ell+1)}=\bigl(W^{(\ell+1)}\operatorname{diag}\phi'\bigr)^\top\boldsymbol\delta^{(\ell+1)}$, i.e. $(W^{(\ell+1)\top}\boldsymbol\delta^{(\ell+1)})\odot\phi'(\mathbf{z}^{(\ell)})$.
+$\mathbf{\delta}^{(\ell)}=\bigl(\partial\mathbf{z}^{(\ell+1)}/\partial\mathbf{z}^{(\ell)}\bigr)^\top\mathbf{\delta}^{(\ell+1)}=\bigl(W^{(\ell+1)}\mathrm{diag}\phi'\bigr)^\top\mathbf{\delta}^{(\ell+1)}$, i.e. $(W^{(\ell+1)\top}\mathbf{\delta}^{(\ell+1)})\odot\phi'(\mathbf{z}^{(\ell)})$.
 
 </details>
 
@@ -190,7 +190,7 @@ Stored forward activations $\mathbf{a}^{(\ell)}$ needed for $\partial L/\partial
 <details>
 <summary><b>Q8. How would you verify your own backprop implementation?</b></summary>
 
-Compare with central finite differences on a tiny network in float64; expect relative error $\lesssim10^{-6}$.
+Compare with central finite differences on a tiny network in float64; expect relative error $\le 10^{-6}$.
 
 </details>
 
@@ -204,4 +204,4 @@ Compare with central finite differences on a tiny network in float64; expect rel
 
 ---
 
-⬅️ [Module 06](Module-06) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 08](Module-08) ➡️
+⬅️ [Module 06](/anuxlab/deep-learning-systems/wiki/Module-06) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 08](/anuxlab/deep-learning-systems/wiki/Module-08) ➡️

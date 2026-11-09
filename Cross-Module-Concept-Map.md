@@ -45,13 +45,13 @@ flowchart TD
 
 | Idea | Where it appears | Why it matters |
 |---|---|---|
-| Chain rule / reverse-mode autodiff | [02](Module-02), [07](Module-07), [12](Module-12) (BPTT), [18](Module-18) (reparameterization) | the single algorithm behind all training |
-| Maximum likelihood = cross-entropy = KL | [03](Module-03), [06](Module-06), [13](Module-13), [23](Module-23) | explains almost every loss function |
-| Gradient flow and identity paths | [05](Module-05), [09](Module-09), [12](Module-12) (LSTM), [14](Module-14) | why deep and long models are trainable |
-| Attention as soft lookup | [13](Module-13), [14](Module-14), [21](Module-21) (GAT), [20](Module-20) (cross-attention) | content-based routing of information |
-| Low-rank structure | [01](Module-01), [16](Module-16) (PCA), [22](Module-22) (LoRA), [23](Module-23) | compression and efficient adaptation |
-| Softmax over candidates | [05](Module-05), [14](Module-14), [17](Module-17) (InfoNCE), [23](Module-23) | turns scores into choices |
-| Noise as a training signal | [10](Module-10) (dropout), [16](Module-16) (DAE), [20](Module-20) (diffusion) | regularization and generative modelling |
-| Divergences between distributions | [03](Module-03), [18](Module-18) (KL), [19](Module-19) (JS, Wasserstein) | what generative models actually minimise |
-| Equivariance and weight sharing | [11](Module-11), [12](Module-12), [21](Module-21) | inductive bias for data structure |
-| Scale: data, parameters, compute | [10](Module-10), [22](Module-22), [23](Module-23) | scaling laws and compute-optimal training |
+| Chain rule / reverse-mode autodiff | [02](/anuxlab/deep-learning-systems/wiki/Module-02), [07](/anuxlab/deep-learning-systems/wiki/Module-07), [12](/anuxlab/deep-learning-systems/wiki/Module-12) (BPTT), [18](/anuxlab/deep-learning-systems/wiki/Module-18) (reparameterization) | the single algorithm behind all training |
+| Maximum likelihood = cross-entropy = KL | [03](/anuxlab/deep-learning-systems/wiki/Module-03), [06](/anuxlab/deep-learning-systems/wiki/Module-06), [13](/anuxlab/deep-learning-systems/wiki/Module-13), [23](/anuxlab/deep-learning-systems/wiki/Module-23) | explains almost every loss function |
+| Gradient flow and identity paths | [05](/anuxlab/deep-learning-systems/wiki/Module-05), [09](/anuxlab/deep-learning-systems/wiki/Module-09), [12](/anuxlab/deep-learning-systems/wiki/Module-12) (LSTM), [14](/anuxlab/deep-learning-systems/wiki/Module-14) | why deep and long models are trainable |
+| Attention as soft lookup | [13](/anuxlab/deep-learning-systems/wiki/Module-13), [14](/anuxlab/deep-learning-systems/wiki/Module-14), [21](/anuxlab/deep-learning-systems/wiki/Module-21) (GAT), [20](/anuxlab/deep-learning-systems/wiki/Module-20) (cross-attention) | content-based routing of information |
+| Low-rank structure | [01](/anuxlab/deep-learning-systems/wiki/Module-01), [16](/anuxlab/deep-learning-systems/wiki/Module-16) (PCA), [22](/anuxlab/deep-learning-systems/wiki/Module-22) (LoRA), [23](/anuxlab/deep-learning-systems/wiki/Module-23) | compression and efficient adaptation |
+| Softmax over candidates | [05](/anuxlab/deep-learning-systems/wiki/Module-05), [14](/anuxlab/deep-learning-systems/wiki/Module-14), [17](/anuxlab/deep-learning-systems/wiki/Module-17) (InfoNCE), [23](/anuxlab/deep-learning-systems/wiki/Module-23) | turns scores into choices |
+| Noise as a training signal | [10](/anuxlab/deep-learning-systems/wiki/Module-10) (dropout), [16](/anuxlab/deep-learning-systems/wiki/Module-16) (DAE), [20](/anuxlab/deep-learning-systems/wiki/Module-20) (diffusion) | regularization and generative modelling |
+| Divergences between distributions | [03](/anuxlab/deep-learning-systems/wiki/Module-03), [18](/anuxlab/deep-learning-systems/wiki/Module-18) (KL), [19](/anuxlab/deep-learning-systems/wiki/Module-19) (JS, Wasserstein) | what generative models actually minimise |
+| Equivariance and weight sharing | [11](/anuxlab/deep-learning-systems/wiki/Module-11), [12](/anuxlab/deep-learning-systems/wiki/Module-12), [21](/anuxlab/deep-learning-systems/wiki/Module-21) | inductive bias for data structure |
+| Scale: data, parameters, compute | [10](/anuxlab/deep-learning-systems/wiki/Module-10), [22](/anuxlab/deep-learning-systems/wiki/Module-22), [23](/anuxlab/deep-learning-systems/wiki/Module-23) | scaling laws and compute-optimal training |

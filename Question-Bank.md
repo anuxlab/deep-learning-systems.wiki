@@ -8,7 +8,7 @@ Every module ends with conceptual questions and collapsible answers. This page i
 <details>
 <summary><b>P1. Why can a 100-layer pre-LN residual Transformer train, while a 100-layer plain sigmoid MLP cannot? (Modules 05, 09, 14)</b></summary>
 
-In the sigmoid MLP the backward signal is multiplied at every layer by $\operatorname{diag}(\sigma')W^\top$ with $\sigma'\le\tfrac14$, so gradients shrink roughly like $0.25^{L}$ (times weight gains). In a residual block the Jacobian is $I+\partial F/\partial\mathbf{x}$, so an identity term carries the gradient unattenuated to every layer; pre-LN keeps that identity path free of normalisation, and ReLU/GELU, scaled initialisation and LayerNorm keep each branch's gain near one.
+In the sigmoid MLP the backward signal is multiplied at every layer by $\mathrm{diag}(\sigma')W^\top$ with $\sigma'\le\frac14$, so gradients shrink roughly like $0.25^{L}$ (times weight gains). In a residual block the Jacobian is $I+\partial F/\partial\mathbf{x}$, so an identity term carries the gradient unattenuated to every layer; pre-LN keeps that identity path free of normalisation, and ReLU/GELU, scaled initialisation and LayerNorm keep each branch's gain near one.
 
 </details>
 
@@ -29,7 +29,7 @@ LoRA constrains the weight update to $\Delta W=BA$ with rank $\le r$. For a *giv
 <details>
 <summary><b>P4. Why does attention divide by $\sqrt{d_k}$, and how is that argument related to He/Xavier initialisation? (Modules 09, 14)</b></summary>
 
-Both are variance-preservation arguments: a sum of $n$ independent unit-variance products has variance $n$. Initialisation sets $\operatorname{Var}(w)=1/n_{in}$ (or $2/n_{in}$ for ReLU) so layer outputs keep their scale; attention divides $\mathbf{q}^\top\mathbf{k}$ by $\sqrt{d_k}$ so the logits entering softmax keep unit variance and the softmax does not saturate.
+Both are variance-preservation arguments: a sum of $n$ independent unit-variance products has variance $n$. Initialisation sets $\mathrm{Var}(w)=1/n_{in}$ (or $2/n_{in}$ for ReLU) so layer outputs keep their scale; attention divides $\mathbf{q}^\top\mathbf{k}$ by $\sqrt{d_k}$ so the logits entering softmax keep unit variance and the softmax does not saturate.
 
 </details>
 
@@ -77,7 +77,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 
 ## Index of module questions
 
-### [Module 01 — Linear algebra & tensors](Module-01#conceptual-questions-and-answers)
+### [Module 01 — Linear algebra & tensors](/anuxlab/deep-learning-systems/wiki/Module-01#conceptual-questions-and-answers)
 
 - Q1. Why does adding a bias vector $b\in\mathbb{R}^{d_{out}}$ to a $B\times d_{out}$ matrix work, and what would go wrong if it were shaped $(B,)$?
 - Q2. Dot product versus cosine similarity — when do you use which?
@@ -90,7 +90,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q9. Why does a large condition number slow down gradient descent?
 - Q10. Is $AB=BA$? Why does it matter for network design?
 
-### [Module 02 — Calculus & autodiff](Module-02#conceptual-questions-and-answers)
+### [Module 02 — Calculus & autodiff](/anuxlab/deep-learning-systems/wiki/Module-02#conceptual-questions-and-answers)
 
 - Q1. Why does the negative gradient give the direction of steepest descent?
 - Q2. Why is reverse mode used for training and not forward mode?
@@ -103,7 +103,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q9. Why does activation memory dominate training memory, and how does checkpointing help?
 - Q10. How would you detect a wrong backward implementation?
 
-### [Module 03 — Probability & information theory](Module-03#conceptual-questions-and-answers)
+### [Module 03 — Probability & information theory](/anuxlab/deep-learning-systems/wiki/Module-03#conceptual-questions-and-answers)
 
 - Q1. Why is minimising cross-entropy equivalent to maximum likelihood?
 - Q2. Why does MSE correspond to Gaussian noise?
@@ -116,7 +116,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q9. What does mutual information measure and why is it $\ge 0$?
 - Q10. A model assigns probability 0.01 to the true class. Compare MSE and cross-entropy gradients.
 
-### [Module 04 — Neurons & perceptrons](Module-04#conceptual-questions-and-answers)
+### [Module 04 — Neurons & perceptrons](/anuxlab/deep-learning-systems/wiki/Module-04#conceptual-questions-and-answers)
 
 - Q1. What is the role of the bias?
 - Q2. How do excitatory and inhibitory inputs map to weights?
@@ -127,7 +127,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q7. What changes between the perceptron and logistic regression?
 - Q8. What happens if you run the perceptron on non-separable data?
 
-### [Module 05 — Activations & expressivity](Module-05#conceptual-questions-and-answers)
+### [Module 05 — Activations & expressivity](/anuxlab/deep-learning-systems/wiki/Module-05#conceptual-questions-and-answers)
 
 - Q1. Why can't a deep network of purely linear layers do better than one layer?
 - Q2. Why did ReLU help train deep networks?
@@ -139,7 +139,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q8. How does GELU differ from ReLU conceptually?
 - Q9. Why is tanh usually preferred to sigmoid for hidden units in old-style networks?
 
-### [Module 06 — Losses & gradient descent](Module-06#conceptual-questions-and-answers)
+### [Module 06 — Losses & gradient descent](/anuxlab/deep-learning-systems/wiki/Module-06#conceptual-questions-and-answers)
 
 - Q1. Why not directly minimise the 0–1 loss?
 - Q2. When would you choose MAE or Huber over MSE?
@@ -151,10 +151,10 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q8. Why is the gradient of cross-entropy w.r.t. logits well behaved when the model is wrong?
 - Q9. Does a lower training loss always mean a better model?
 
-### [Module 07 — MLPs & backpropagation](Module-07#conceptual-questions-and-answers)
+### [Module 07 — MLPs & backpropagation](/anuxlab/deep-learning-systems/wiki/Module-07#conceptual-questions-and-answers)
 
 - Q1. Why is backprop efficient compared with differentiating each weight separately?
-- Q2. Derive $\boldsymbol\delta^{(\ell)}$ in terms of $\boldsymbol\delta^{(\ell+1)}$.
+- Q2. Derive $\mathbf{\delta}^{(\ell)}$ in terms of $\mathbf{\delta}^{(\ell+1)}$.
 - Q3. Why must weights not all be initialised to the same value?
 - Q4. Why does the bias gradient sum over the batch?
 - Q5. How does a hidden layer solve XOR?
@@ -162,7 +162,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q7. What dominates the memory use of backprop?
 - Q8. How would you verify your own backprop implementation?
 
-### [Module 08 — Optimization & loss landscapes](Module-08#conceptual-questions-and-answers)
+### [Module 08 — Optimization & loss landscapes](/anuxlab/deep-learning-systems/wiki/Module-08#conceptual-questions-and-answers)
 
 - Q1. Why does momentum help in narrow valleys?
 - Q2. Derive the effective step size of momentum under a constant gradient.
@@ -174,7 +174,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q8. Which iteration count scaling do plain GD and momentum have on quadratics?
 - Q9. When might SGD+momentum outperform Adam?
 
-### [Module 09 — Initialization & normalization](Module-09#conceptual-questions-and-answers)
+### [Module 09 — Initialization & normalization](/anuxlab/deep-learning-systems/wiki/Module-09#conceptual-questions-and-answers)
 
 - Q1. Derive He initialisation.
 - Q2. Why does zero initialisation fail?
@@ -186,7 +186,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q8. When do you choose GroupNorm?
 - Q9. How does RMSNorm differ from LayerNorm?
 
-### [Module 10 — Regularization & generalization](Module-10#conceptual-questions-and-answers)
+### [Module 10 — Regularization & generalization](/anuxlab/deep-learning-systems/wiki/Module-10#conceptual-questions-and-answers)
 
 - Q1. State the bias–variance decomposition and say what each term means.
 - Q2. Why does L2 regularisation shrink weights, and how is it a prior?
@@ -199,7 +199,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q9. What does label smoothing do to the logits?
 - Q10. Why can networks that fit random labels still generalise on real data?
 
-### [Module 11 — Convolutional networks](Module-11#conceptual-questions-and-answers)
+### [Module 11 — Convolutional networks](/anuxlab/deep-learning-systems/wiki/Module-11#conceptual-questions-and-answers)
 
 - Q1. Why do CNNs need fewer parameters than dense networks on images?
 - Q2. Derive the output size formula for $n=32$, $k=5$, $p=0$, $s=1$.
@@ -210,7 +210,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q7. How much does a depthwise separable convolution save?
 - Q8. Why use global average pooling?
 
-### [Module 12 — RNN, LSTM & GRU](Module-12#conceptual-questions-and-answers)
+### [Module 12 — RNN, LSTM & GRU](/anuxlab/deep-learning-systems/wiki/Module-12#conceptual-questions-and-answers)
 
 - Q1. Why do RNNs share weights across time?
 - Q2. Derive why gradients vanish in a vanilla RNN.
@@ -221,7 +221,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q7. When can you use a bidirectional RNN?
 - Q8. What does truncated BPTT trade off?
 
-### [Module 13 — Seq2seq & attention](Module-13#conceptual-questions-and-answers)
+### [Module 13 — Seq2seq & attention](/anuxlab/deep-learning-systems/wiki/Module-13#conceptual-questions-and-answers)
 
 - Q1. What is the bottleneck problem and how does attention solve it?
 - Q2. Why is softmax used for alignment weights?
@@ -232,7 +232,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q7. Why length-normalise beam scores?
 - Q8. Are attention weights explanations?
 
-### [Module 14 — Transformers](Module-14#conceptual-questions-and-answers)
+### [Module 14 — Transformers](/anuxlab/deep-learning-systems/wiki/Module-14#conceptual-questions-and-answers)
 
 - Q1. Why divide by $\sqrt{d_k}$?
 - Q2. Why is self-attention permutation-equivariant and what is the consequence?
@@ -244,7 +244,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q8. What is the time/memory complexity of self-attention and why does it matter?
 - Q9. Why are residual connections essential in Transformers?
 
-### [Module 15 — Positional encoding & attention variants](Module-15#conceptual-questions-and-answers)
+### [Module 15 — Positional encoding & attention variants](/anuxlab/deep-learning-systems/wiki/Module-15#conceptual-questions-and-answers)
 
 - Q1. Why add positional information at all?
 - Q2. What is the main advantage of sinusoidal over learned embeddings?
@@ -255,7 +255,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q7. Why are absolute one-hot positions a poor choice?
 - Q8. Does a longer context window mean the model uses all of it well?
 
-### [Module 16 — Autoencoders](Module-16#conceptual-questions-and-answers)
+### [Module 16 — Autoencoders](/anuxlab/deep-learning-systems/wiki/Module-16#conceptual-questions-and-answers)
 
 - Q1. Why does an autoencoder need a bottleneck or regulariser?
 - Q2. How is a linear autoencoder related to PCA?
@@ -265,7 +265,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q6. How would you test that learned features are useful?
 - Q7. What is the difference between sparse and undercomplete autoencoders?
 
-### [Module 17 — Self-supervised & contrastive](Module-17#conceptual-questions-and-answers)
+### [Module 17 — Self-supervised & contrastive](/anuxlab/deep-learning-systems/wiki/Module-17#conceptual-questions-and-answers)
 
 - Q1. Why is InfoNCE a classification loss?
 - Q2. What does temperature do?
@@ -276,7 +276,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q7. What are false negatives?
 - Q8. How does CLIP enable zero-shot classification?
 
-### [Module 18 — Variational autoencoders](Module-18#conceptual-questions-and-answers)
+### [Module 18 — Variational autoencoders](/anuxlab/deep-learning-systems/wiki/Module-18#conceptual-questions-and-answers)
 
 - Q1. Derive the ELBO.
 - Q2. Why is the reparameterisation trick needed?
@@ -287,7 +287,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q7. How does IWAE tighten the bound?
 - Q8. Compare the pathwise and score-function gradient estimators.
 
-### [Module 19 — GANs](Module-19#conceptual-questions-and-answers)
+### [Module 19 — GANs](/anuxlab/deep-learning-systems/wiki/Module-19#conceptual-questions-and-answers)
 
 - Q1. Derive the optimal discriminator.
 - Q2. What does the generator minimise when $D$ is optimal?
@@ -298,7 +298,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q7. Why might GAN training oscillate rather than converge?
 - Q8. What does FID measure and what are its weaknesses?
 
-### [Module 20 — Diffusion models](Module-20#conceptual-questions-and-answers)
+### [Module 20 — Diffusion models](/anuxlab/deep-learning-systems/wiki/Module-20#conceptual-questions-and-answers)
 
 - Q1. Derive $q(\mathbf{x}_t\mid\mathbf{x}_0)$.
 - Q2. Why is the training objective just noise prediction?
@@ -310,7 +310,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q8. What is the advantage of latent diffusion?
 - Q9. How does flow matching differ from DDPM?
 
-### [Module 21 — Graph neural networks](Module-21#conceptual-questions-and-answers)
+### [Module 21 — Graph neural networks](/anuxlab/deep-learning-systems/wiki/Module-21#conceptual-questions-and-answers)
 
 - Q1. Why must GNN layers be permutation-equivariant?
 - Q2. Why add self-loops and normalise in GCN?
@@ -321,7 +321,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q7. What property must a graph readout satisfy?
 - Q8. What does the Laplacian quadratic form $\mathbf{x}^\top L\mathbf{x}$ measure?
 
-### [Module 22 — Transfer & foundation models](Module-22#conceptual-questions-and-answers)
+### [Module 22 — Transfer & foundation models](/anuxlab/deep-learning-systems/wiki/Module-22#conceptual-questions-and-answers)
 
 - Q1. When should you freeze the backbone?
 - Q2. Why use a smaller learning rate for pretrained layers?
@@ -332,7 +332,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q7. What are the advantages of LoRA over full fine-tuning?
 - Q8. How do you detect negative transfer?
 
-### [Module 23 — LLMs & multimodal](Module-23#conceptual-questions-and-answers)
+### [Module 23 — LLMs & multimodal](/anuxlab/deep-learning-systems/wiki/Module-23#conceptual-questions-and-answers)
 
 - Q1. Why sub-word tokenisation?
 - Q2. Derive the $6ND$ rule.
@@ -345,7 +345,7 @@ A convolution is message passing on a grid graph where each node aggregates its 
 - Q9. Why do LLMs hallucinate?
 - Q10. How do vision-language models connect images to an LLM?
 
-### [Module 24 — Evaluation, robustness & efficiency](Module-24#conceptual-questions-and-answers)
+### [Module 24 — Evaluation, robustness & efficiency](/anuxlab/deep-learning-systems/wiki/Module-24#conceptual-questions-and-answers)
 
 - Q1. Why is accuracy misleading for imbalanced data, and what should you report?
 - Q2. ROC vs precision–recall curves?

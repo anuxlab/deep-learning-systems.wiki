@@ -4,7 +4,7 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 
 ## Part 1 · Mathematical foundations
 
-### [Module 01 — Linear Algebra, Vector Spaces and Tensor Mathematics](Module-01)
+### [Module 01 — Linear Algebra, Vector Spaces and Tensor Mathematics](/anuxlab/deep-learning-systems/wiki/Module-01)
 
 *Foundational · 6–8 hours*
 
@@ -21,11 +21,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 8. Positive-definite and positive-semidefinite matrices
 9. Tensor contractions and neural-network tensor layouts
 
-→ Read: [Module-01](Module-01#core-concepts-and-derivations) · [Q&A](Module-01#conceptual-questions-and-answers)
+→ Read: [Module-01](/anuxlab/deep-learning-systems/wiki/Module-01#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-01#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 02 — Calculus, Multivariable Calculus and Automatic Differentiation](Module-02)
+### [Module 02 — Calculus, Multivariable Calculus and Automatic Differentiation](/anuxlab/deep-learning-systems/wiki/Module-02)
 
 *Foundational · 7–9 hours*
 
@@ -43,11 +43,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 9. Matrix differentiation and shape-aware derivatives
 10. Finite-difference gradient checks
 
-→ Read: [Module-02](Module-02#core-concepts-and-derivations) · [Q&A](Module-02#conceptual-questions-and-answers)
+→ Read: [Module-02](/anuxlab/deep-learning-systems/wiki/Module-02#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-02#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 03 — Probability, Statistics and Information Theory](Module-03)
+### [Module 03 — Probability, Statistics and Information Theory](/anuxlab/deep-learning-systems/wiki/Module-03)
 
 *Foundational · 8–10 hours*
 
@@ -64,13 +64,13 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 8. Conditional entropy and Jensen's inequality
 9. Log-likelihood and probabilistic classification losses
 
-→ Read: [Module-03](Module-03#core-concepts-and-derivations) · [Q&A](Module-03#conceptual-questions-and-answers)
+→ Read: [Module-03](/anuxlab/deep-learning-systems/wiki/Module-03#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-03#conceptual-questions-and-answers)
 
 </details>
 
 ## Part 2 · Neural network fundamentals
 
-### [Module 04 — Biological Neurons, McCulloch–Pitts Neurons and Perceptrons](Module-04)
+### [Module 04 — Biological Neurons, McCulloch–Pitts Neurons and Perceptrons](/anuxlab/deep-learning-systems/wiki/Module-04)
 
 *Beginner · 5–6 hours*
 
@@ -88,11 +88,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 9. XOR as a non-linearly separable example
 10. Vector form of input, weights and bias
 
-→ Read: [Module-04](Module-04#core-concepts-and-derivations) · [Q&A](Module-04#conceptual-questions-and-answers)
+→ Read: [Module-04](/anuxlab/deep-learning-systems/wiki/Module-04#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-04#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 05 — Activation Functions, Neural Network Units and Expressivity](Module-05)
+### [Module 05 — Activation Functions, Neural Network Units and Expressivity](/anuxlab/deep-learning-systems/wiki/Module-05)
 
 *Beginner–Intermediate · 6–7 hours*
 
@@ -109,11 +109,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 8. Universal approximation theorem: statement, intuition and limitations
 9. Depth versus width and representation capacity
 
-→ Read: [Module-05](Module-05#core-concepts-and-derivations) · [Q&A](Module-05#conceptual-questions-and-answers)
+→ Read: [Module-05](/anuxlab/deep-learning-systems/wiki/Module-05#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-05#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 06 — Loss Functions, Gradient Descent and Empirical Risk Minimization](Module-06)
+### [Module 06 — Loss Functions, Gradient Descent and Empirical Risk Minimization](/anuxlab/deep-learning-systems/wiki/Module-06)
 
 *Intermediate · 7–8 hours*
 
@@ -130,11 +130,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 8. Learning rate and convergence
 9. Feature scaling and conditioning
 
-→ Read: [Module-06](Module-06#core-concepts-and-derivations) · [Q&A](Module-06#conceptual-questions-and-answers)
+→ Read: [Module-06](/anuxlab/deep-learning-systems/wiki/Module-06#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-06#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 07 — Feedforward Neural Networks and Backpropagation](Module-07)
+### [Module 07 — Feedforward Neural Networks and Backpropagation](/anuxlab/deep-learning-systems/wiki/Module-07)
 
 *Intermediate · 8–10 hours*
 
@@ -151,13 +151,13 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 8. Regression and classification output layers
 9. Training loop and gradient checking
 
-→ Read: [Module-07](Module-07#core-concepts-and-derivations) · [Q&A](Module-07#conceptual-questions-and-answers)
+→ Read: [Module-07](/anuxlab/deep-learning-systems/wiki/Module-07#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-07#conceptual-questions-and-answers)
 
 </details>
 
 ## Part 3 · Training deep networks
 
-### [Module 08 — Deep Network Optimization and Loss Landscapes](Module-08)
+### [Module 08 — Deep Network Optimization and Loss Landscapes](/anuxlab/deep-learning-systems/wiki/Module-08)
 
 *Intermediate–Advanced · 8–10 hours*
 
@@ -174,11 +174,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 8. Learning-rate schedules, warm-up and cosine decay
 9. Gradient clipping and optimizer diagnostics
 
-→ Read: [Module-08](Module-08#core-concepts-and-derivations) · [Q&A](Module-08#conceptual-questions-and-answers)
+→ Read: [Module-08](/anuxlab/deep-learning-systems/wiki/Module-08#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-08#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 09 — Weight Initialization, Normalization and Gradient Flow](Module-09)
+### [Module 09 — Weight Initialization, Normalization and Gradient Flow](/anuxlab/deep-learning-systems/wiki/Module-09)
 
 *Intermediate · 6–7 hours*
 
@@ -195,11 +195,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 8. Train/evaluation behaviour and small-batch issues
 9. Residual connections and identity gradient paths
 
-→ Read: [Module-09](Module-09#core-concepts-and-derivations) · [Q&A](Module-09#conceptual-questions-and-answers)
+→ Read: [Module-09](/anuxlab/deep-learning-systems/wiki/Module-09#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-09#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 10 — Regularization, Generalization and Learning Theory](Module-10)
+### [Module 10 — Regularization, Generalization and Learning Theory](/anuxlab/deep-learning-systems/wiki/Module-10)
 
 *Intermediate · 8–9 hours*
 
@@ -217,13 +217,13 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 9. Mixup, CutMix, RandAugment, AutoAugment and DropPath
 10. ERM, model capacity, VC dimension (conceptual), overparameterization and double descent
 
-→ Read: [Module-10](Module-10#core-concepts-and-derivations) · [Q&A](Module-10#conceptual-questions-and-answers)
+→ Read: [Module-10](/anuxlab/deep-learning-systems/wiki/Module-10#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-10#conceptual-questions-and-answers)
 
 </details>
 
 ## Part 4 · Core architectures
 
-### [Module 11 — Convolutional Neural Networks and Advanced CNN Architectures](Module-11)
+### [Module 11 — Convolutional Neural Networks and Advanced CNN Architectures](/anuxlab/deep-learning-systems/wiki/Module-11)
 
 *Intermediate · 9–10 hours*
 
@@ -244,11 +244,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 12. 1D signals and 3D video/volumetric data
 13. MNIST, CIFAR-10/100, ImageNet, COCO and PASCAL VOC
 
-→ Read: [Module-11](Module-11#core-concepts-and-derivations) · [Q&A](Module-11#conceptual-questions-and-answers)
+→ Read: [Module-11](/anuxlab/deep-learning-systems/wiki/Module-11#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-11#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 12 — Recurrent Neural Networks, LSTM and GRU](Module-12)
+### [Module 12 — Recurrent Neural Networks, LSTM and GRU](/anuxlab/deep-learning-systems/wiki/Module-12)
 
 *Intermediate · 8–9 hours*
 
@@ -267,11 +267,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 10. LSTM cell/hidden state and forget/input/output gates
 11. GRU update/reset gates and LSTM comparison
 
-→ Read: [Module-12](Module-12#core-concepts-and-derivations) · [Q&A](Module-12#conceptual-questions-and-answers)
+→ Read: [Module-12](/anuxlab/deep-learning-systems/wiki/Module-12#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-12#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 13 — Sequence-to-Sequence Learning and Attention Mechanisms](Module-13)
+### [Module 13 — Sequence-to-Sequence Learning and Attention Mechanisms](/anuxlab/deep-learning-systems/wiki/Module-13)
 
 *Intermediate · 6–7 hours*
 
@@ -288,11 +288,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 8. RNN attention and image captioning with attention
 9. Alternative image-captioning modelling choices
 
-→ Read: [Module-13](Module-13#core-concepts-and-derivations) · [Q&A](Module-13#conceptual-questions-and-answers)
+→ Read: [Module-13](/anuxlab/deep-learning-systems/wiki/Module-13#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-13#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 14 — Transformer Architecture and Self-Attention](Module-14)
+### [Module 14 — Transformer Architecture and Self-Attention](/anuxlab/deep-learning-systems/wiki/Module-14)
 
 *Advanced · 10–12 hours*
 
@@ -311,11 +311,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 10. Encoder/decoder blocks and cross-attention
 11. Autoregressive versus bidirectional patterns
 
-→ Read: [Module-14](Module-14#core-concepts-and-derivations) · [Q&A](Module-14#conceptual-questions-and-answers)
+→ Read: [Module-14](/anuxlab/deep-learning-systems/wiki/Module-14#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-14#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 15 — Positional Encoding and Modern Attention Variants](Module-15)
+### [Module 15 — Positional Encoding and Modern Attention Variants](/anuxlab/deep-learning-systems/wiki/Module-15)
 
 *Advanced · 7–8 hours*
 
@@ -333,13 +333,13 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 9. ALiBi
 10. Context length and position extrapolation
 
-→ Read: [Module-15](Module-15#core-concepts-and-derivations) · [Q&A](Module-15#conceptual-questions-and-answers)
+→ Read: [Module-15](/anuxlab/deep-learning-systems/wiki/Module-15#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-15#conceptual-questions-and-answers)
 
 </details>
 
 ## Part 5 · Representation and generative learning
 
-### [Module 16 — Autoencoders and Representation Learning](Module-16)
+### [Module 16 — Autoencoders and Representation Learning](/anuxlab/deep-learning-systems/wiki/Module-16)
 
 *Intermediate · 6–7 hours*
 
@@ -357,11 +357,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 9. Target sparsity and KL penalty
 10. Reconstruction quality versus semantic usefulness
 
-→ Read: [Module-16](Module-16#core-concepts-and-derivations) · [Q&A](Module-16#conceptual-questions-and-answers)
+→ Read: [Module-16](/anuxlab/deep-learning-systems/wiki/Module-16#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-16#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 17 — Self-Supervised, Contrastive and Metric Learning](Module-17)
+### [Module 17 — Self-Supervised, Contrastive and Metric Learning](/anuxlab/deep-learning-systems/wiki/Module-17)
 
 *Advanced · 8–9 hours*
 
@@ -378,11 +378,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 8. SimCLR and MoCo mechanisms
 9. Linear-probe and kNN-probe evaluation
 
-→ Read: [Module-17](Module-17#core-concepts-and-derivations) · [Q&A](Module-17#conceptual-questions-and-answers)
+→ Read: [Module-17](/anuxlab/deep-learning-systems/wiki/Module-17#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-17#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 18 — Variational Autoencoders and Probabilistic Generative Models](Module-18)
+### [Module 18 — Variational Autoencoders and Probabilistic Generative Models](/anuxlab/deep-learning-systems/wiki/Module-18)
 
 *Advanced · 9–10 hours*
 
@@ -399,11 +399,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 8. ELBO derivation and interpretation
 9. Fully connected VAE and latent sampling
 
-→ Read: [Module-18](Module-18#core-concepts-and-derivations) · [Q&A](Module-18#conceptual-questions-and-answers)
+→ Read: [Module-18](/anuxlab/deep-learning-systems/wiki/Module-18#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-18#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 19 — Generative Adversarial Networks and Variants](Module-19)
+### [Module 19 — Generative Adversarial Networks and Variants](/anuxlab/deep-learning-systems/wiki/Module-19)
 
 *Advanced · 9–10 hours*
 
@@ -423,11 +423,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 11. Wasserstein objective and gradient penalty
 12. Conditional GAN and label-conditioned generation
 
-→ Read: [Module-19](Module-19#core-concepts-and-derivations) · [Q&A](Module-19#conceptual-questions-and-answers)
+→ Read: [Module-19](/anuxlab/deep-learning-systems/wiki/Module-19#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-19#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 20 — Diffusion Models and Denoising Diffusion Probabilistic Models](Module-20)
+### [Module 20 — Diffusion Models and Denoising Diffusion Probabilistic Models](/anuxlab/deep-learning-systems/wiki/Module-20)
 
 *Advanced · 10–12 hours*
 
@@ -448,13 +448,13 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 12. Skip connections and low-resolution attention
 13. EMA and applications
 
-→ Read: [Module-20](Module-20#core-concepts-and-derivations) · [Q&A](Module-20#conceptual-questions-and-answers)
+→ Read: [Module-20](/anuxlab/deep-learning-systems/wiki/Module-20#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-20#conceptual-questions-and-answers)
 
 </details>
 
 ## Part 6 · Specialised, modern and responsible deep learning
 
-### [Module 21 — Graph Neural Networks and Graph Convolutional Networks](Module-21)
+### [Module 21 — Graph Neural Networks and Graph Convolutional Networks](/anuxlab/deep-learning-systems/wiki/Module-21)
 
 *Advanced · 8–9 hours*
 
@@ -473,11 +473,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 10. GCN self-loops and degree normalization
 11. Numerical GCN example and applications
 
-→ Read: [Module-21](Module-21#core-concepts-and-derivations) · [Q&A](Module-21#conceptual-questions-and-answers)
+→ Read: [Module-21](/anuxlab/deep-learning-systems/wiki/Module-21#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-21#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 22 — Transfer Learning, Domain Adaptation and Foundation Models](Module-22)
+### [Module 22 — Transfer Learning, Domain Adaptation and Foundation Models](/anuxlab/deep-learning-systems/wiki/Module-22)
 
 *Intermediate · 6–7 hours*
 
@@ -494,11 +494,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 8. Adapters, LoRA and QLoRA
 9. Data, compute and evaluation considerations
 
-→ Read: [Module-22](Module-22#core-concepts-and-derivations) · [Q&A](Module-22#conceptual-questions-and-answers)
+→ Read: [Module-22](/anuxlab/deep-learning-systems/wiki/Module-22#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-22#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 23 — Large Language Models and Multimodal Deep Learning](Module-23)
+### [Module 23 — Large Language Models and Multimodal Deep Learning](/anuxlab/deep-learning-systems/wiki/Module-23)
 
 *Advanced · 10–12 hours*
 
@@ -518,11 +518,11 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 11. Multimodal tokens, cross-attention and shared spaces
 12. Evaluation, hallucination, bias, privacy and safety
 
-→ Read: [Module-23](Module-23#core-concepts-and-derivations) · [Q&A](Module-23#conceptual-questions-and-answers)
+→ Read: [Module-23](/anuxlab/deep-learning-systems/wiki/Module-23#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-23#conceptual-questions-and-answers)
 
 </details>
 
-### [Module 24 — Evaluation, Explainability, Robustness and Efficient Deep Learning](Module-24)
+### [Module 24 — Evaluation, Explainability, Robustness and Efficient Deep Learning](/anuxlab/deep-learning-systems/wiki/Module-24)
 
 *Intermediate–Advanced · 9–10 hours*
 
@@ -542,6 +542,6 @@ The full curriculum: six parts, 24 modules and the original **244 lesson topics*
 11. Mixed precision, accumulation and checkpointing
 12. Pruning, quantization, distillation and deployment
 
-→ Read: [Module-24](Module-24#core-concepts-and-derivations) · [Q&A](Module-24#conceptual-questions-and-answers)
+→ Read: [Module-24](/anuxlab/deep-learning-systems/wiki/Module-24#core-concepts-and-derivations) · [Q&A](/anuxlab/deep-learning-systems/wiki/Module-24#conceptual-questions-and-answers)
 
 </details>

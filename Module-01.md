@@ -1,6 +1,6 @@
 # Module 01 — Linear Algebra, Vector Spaces and Tensor Mathematics
 
-⬅️ [Home](Home) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 02](Module-02) ➡️
+⬅️ [Home](/anuxlab/deep-learning-systems/wiki/Home) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 02](/anuxlab/deep-learning-systems/wiki/Module-02) ➡️
 
 > **Level:** Foundational · **Prerequisites:** school algebra and coordinate geometry · **Time:** about 6–8 hours
 
@@ -35,7 +35,7 @@ After this module you should be able to:
 
 **A matrix is a machine.** Feed in a vector, get a vector out. Geometrically a matrix stretches, rotates and reflects space. The figure below shows a $2\times2$ matrix turning the unit circle into an ellipse; the ellipse's axes are the matrix's *singular directions*, which we derive later.
 
-![Unit circle mapped to an ellipse by a 2x2 matrix, with singular vectors](images/m01_svd_geometry.png)
+![Unit circle mapped to an ellipse by a 2x2 matrix, with singular vectors](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m01_svd_geometry.png)
 
 *Figure 1.1 — A matrix $A$ maps the unit circle to an ellipse. The semi-axes are $\sigma_i\mathbf{u}_i$. Original figure computed for this wiki (`figures/make_figs_1.py`).*
 
@@ -66,17 +66,17 @@ The dot product $\mathbf{x}^\top\mathbf{y}=\sum_i x_iy_i=\lVert\mathbf{x}\rVert_
 
 ### Norms, distances, orthogonality and projections
 
-For $p\ge1$, $\lVert\mathbf{x}\rVert_p=\left(\sum_i\lvert x_i\rvert^p\right)^{1/p}$. The $\ell_2$ norm is Euclidean length; $\ell_1$ promotes sparsity; $\ell_\infty=\max_i\lvert x_i\rvert$. For matrices, the Frobenius norm is $\lVert A\rVert_F=\sqrt{\sum_{ij}A_{ij}^2}=\sqrt{\operatorname{tr}(A^\top A)}$.
+For $p\ge1$, $\lVert\mathbf{x}\rVert_p=\left(\sum_i\lvert x_i\rvert^p\right)^{1/p}$. The $\ell_2$ norm is Euclidean length; $\ell_1$ promotes sparsity; $\ell_\infty=\max_i\lvert x_i\rvert$. For matrices, the Frobenius norm is $\lVert A\rVert_F=\sqrt{\sum_{ij}A_{ij}^2}=\sqrt{\mathrm{tr}(A^\top A)}$.
 
 **Cauchy–Schwarz** $\lvert\mathbf{x}^\top\mathbf{y}\rvert\le\lVert\mathbf{x}\rVert\lVert\mathbf{y}\rVert$ follows by noting $\lVert\mathbf{x}-t\mathbf{y}\rVert^2\ge0$ for all $t$ is a quadratic in $t$ with non-positive discriminant. It guarantees $\cos\theta\in[-1,1]$.
 
 Vectors are **orthogonal** when $\mathbf{x}^\top\mathbf{y}=0$. The **projection** of $\mathbf{x}$ onto the line spanned by $\mathbf{w}$ is found by requiring the residual to be orthogonal to $\mathbf{w}$:
 
 $$
-\mathbf{x}-t\mathbf{w}\perp\mathbf{w}\;\Longrightarrow\;(\mathbf{x}-t\mathbf{w})^\top\mathbf{w}=0\;\Longrightarrow\;t=\frac{\mathbf{x}^\top\mathbf{w}}{\mathbf{w}^\top\mathbf{w}},\qquad \operatorname{proj}_{\mathbf{w}}\mathbf{x}=\frac{\mathbf{x}^\top\mathbf{w}}{\mathbf{w}^\top\mathbf{w}}\,\mathbf{w}.
+\mathbf{x}-t\mathbf{w}\perp\mathbf{w}\;\Longrightarrow\;(\mathbf{x}-t\mathbf{w})^\top\mathbf{w}=0\;\Longrightarrow\;t=\frac{\mathbf{x}^\top\mathbf{w}}{\mathbf{w}^\top\mathbf{w}},\qquad \mathrm{proj}_{\mathbf{w}}\mathbf{x}=\frac{\mathbf{x}^\top\mathbf{w}}{\mathbf{w}^\top\mathbf{w}}\,\mathbf{w}.
 $$
 
-The same idea, applied to a subspace spanned by the columns of $A$, gives the least-squares solution $\hat{\boldsymbol{\beta}}=(A^\top A)^{-1}A^\top\mathbf{y}$ — the normal equations (Module 06).
+The same idea, applied to a subspace spanned by the columns of $A$, gives the least-squares solution $\hat{\mathbf{w}}=(A^\top A)^{-1}A^\top\mathbf{y}$ — the normal equations (Module 06).
 
 ### Linear independence, span, basis, rank, null space
 
@@ -85,7 +85,7 @@ Vectors are **linearly independent** if $\sum_ic_i\mathbf{v}_i=\mathbf{0}$ force
 - **column space** $\mathcal{C}(A)=\{A\mathbf{x}\}\subseteq\mathbb{R}^m$; **rank** $r=\dim\mathcal{C}(A)$ (= number of independent columns = number of independent rows);
 - **null space** $\mathcal{N}(A)=\{\mathbf{x}:A\mathbf{x}=\mathbf{0}\}\subseteq\mathbb{R}^n$.
 
-**Rank–nullity:** $\operatorname{rank}(A)+\dim\mathcal{N}(A)=n$. Consequently $A\mathbf{x}=\mathbf{b}$ is solvable iff $\mathbf{b}\in\mathcal{C}(A)$, and the solution is unique iff $\mathcal{N}(A)=\{\mathbf{0}\}$. A layer with $d_{out}<d_{in}$ necessarily discards information along its null space.
+**Rank–nullity:** $\mathrm{rank}(A)+\dim\mathcal{N}(A)=n$. Consequently $A\mathbf{x}=\mathbf{b}$ is solvable iff $\mathbf{b}\in\mathcal{C}(A)$, and the solution is unique iff $\mathcal{N}(A)=\{\mathbf{0}\}$. A layer with $d_{out}<d_{in}$ necessarily discards information along its null space.
 
 ### Linear transformations, composition and change of basis
 
@@ -110,10 +110,10 @@ with orthonormal $U,V$. **Derivation sketch:** $A^\top A$ is symmetric positive 
 **Eckart–Young–Mirsky theorem.** The best rank-$k$ approximation of $A$ in both the Frobenius and spectral norms is the truncated sum $A_k=\sum_{i\le k}\sigma_i\mathbf{u}_i\mathbf{v}_i^\top$, with errors
 
 $$
-\lVert A-A_k\rVert_2=\sigma_{k+1},\qquad \lVert A-A_k\rVert_F=\sqrt{\textstyle\sum_{i>k}\sigma_i^2}.
+\lVert A-A_k\rVert_2=\sigma_{k+1},\qquad \lVert A-A_k\rVert_F=\sqrt{\sum_{i>k}\sigma_i^2}.
 $$
 
-![Singular value spectrum and rank-k reconstruction error](images/m01_lowrank.png)
+![Singular value spectrum and rank-k reconstruction error](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m01_lowrank.png)
 
 *Figure 1.2 — A rank-5 signal plus noise shows five dominant singular values; the relative error of the best rank-$k$ approximation drops sharply at $k=5$. Original figure (`figures/make_figs_1.py`).*
 
@@ -128,7 +128,7 @@ A symmetric $A$ is **PSD** if $\mathbf{x}^\top A\mathbf{x}\ge0$ for all $\mathbf
 A **contraction** sums over a shared axis; matrix multiplication, dot products and traces are special cases. `einsum` writes them explicitly. Attention scores for $B$ examples, $h$ heads, $T$ positions, head width $d_k$:
 
 $$
-S_{bhqk}=\sum_{d}Q_{bhqd}K_{bhkd}\quad\Longleftrightarrow\quad\texttt{einsum('bhqd,bhkd->bhqk', Q, K)}.
+S_{bhqk}=\sum_{d}Q_{bhqd}K_{bhkd}\quad\Longleftrightarrow\quad\text{einsum('bhqd,bhkd->bhqk', Q, K)}.
 $$
 
 Layout conventions differ: PyTorch images are $N\times C\times H\times W$; many TensorFlow models use $N\times H\times W\times C$. PyTorch's `nn.Linear(in, out)` stores $W$ as $(\text{out},\text{in})$ and computes $X W^\top+b$ — the transpose of the "row-batch" maths $XW$.
@@ -139,7 +139,7 @@ Let $\mathbf{x}=(2,-1,3)$, $\mathbf{w}=(1,2,-1)$.
 
 1. Dot product: $2\cdot1+(-1)\cdot2+3\cdot(-1)=-3$. Not orthogonal.
 2. Norms: $\lVert\mathbf{x}\rVert=\sqrt{14}$, $\lVert\mathbf{w}\rVert=\sqrt6$; $\cos\theta=-3/\sqrt{84}\approx-0.327$.
-3. Projection of $\mathbf{x}$ on $\mathbf{w}$: $t=-3/6=-\tfrac12$, so $\operatorname{proj}=(-0.5,-1,0.5)$. Residual $(2.5,0,2.5)$; check $(2.5,0,2.5)\cdot(1,2,-1)=0$ ✓.
+3. Projection of $\mathbf{x}$ on $\mathbf{w}$: $t=-3/6=-\frac12$, so $\mathrm{proj}=(-0.5,-1,0.5)$. Residual $(2.5,0,2.5)$; check $(2.5,0,2.5)\cdot(1,2,-1)=0$ ✓.
 4. **Eigen/SVD.** $S=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ has $\det(S-\lambda I)=(2-\lambda)^2-1=0\Rightarrow\lambda\in\{3,1\}$ with eigenvectors $(1,1)/\sqrt2$ and $(1,-1)/\sqrt2$. For the rank-one $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$: $A^\top A=\begin{pmatrix}5&10\\10&20\end{pmatrix}$ has eigenvalues $25,0$, so $\sigma_1=5$, $\mathbf{v}_1=\mathbf{u}_1=(1,2)/\sqrt5$ and $A=5\,\mathbf{u}_1\mathbf{v}_1^\top$ ✓.
 5. Shapes: a $32\times128$ batch times a $128\times64$ matrix gives $32\times64$.
 
@@ -265,4 +265,4 @@ Generally no, and dimensions may not even permit it. Layer order therefore matte
 
 ---
 
-⬅️ [Home](Home) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 02](Module-02) ➡️
+⬅️ [Home](/anuxlab/deep-learning-systems/wiki/Home) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 02](/anuxlab/deep-learning-systems/wiki/Module-02) ➡️

@@ -13,7 +13,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Strang, G. (2016). *Introduction to Linear Algebra*. Wellesley-Cambridge Press.
 - Hastie, T., Tibshirani, R., & Friedman, J. (2009). *The Elements of Statistical Learning*. Springer.
 
-## [Module 01 — Linear algebra & tensors](Module-01)
+## [Module 01 — Linear algebra & tensors](/anuxlab/deep-learning-systems/wiki/Module-01)
 
 - Strang, G. (2016). *Introduction to Linear Algebra* (5th ed.). Wellesley-Cambridge Press.
 - Trefethen, L. N., & Bau, D. (1997). *Numerical Linear Algebra*. SIAM. (SVD, conditioning.)
@@ -21,7 +21,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Eckart, C., & Young, G. (1936). The approximation of one matrix by another of lower rank. *Psychometrika*, 1, 211–218.
 - Hu, E. J., et al. (2022). LoRA: Low-rank adaptation of large language models. *ICLR*. arXiv:2106.09685.
 
-## [Module 02 — Calculus & autodiff](Module-02)
+## [Module 02 — Calculus & autodiff](/anuxlab/deep-learning-systems/wiki/Module-02)
 
 - Baydin, A. G., Pearlmutter, B. A., Radul, A. A., & Siskind, J. M. (2018). Automatic differentiation in machine learning: a survey. *JMLR*, 18(153).
 - Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). Learning representations by back-propagating errors. *Nature*, 323, 533–536.
@@ -29,7 +29,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Goodfellow, Bengio & Courville (2016). *Deep Learning*, §4.3 and Ch. 6.
 - Pearlmutter, B. A. (1994). Fast exact multiplication by the Hessian. *Neural Computation*, 6(1).
 
-## [Module 03 — Probability & information theory](Module-03)
+## [Module 03 — Probability & information theory](/anuxlab/deep-learning-systems/wiki/Module-03)
 
 - Cover, T. M., & Thomas, J. A. (2006). *Elements of Information Theory* (2nd ed.). Wiley.
 - Bishop, C. M. (2006). *Pattern Recognition and Machine Learning*, Ch. 1–2. Springer.
@@ -37,14 +37,14 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Goodfellow, Bengio & Courville (2016). *Deep Learning*, Ch. 3.
 - Blitzstein, J., & Hwang, J. (2019). *Introduction to Probability* (2nd ed.). CRC Press.
 
-## [Module 04 — Neurons & perceptrons](Module-04)
+## [Module 04 — Neurons & perceptrons](/anuxlab/deep-learning-systems/wiki/Module-04)
 
 - McCulloch, W. S., & Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. *Bulletin of Mathematical Biophysics*, 5, 115–133.
 - Rosenblatt, F. (1958). The perceptron: a probabilistic model for information storage and organization in the brain. *Psychological Review*, 65(6), 386–408.
 - Novikoff, A. B. (1962). On convergence proofs on perceptrons. *Symposium on the Mathematical Theory of Automata*.
 - Minsky, M., & Papert, S. (1969). *Perceptrons*. MIT Press.
 
-## [Module 05 — Activations & expressivity](Module-05)
+## [Module 05 — Activations & expressivity](/anuxlab/deep-learning-systems/wiki/Module-05)
 
 - Cybenko, G. (1989). Approximation by superpositions of a sigmoidal function. *Math. Control Signals Systems*, 2, 303–314.
 - Hornik, K. (1991). Approximation capabilities of multilayer feedforward networks. *Neural Networks*, 4(2), 251–257.
@@ -56,7 +56,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Telgarsky, M. (2016). Benefits of depth in neural networks. *COLT*.
 - Barron, A. R. (1993). Universal approximation bounds for superpositions of a sigmoidal function. *IEEE Trans. Inf. Theory*, 39(3).
 
-## [Module 06 — Losses & gradient descent](Module-06)
+## [Module 06 — Losses & gradient descent](/anuxlab/deep-learning-systems/wiki/Module-06)
 
 - Hastie, T., Tibshirani, R., & Friedman, J. (2009). *The Elements of Statistical Learning* (2nd ed.). Springer.
 - Huber, P. J. (1964). Robust estimation of a location parameter. *Annals of Mathematical Statistics*, 35(1).
@@ -66,7 +66,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Soudry, D., et al. (2018). The implicit bias of gradient descent on separable data. *JMLR*, 19.
 - Goyal, P., et al. (2017). Accurate, large minibatch SGD: training ImageNet in 1 hour. arXiv:1706.02677.
 
-## [Module 07 — MLPs & backpropagation](Module-07)
+## [Module 07 — MLPs & backpropagation](/anuxlab/deep-learning-systems/wiki/Module-07)
 
 - Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). Learning representations by back-propagating errors. *Nature*, 323, 533–536.
 - LeCun, Y., Bottou, L., Orr, G., & Müller, K.-R. (2012). Efficient BackProp. In *Neural Networks: Tricks of the Trade*. Springer.
@@ -74,7 +74,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Nielsen, M. (2015). *Neural Networks and Deep Learning* (online book), Ch. 2.
 - Jacot, A., Gabriel, F., & Hongler, C. (2018). Neural tangent kernel. *NeurIPS*.
 
-## [Module 08 — Optimization & loss landscapes](Module-08)
+## [Module 08 — Optimization & loss landscapes](/anuxlab/deep-learning-systems/wiki/Module-08)
 
 - Polyak, B. T. (1964). Some methods of speeding up the convergence of iteration methods. *USSR Comput. Math. Math. Phys.*, 4(5).
 - Nesterov, Y. (1983). A method for solving the convex programming problem with convergence rate $O(1/k^2)$. *Dokl. Akad. Nauk SSSR*, 269.
@@ -92,7 +92,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Cohen, J., et al. (2021). Gradient descent on neural networks typically occurs at the edge of stability. *ICLR*.
 - Li, H., et al. (2018). Visualizing the loss landscape of neural nets. *NeurIPS*.
 
-## [Module 09 — Initialization & normalization](Module-09)
+## [Module 09 — Initialization & normalization](/anuxlab/deep-learning-systems/wiki/Module-09)
 
 - Glorot, X., & Bengio, Y. (2010). Understanding the difficulty of training deep feedforward neural networks. *AISTATS*.
 - He, K., Zhang, X., Ren, S., & Sun, J. (2015). Delving deep into rectifiers: surpassing human-level performance on ImageNet classification. *ICCV*. arXiv:1502.01852.
@@ -107,7 +107,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Veit, A., Wilber, M., & Belongie, S. (2016). Residual networks behave like ensembles of relatively shallow networks. *NeurIPS*.
 - Pennington, J., Schoenholz, S., & Ganguli, S. (2017). Resurrecting the sigmoid in deep learning through dynamical isometry. *NeurIPS*.
 
-## [Module 10 — Regularization & generalization](Module-10)
+## [Module 10 — Regularization & generalization](/anuxlab/deep-learning-systems/wiki/Module-10)
 
 - Srivastava, N., et al. (2014). Dropout: a simple way to prevent neural networks from overfitting. *JMLR*, 15.
 - Zhang, C., Bengio, S., Hardt, M., Recht, B., & Vinyals, O. (2017). Understanding deep learning requires rethinking generalization. *ICLR*.
@@ -123,7 +123,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Vapnik, V. (1998). *Statistical Learning Theory*. Wiley.
 - Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. *Patterns*, 4(9).
 
-## [Module 11 — Convolutional networks](Module-11)
+## [Module 11 — Convolutional networks](/anuxlab/deep-learning-systems/wiki/Module-11)
 
 - LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-based learning applied to document recognition. *Proc. IEEE*, 86(11).
 - Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. *NeurIPS*.
@@ -137,7 +137,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Luo, W., et al. (2016). Understanding the effective receptive field in deep convolutional neural networks. *NeurIPS*.
 - Dumoulin, V., & Visin, F. (2016). A guide to convolution arithmetic for deep learning. arXiv:1603.07285.
 
-## [Module 12 — RNN, LSTM & GRU](Module-12)
+## [Module 12 — RNN, LSTM & GRU](/anuxlab/deep-learning-systems/wiki/Module-12)
 
 - Elman, J. L. (1990). Finding structure in time. *Cognitive Science*, 14(2).
 - Bengio, Y., Simard, P., & Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. *IEEE Trans. Neural Networks*, 5(2).
@@ -149,7 +149,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Karpathy, A. (2015). The unreasonable effectiveness of recurrent neural networks (blog post).
 - Gu, A., & Dao, T. (2023). Mamba: linear-time sequence modeling with selective state spaces. arXiv:2312.00752.
 
-## [Module 13 — Seq2seq & attention](Module-13)
+## [Module 13 — Seq2seq & attention](/anuxlab/deep-learning-systems/wiki/Module-13)
 
 - Sutskever, I., Vinyals, O., & Le, Q. V. (2014). Sequence to sequence learning with neural networks. *NeurIPS*. arXiv:1409.3215.
 - Bahdanau, D., Cho, K., & Bengio, Y. (2015). Neural machine translation by jointly learning to align and translate. *ICLR*. arXiv:1409.0473.
@@ -159,7 +159,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Papineni, K., et al. (2002). BLEU: a method for automatic evaluation of machine translation. *ACL*.
 - Jain, S., & Wallace, B. C. (2019). Attention is not explanation. *NAACL*.
 
-## [Module 14 — Transformers](Module-14)
+## [Module 14 — Transformers](/anuxlab/deep-learning-systems/wiki/Module-14)
 
 - Vaswani, A., et al. (2017). Attention is all you need. *NeurIPS*. arXiv:1706.03762.
 - Devlin, J., et al. (2019). BERT. *NAACL*. arXiv:1810.04805.
@@ -171,7 +171,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Elhage, N., et al. (2021). A mathematical framework for Transformer circuits. Anthropic (Transformer Circuits Thread).
 - Phuong, M., & Hutter, M. (2022). Formal algorithms for Transformers. arXiv:2207.09238.
 
-## [Module 15 — Positional encoding & attention variants](Module-15)
+## [Module 15 — Positional encoding & attention variants](/anuxlab/deep-learning-systems/wiki/Module-15)
 
 - Vaswani, A., et al. (2017). Attention is all you need. arXiv:1706.03762.
 - Shaw, P., Uszkoreit, J., & Vaswani, A. (2018). Self-attention with relative position representations. *NAACL*. arXiv:1803.02155.
@@ -185,7 +185,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Kazemnejad, A., et al. (2023). The impact of positional encoding on length generalization in Transformers. *NeurIPS*. arXiv:2305.19466.
 - Liu, N. F., et al. (2024). Lost in the middle: how language models use long contexts. *TACL*.
 
-## [Module 16 — Autoencoders](Module-16)
+## [Module 16 — Autoencoders](/anuxlab/deep-learning-systems/wiki/Module-16)
 
 - Baldi, P., & Hornik, K. (1989). Neural networks and principal component analysis. *Neural Networks*, 2(1).
 - Hinton, G. E., & Salakhutdinov, R. R. (2006). Reducing the dimensionality of data with neural networks. *Science*, 313.
@@ -197,7 +197,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Bengio, Y., Courville, A., & Vincent, P. (2013). Representation learning: a review and new perspectives. *IEEE TPAMI*, 35(8).
 - He, K., et al. (2022). Masked autoencoders are scalable vision learners. *CVPR*. arXiv:2111.06377.
 
-## [Module 17 — Self-supervised & contrastive](Module-17)
+## [Module 17 — Self-supervised & contrastive](/anuxlab/deep-learning-systems/wiki/Module-17)
 
 - Hadsell, R., Chopra, S., & LeCun, Y. (2006). Dimensionality reduction by learning an invariant mapping. *CVPR*.
 - Schroff, F., Kalenichenko, D., & Philbin, J. (2015). FaceNet. *CVPR*. arXiv:1503.03832.
@@ -212,7 +212,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Wang, T., & Isola, P. (2020). Understanding contrastive representation learning through alignment and uniformity on the hypersphere. *ICML*.
 - HaoChen, J. Z., Wei, C., Gaidon, A., & Ma, T. (2021). Provable guarantees for self-supervised deep learning with spectral contrastive loss. *NeurIPS*.
 
-## [Module 18 — Variational autoencoders](Module-18)
+## [Module 18 — Variational autoencoders](/anuxlab/deep-learning-systems/wiki/Module-18)
 
 - Kingma, D. P., & Welling, M. (2014). Auto-encoding variational Bayes. *ICLR*. arXiv:1312.6114.
 - Rezende, D. J., Mohamed, S., & Wierstra, D. (2014). Stochastic backpropagation and approximate inference in deep generative models. *ICML*.
@@ -225,7 +225,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Alemi, A., et al. (2018). Fixing a broken ELBO. *ICML*.
 - Locatello, F., et al. (2019). Challenging common assumptions in the unsupervised learning of disentangled representations. *ICML*.
 
-## [Module 19 — GANs](Module-19)
+## [Module 19 — GANs](/anuxlab/deep-learning-systems/wiki/Module-19)
 
 - Goodfellow, I., et al. (2014). Generative adversarial nets. *NeurIPS*. arXiv:1406.2661.
 - Radford, A., Metz, L., & Chintala, S. (2016). Unsupervised representation learning with deep convolutional GANs. *ICLR*. arXiv:1511.06434.
@@ -240,7 +240,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Heusel, M., et al. (2017). GANs trained by a two time-scale update rule converge to a local Nash equilibrium. *NeurIPS*. arXiv:1706.08500.
 - Zhu, J.-Y., et al. (2017). Unpaired image-to-image translation using cycle-consistent adversarial networks. *ICCV*. Isola, P., et al. (2017). Image-to-image translation with conditional adversarial networks. *CVPR*.
 
-## [Module 20 — Diffusion models](Module-20)
+## [Module 20 — Diffusion models](/anuxlab/deep-learning-systems/wiki/Module-20)
 
 - Sohl-Dickstein, J., et al. (2015). Deep unsupervised learning using nonequilibrium thermodynamics. *ICML*. arXiv:1503.03585.
 - Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. *NeurIPS*. arXiv:2006.11239.
@@ -257,7 +257,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net. *MICCAI*. arXiv:1505.04597.
 - Vincent, P. (2011). A connection between score matching and denoising autoencoders. *Neural Computation*, 23(7).
 
-## [Module 21 — Graph neural networks](Module-21)
+## [Module 21 — Graph neural networks](/anuxlab/deep-learning-systems/wiki/Module-21)
 
 - Bruna, J., Zaremba, W., Szlam, A., & LeCun, Y. (2014). Spectral networks and locally connected networks on graphs. *ICLR*.
 - Defferrard, M., Bresson, X., & Vandergheynst, P. (2016). Convolutional neural networks on graphs with fast localized spectral filtering. *NeurIPS*.
@@ -270,7 +270,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Morris, C., et al. (2019). Weisfeiler and Leman go neural: higher-order graph neural networks. *AAAI*.
 - Bronstein, M. M., Bruna, J., Cohen, T., & Veličković, P. (2021). Geometric deep learning: grids, groups, graphs, geodesics, and gauges. arXiv:2104.13478.
 
-## [Module 22 — Transfer & foundation models](Module-22)
+## [Module 22 — Transfer & foundation models](/anuxlab/deep-learning-systems/wiki/Module-22)
 
 - Pan, S. J., & Yang, Q. (2010). A survey on transfer learning. *IEEE TKDE*, 22(10).
 - Yosinski, J., Clune, J., Bengio, Y., & Lipson, H. (2014). How transferable are features in deep neural networks? *NeurIPS*.
@@ -286,7 +286,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Bommasani, R., et al. (2021). On the opportunities and risks of foundation models. arXiv:2108.07258.
 - Finn, C., Abbeel, P., & Levine, S. (2017). Model-agnostic meta-learning. *ICML*.
 
-## [Module 23 — LLMs & multimodal](Module-23)
+## [Module 23 — LLMs & multimodal](/anuxlab/deep-learning-systems/wiki/Module-23)
 
 - Sennrich, R., Haddow, B., & Birch, A. (2016). Neural machine translation of rare words with subword units. *ACL*. arXiv:1508.07909.
 - Kudo, T., & Richardson, J. (2018). SentencePiece. *EMNLP (Demos)*. arXiv:1808.06226.
@@ -308,7 +308,7 @@ Sources are listed per module, exactly as cited at the end of each chapter. Entr
 - Ji, Z., et al. (2023). Survey of hallucination in natural language generation. *ACM Computing Surveys*, 55(12).
 - Schaeffer, R., Miranda, B., & Koyejo, S. (2023). Are emergent abilities of large language models a mirage? *NeurIPS*. arXiv:2304.15004.
 
-## [Module 24 — Evaluation, robustness & efficiency](Module-24)
+## [Module 24 — Evaluation, robustness & efficiency](/anuxlab/deep-learning-systems/wiki/Module-24)
 
 - Davis, J., & Goadrich, M. (2006). The relationship between precision-recall and ROC curves. *ICML*.
 - Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. *PLOS ONE*, 10(3).

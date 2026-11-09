@@ -1,8 +1,8 @@
 # Module 03 — Probability, Statistics and Information Theory
 
-⬅️ [Module 02](Module-02) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 04](Module-04) ➡️
+⬅️ [Module 02](/anuxlab/deep-learning-systems/wiki/Module-02) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 04](/anuxlab/deep-learning-systems/wiki/Module-04) ➡️
 
-> **Level:** Foundational · **Prerequisites:** [Module 01](Module-01), [Module 02](Module-02) · **Time:** about 8–10 hours
+> **Level:** Foundational · **Prerequisites:** [Module 01](/anuxlab/deep-learning-systems/wiki/Module-01), [Module 02](/anuxlab/deep-learning-systems/wiki/Module-02) · **Time:** about 8–10 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -51,11 +51,11 @@ Discrete variables have a **PMF** $p(x)=P(X=x)$ with $\sum_xp(x)=1$. Continuous 
 
 ### Expectation, variance, covariance and independence
 
-$\mathbb{E}[g(X)]=\sum_xg(x)p(x)$ or $\int g(x)f(x)dx$; expectation is linear. $\operatorname{Var}(X)=\mathbb{E}[(X-\mu)^2]=\mathbb{E}[X^2]-\mu^2$. $\operatorname{Cov}(X,Y)=\mathbb{E}[XY]-\mathbb{E}X\,\mathbb{E}Y$, and $\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y+2\operatorname{Cov}(X,Y)$. Independence implies zero covariance; the converse is false ($X\sim\mathcal{N}(0,1)$, $Y=X^2$ are uncorrelated but dependent).
+$\mathbb{E}[g(X)]=\sum_xg(x)p(x)$ or $\int g(x)f(x)dx$; expectation is linear. $\mathrm{Var}(X)=\mathbb{E}[(X-\mu)^2]=\mathbb{E}[X^2]-\mu^2$. $\mathrm{Cov}(X,Y)=\mathbb{E}[XY]-\mathbb{E}X\,\mathbb{E}Y$, and $\mathrm{Var}(X+Y)=\mathrm{Var}X+\mathrm{Var}Y+2\mathrm{Cov}(X,Y)$. Independence implies zero covariance; the converse is false ($X\sim\mathcal{N}(0,1)$, $Y=X^2$ are uncorrelated but dependent).
 
 ### Joint, marginal and conditional distributions
 
-$p(x,y)=p(y\mid x)p(x)$ (chain rule); marginals sum out: $p(x)=\sum_yp(x,y)$. For a vector with covariance matrix $\Sigma$ (always PSD, Module 01), $\Sigma_{ij}=\operatorname{Cov}(X_i,X_j)$. The multivariate Gaussian $\mathcal{N}(\boldsymbol\mu,\Sigma)$ has density $\propto\exp\!\left(-\tfrac12(\mathbf{x}-\boldsymbol\mu)^\top\Sigma^{-1}(\mathbf{x}-\boldsymbol\mu)\right)$ and stays Gaussian under marginalisation and conditioning.
+$p(x,y)=p(y\mid x)p(x)$ (chain rule); marginals sum out: $p(x)=\sum_yp(x,y)$. For a vector with covariance matrix $\Sigma$ (always PSD, Module 01), $\Sigma_{ij}=\mathrm{Cov}(X_i,X_j)$. The multivariate Gaussian $\mathcal{N}(\mathbf{\mu},\Sigma)$ has density $\propto\exp\!\left(-\frac12(\mathbf{x}-\mathbf{\mu})^\top\Sigma^{-1}(\mathbf{x}-\mathbf{\mu})\right)$ and stays Gaussian under marginalisation and conditioning.
 
 ### Common distributions
 
@@ -64,7 +64,7 @@ $p(x,y)=p(y\mid x)p(x)$ (chain rule); marginals sum out: $p(x)=\sum_yp(x,y)$. Fo
 | Bernoulli | $\{0,1\}$ | $p$ | $p$ / $p(1-p)$ | binary labels |
 | Categorical | $\{1..K\}$ | $\mathbf{p}$ | – | multiclass labels, tokens |
 | Binomial | $\{0..n\}$ | $n,p$ | $np$ / $np(1-p)$ | counts of successes |
-| Uniform | $[a,b]$ | $a,b$ | $\tfrac{a+b}2$ / $\tfrac{(b-a)^2}{12}$ | initialisation, noise |
+| Uniform | $[a,b]$ | $a,b$ | $\frac{a+b}2$ / $\frac{(b-a)^2}{12}$ | initialisation, noise |
 | Gaussian | $\mathbb{R}$ | $\mu,\sigma^2$ | $\mu$ / $\sigma^2$ | noise, latents, weights |
 
 ### Sampling, Monte Carlo estimation and maximum likelihood
@@ -83,7 +83,7 @@ $$
 
 Entropy is the average surprise; cross-entropy the average surprise when you *believe* $q$ but the truth is $p$. Because $H(p)$ does not depend on the model, minimising cross-entropy over $q$ equals minimising KL.
 
-![Two Gaussians and the asymmetric KL integrands](images/m03_kl_asymmetry.png)
+![Two Gaussians and the asymmetric KL integrands](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m03_kl_asymmetry.png)
 
 *Figure 3.1 — For $p=\mathcal{N}(0,1)$ and $q=\mathcal{N}(1.5,2^2)$: $D_{KL}(p\Vert q)\approx0.599$ but $D_{KL}(q\Vert p)\approx1.932$. KL is not a distance. Original figure (`figures/make_figs_1.py`).*
 
@@ -232,4 +232,4 @@ With sigmoid output, MSE's gradient contains the factor $\sigma'(z)=\sigma(1-\si
 
 ---
 
-⬅️ [Module 02](Module-02) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 04](Module-04) ➡️
+⬅️ [Module 02](/anuxlab/deep-learning-systems/wiki/Module-02) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 04](/anuxlab/deep-learning-systems/wiki/Module-04) ➡️

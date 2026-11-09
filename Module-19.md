@@ -1,8 +1,8 @@
 # Module 19 — Generative Adversarial Networks and Variants
 
-⬅️ [Module 18](Module-18) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 20](Module-20) ➡️
+⬅️ [Module 18](/anuxlab/deep-learning-systems/wiki/Module-18) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 20](/anuxlab/deep-learning-systems/wiki/Module-20) ➡️
 
-> **Level:** Advanced · **Prerequisites:** Modules [03](Module-03), [08](Module-08), [11](Module-11) · **Time:** about 9–10 hours
+> **Level:** Advanced · **Prerequisites:** Modules [03](/anuxlab/deep-learning-systems/wiki/Module-03), [08](/anuxlab/deep-learning-systems/wiki/Module-08), [11](/anuxlab/deep-learning-systems/wiki/Module-11) · **Time:** about 9–10 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -21,7 +21,7 @@ After this module you should be able to:
 
 ## Beginner: the big picture
 
-Picture a forger (generator) and a detective (discriminator). The detective learns to spot fakes; the forger uses the detective's feedback to make better fakes; at equilibrium the fakes are indistinguishable and the detective can only guess (output $\tfrac12$).
+Picture a forger (generator) and a detective (discriminator). The detective learns to spot fakes; the forger uses the detective's feedback to make better fakes; at equilibrium the fakes are indistinguishable and the detective can only guess (output $\frac12$).
 
 ```mermaid
 flowchart LR
@@ -54,12 +54,12 @@ $$
 Substituting,
 
 $$
-V(D^\star,G)=-\ln4+D_{KL}\Bigl(p_{data}\Big\Vert\tfrac{p_{data}+p_g}2\Bigr)+D_{KL}\Bigl(p_g\Big\Vert\tfrac{p_{data}+p_g}2\Bigr)=-\ln4+2\,\mathrm{JS}(p_{data}\Vert p_g).
+V(D^\star,G)=-\ln4+D_{KL}\Bigl(p_{data}\Big\Vert\frac{p_{data}+p_g}2\Bigr)+D_{KL}\Bigl(p_g\Big\Vert\frac{p_{data}+p_g}2\Bigr)=-\ln4+2\,\mathrm{JS}(p_{data}\Vert p_g).
 $$
 
-The global minimum is $-\ln4$, attained iff $p_g=p_{data}$ (where $D^\star\equiv\tfrac12$). (Goodfellow et al. 2014.)
+The global minimum is $-\ln4$, attained iff $p_g=p_{data}$ (where $D^\star\equiv\frac12$). (Goodfellow et al. 2014.)
 
-![Optimal discriminator between two 1-D Gaussians](images/m19_optimal_discriminator.png)
+![Optimal discriminator between two 1-D Gaussians](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m19_optimal_discriminator.png)
 
 *Figure 19.1 — For $p_{data}=\mathcal{N}(0,1)$ and $p_g=\mathcal{N}(2.5,1.4^2)$ the optimal discriminator (dashed) is high where data dominate and falls to 0 where only the generator has mass. Original figure (`figures/make_figs_2.py`).*
 
@@ -97,7 +97,7 @@ DCGAN guidelines (Radford et al. 2016): strided/transposed convolutions instead 
 
 ### Evaluation
 
-**Inception Score** $\exp(\mathbb{E}_x D_{KL}(p(y|x)\Vert p(y)))$ rewards confident, diverse class predictions. **FID** (Heusel et al. 2017) fits Gaussians to Inception features of real and generated images: $\mathrm{FID}=\lVert\mu_r-\mu_g\rVert^2+\operatorname{tr}\bigl(\Sigma_r+\Sigma_g-2(\Sigma_r\Sigma_g)^{1/2}\bigr)$ (lower is better). Also precision/recall for fidelity vs coverage, and human evaluation.
+**Inception Score** $\exp(\mathbb{E}_x D_{KL}(p(y|x)\Vert p(y)))$ rewards confident, diverse class predictions. **FID** (Heusel et al. 2017) fits Gaussians to Inception features of real and generated images: $\mathrm{FID}=\lVert\mu_r-\mu_g\rVert^2+\mathrm{tr}\bigl(\Sigma_r+\Sigma_g-2(\Sigma_r\Sigma_g)^{1/2}\bigr)$ (lower is better). Also precision/recall for fidelity vs coverage, and human evaluation.
 
 ## Worked example
 
@@ -221,4 +221,4 @@ Distance between Gaussian fits of Inception features of real and generated data;
 
 ---
 
-⬅️ [Module 18](Module-18) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 20](Module-20) ➡️
+⬅️ [Module 18](/anuxlab/deep-learning-systems/wiki/Module-18) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 20](/anuxlab/deep-learning-systems/wiki/Module-20) ➡️

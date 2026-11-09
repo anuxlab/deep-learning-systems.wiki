@@ -1,8 +1,8 @@
 # Module 05 — Activation Functions, Neural Network Units and Expressivity
 
-⬅️ [Module 04](Module-04) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 06](Module-06) ➡️
+⬅️ [Module 04](/anuxlab/deep-learning-systems/wiki/Module-04) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 06](/anuxlab/deep-learning-systems/wiki/Module-06) ➡️
 
-> **Level:** Beginner–Intermediate · **Prerequisites:** [Module 02](Module-02), [Module 04](Module-04) · **Time:** about 6–7 hours
+> **Level:** Beginner–Intermediate · **Prerequisites:** [Module 02](/anuxlab/deep-learning-systems/wiki/Module-02), [Module 04](/anuxlab/deep-learning-systems/wiki/Module-04) · **Time:** about 6–7 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -24,7 +24,7 @@ After this module you should be able to:
 
 A neuron computes a **pre-activation** $z=\mathbf{w}^\top\mathbf{x}+b$ and then a **post-activation** $a=\phi(z)$. If $\phi$ were the identity, a 100-layer network would equal one matrix $W_{100}\cdots W_1$. A nonlinearity lets the network bend decision boundaries and build complex functions from simple pieces.
 
-![Common activation functions and their derivatives](images/m05_activations.png)
+![Common activation functions and their derivatives](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m05_activations.png)
 
 *Figure 5.1 — Activations (solid) and derivatives (dashed). Sigmoid/tanh saturate (derivative → 0 at both ends); ReLU does not saturate for $z>0$. Original figure (`figures/make_figs_1.py`).*
 
@@ -56,7 +56,7 @@ GELU and SiLU weight the input by a soft gate in $[0,1]$ depending on its own va
 
 ### Softmax and probabilistic outputs
 
-$\operatorname{softmax}(\mathbf{z})_k=e^{z_k}/\sum_je^{z_j}$ maps logits to a probability vector; adding a constant to all logits changes nothing, so subtract $\max_kz_k$ for stability. Its Jacobian is $\operatorname{diag}(\mathbf{p})-\mathbf{p}\mathbf{p}^\top$. Sigmoid is softmax with two classes ($z_1-z_2$). Output pairing: regression → linear (+MSE); binary → sigmoid (+BCE); multiclass → softmax (+CE); multilabel → independent sigmoids.
+$\mathrm{softmax}(\mathbf{z})_k=e^{z_k}/\sum_je^{z_j}$ maps logits to a probability vector; adding a constant to all logits changes nothing, so subtract $\max_kz_k$ for stability. Its Jacobian is $\mathrm{diag}(\mathbf{p})-\mathbf{p}\mathbf{p}^\top$. Sigmoid is softmax with two classes ($z_1-z_2$). Output pairing: regression → linear (+MSE); binary → sigmoid (+BCE); multiclass → softmax (+CE); multilabel → independent sigmoids.
 
 ### Derivatives and saturation
 
@@ -84,9 +84,9 @@ Deep ReLU networks can represent functions with exponentially many linear region
 
 ## Worked example
 
-**$|x|$ with two ReLU units:** $|x|=\operatorname{ReLU}(x)+\operatorname{ReLU}(-x)$.
+**$|x|$ with two ReLU units:** $|x|=\mathrm{ReLU}(x)+\mathrm{ReLU}(-x)$.
 
-**XOR with one hidden layer** (solving Module 04's impossibility): $h_1=\operatorname{ReLU}(x_1+x_2)$, $h_2=\operatorname{ReLU}(x_1+x_2-1)$, $y=h_1-2h_2$.
+**XOR with one hidden layer** (solving Module 04's impossibility): $h_1=\mathrm{ReLU}(x_1+x_2)$, $h_2=\mathrm{ReLU}(x_1+x_2-1)$, $y=h_1-2h_2$.
 
 | $(x_1,x_2)$ | $h_1$ | $h_2$ | $y$ |
 |---|---|---|---|
@@ -145,7 +145,7 @@ Composition of linear maps is a linear map: $W_L\cdots W_1=W_{\text{eff}}$. Nonl
 <details>
 <summary><b>Q2. Why did ReLU help train deep networks?</b></summary>
 
-Its derivative is 1 for positive inputs, so gradients are not repeatedly shrunk by factors $\le\tfrac14$ as with sigmoid; it is also cheap and induces sparse activations.
+Its derivative is 1 for positive inputs, so gradients are not repeatedly shrunk by factors $\le\frac14$ as with sigmoid; it is also cheap and induces sparse activations.
 
 </details>
 
@@ -212,4 +212,4 @@ Zero-centred outputs and a larger maximum derivative (1 versus 0.25) lead to bet
 
 ---
 
-⬅️ [Module 04](Module-04) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 06](Module-06) ➡️
+⬅️ [Module 04](/anuxlab/deep-learning-systems/wiki/Module-04) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 06](/anuxlab/deep-learning-systems/wiki/Module-06) ➡️

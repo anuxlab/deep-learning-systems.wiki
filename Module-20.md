@@ -1,8 +1,8 @@
 # Module 20 — Diffusion Models and Denoising Diffusion Probabilistic Models
 
-⬅️ [Module 19](Module-19) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 21](Module-21) ➡️
+⬅️ [Module 19](/anuxlab/deep-learning-systems/wiki/Module-19) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 21](/anuxlab/deep-learning-systems/wiki/Module-21) ➡️
 
-> **Level:** Advanced · **Prerequisites:** Modules [03](Module-03), [11](Module-11), [14](Module-14), [18](Module-18) · **Time:** about 10–12 hours
+> **Level:** Advanced · **Prerequisites:** Modules [03](/anuxlab/deep-learning-systems/wiki/Module-03), [11](/anuxlab/deep-learning-systems/wiki/Module-11), [14](/anuxlab/deep-learning-systems/wiki/Module-14), [18](/anuxlab/deep-learning-systems/wiki/Module-18) · **Time:** about 10–12 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -14,7 +14,7 @@
 
 After this module you should be able to:
 
-- define the forward process and derive its closed form $\mathbf{x}_t=\sqrt{\bar\alpha_t}\mathbf{x}_0+\sqrt{1-\bar\alpha_t}\boldsymbol\varepsilon$;
+- define the forward process and derive its closed form $\mathbf{x}_t=\sqrt{\bar\alpha_t}\mathbf{x}_0+\sqrt{1-\bar\alpha_t}\mathbf{\varepsilon}$;
 - derive the reverse-process posterior and the simplified noise-prediction loss;
 - write DDPM sampling, and explain DDIM, classifier-free guidance and latent diffusion;
 - relate diffusion to score matching, VAEs and flow matching.
@@ -23,7 +23,7 @@ After this module you should be able to:
 
 Drop ink into water: the picture slowly dissolves into uniform cloudiness. Reversing it looks impossible — but if we know how the ink spreads *locally*, one tiny step at a time, we can learn to un-spread it step by step, starting from cloudy water and ending with a picture. A diffusion model is a network that, given a noisy image and the noise level, estimates the noise so that a little of it can be removed.
 
-![Forward diffusion on a 2-D dataset with linear and cosine schedules](images/m20_forward_diffusion.png)
+![Forward diffusion on a 2-D dataset with linear and cosine schedules](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m20_forward_diffusion.png)
 
 *Figure 20.1 — Left: $\bar\alpha_t$ for the linear ($\beta:10^{-4}\to0.02$) and cosine schedules over $T=1000$. Right: a two-moons dataset at $t=0,100,300,999$ under the linear schedule — structure is progressively destroyed until it is indistinguishable from $\mathcal{N}(0,I)$. Original figure (`figures/make_figs_2.py`).*
 
@@ -51,56 +51,56 @@ Each step shrinks the signal slightly and adds noise, preserving unit variance i
 With $\bar\alpha_t=\prod_{s=1}^t\alpha_s$, composing Gaussians (sum of independent Gaussians is Gaussian) gives
 
 $$
-q(\mathbf{x}_t\mid\mathbf{x}_0)=\mathcal{N}\bigl(\sqrt{\bar\alpha_t}\mathbf{x}_0,\ (1-\bar\alpha_t)I\bigr)\ \Longleftrightarrow\ \mathbf{x}_t=\sqrt{\bar\alpha_t}\,\mathbf{x}_0+\sqrt{1-\bar\alpha_t}\,\boldsymbol\varepsilon,\ \ \boldsymbol\varepsilon\sim\mathcal{N}(0,I).
+q(\mathbf{x}_t\mid\mathbf{x}_0)=\mathcal{N}\bigl(\sqrt{\bar\alpha_t}\mathbf{x}_0,\ (1-\bar\alpha_t)I\bigr)\ \Longleftrightarrow\ \mathbf{x}_t=\sqrt{\bar\alpha_t}\,\mathbf{x}_0+\sqrt{1-\bar\alpha_t}\,\mathbf{\varepsilon},\ \ \mathbf{\varepsilon}\sim\mathcal{N}(0,I).
 $$
 
-*Induction:* $\mathbf{x}_t=\sqrt{\alpha_t}\mathbf{x}_{t-1}+\sqrt{1-\alpha_t}\boldsymbol\varepsilon_t=\sqrt{\alpha_t\bar\alpha_{t-1}}\mathbf{x}_0+\sqrt{\alpha_t(1-\bar\alpha_{t-1})}\boldsymbol\varepsilon_{t-1}'+\sqrt{1-\alpha_t}\boldsymbol\varepsilon_t$ and the two noise terms combine to variance $\alpha_t(1-\bar\alpha_{t-1})+1-\alpha_t=1-\bar\alpha_t$. So we can noise any $\mathbf{x}_0$ to any level in one shot — essential for efficient training. With the linear schedule, $\bar\alpha_{1000}\approx4\times10^{-5}$: $\mathbf{x}_T$ is essentially pure noise.
+*Induction:* $\mathbf{x}_t=\sqrt{\alpha_t}\mathbf{x}_{t-1}+\sqrt{1-\alpha_t}\mathbf{\varepsilon}_t=\sqrt{\alpha_t\bar\alpha_{t-1}}\mathbf{x}_0+\sqrt{\alpha_t(1-\bar\alpha_{t-1})}\mathbf{\varepsilon}_{t-1}'+\sqrt{1-\alpha_t}\mathbf{\varepsilon}_t$ and the two noise terms combine to variance $\alpha_t(1-\bar\alpha_{t-1})+1-\alpha_t=1-\bar\alpha_t$. So we can noise any $\mathbf{x}_0$ to any level in one shot — essential for efficient training. With the linear schedule, $\bar\alpha_{1000}\approx4\times10^{-5}$: $\mathbf{x}_T$ is essentially pure noise.
 
 ### Reverse process and the true posterior
 
-We learn $p_\theta(\mathbf{x}_{t-1}\mid\mathbf{x}_t)=\mathcal{N}(\boldsymbol\mu_\theta(\mathbf{x}_t,t),\sigma_t^2I)$. Conditioned on $\mathbf{x}_0$ the true reverse step is tractable (Bayes' rule on Gaussians):
+We learn $p_\theta(\mathbf{x}_{t-1}\mid\mathbf{x}_t)=\mathcal{N}(\mathbf{\mu}_\theta(\mathbf{x}_t,t),\sigma_t^2I)$. Conditioned on $\mathbf{x}_0$ the true reverse step is tractable (Bayes' rule on Gaussians):
 
 $$
-q(\mathbf{x}_{t-1}\mid\mathbf{x}_t,\mathbf{x}_0)=\mathcal{N}\bigl(\tilde{\boldsymbol\mu}_t(\mathbf{x}_t,\mathbf{x}_0),\tilde\beta_tI\bigr),\quad
-\tilde{\boldsymbol\mu}_t=\frac{\sqrt{\bar\alpha_{t-1}}\beta_t}{1-\bar\alpha_t}\mathbf{x}_0+\frac{\sqrt{\alpha_t}(1-\bar\alpha_{t-1})}{1-\bar\alpha_t}\mathbf{x}_t,\quad\tilde\beta_t=\frac{1-\bar\alpha_{t-1}}{1-\bar\alpha_t}\beta_t .
+q(\mathbf{x}_{t-1}\mid\mathbf{x}_t,\mathbf{x}_0)=\mathcal{N}\bigl(\tilde{\mathbf{\mu}}_t(\mathbf{x}_t,\mathbf{x}_0),\tilde\beta_tI\bigr),\quad
+\tilde{\mathbf{\mu}}_t=\frac{\sqrt{\bar\alpha_{t-1}}\beta_t}{1-\bar\alpha_t}\mathbf{x}_0+\frac{\sqrt{\alpha_t}(1-\bar\alpha_{t-1})}{1-\bar\alpha_t}\mathbf{x}_t,\quad\tilde\beta_t=\frac{1-\bar\alpha_{t-1}}{1-\bar\alpha_t}\beta_t .
 $$
 
-Substituting $\mathbf{x}_0=(\mathbf{x}_t-\sqrt{1-\bar\alpha_t}\boldsymbol\varepsilon)/\sqrt{\bar\alpha_t}$ simplifies the mean to
+Substituting $\mathbf{x}_0=(\mathbf{x}_t-\sqrt{1-\bar\alpha_t}\mathbf{\varepsilon})/\sqrt{\bar\alpha_t}$ simplifies the mean to
 
 $$
-\tilde{\boldsymbol\mu}_t=\frac1{\sqrt{\alpha_t}}\Bigl(\mathbf{x}_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\boldsymbol\varepsilon\Bigr).
+\tilde{\mathbf{\mu}}_t=\frac1{\sqrt{\alpha_t}}\Bigl(\mathbf{x}_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\mathbf{\varepsilon}\Bigr).
 $$
 
 ### Variational bound and the simplified loss
 
-Like a VAE with a fixed encoder (Module 18), the ELBO decomposes into $\sum_tD_{KL}\bigl(q(\mathbf{x}_{t-1}\mid\mathbf{x}_t,\mathbf{x}_0)\Vert p_\theta(\mathbf{x}_{t-1}\mid\mathbf{x}_t)\bigr)$ plus end terms. Each KL between Gaussians with equal variance is a weighted squared difference of means. Parameterising $\boldsymbol\mu_\theta=\frac1{\sqrt{\alpha_t}}\bigl(\mathbf{x}_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\boldsymbol\varepsilon_\theta(\mathbf{x}_t,t)\bigr)$ and dropping the weights (Ho et al. 2020):
+Like a VAE with a fixed encoder (Module 18), the ELBO decomposes into $\sum_tD_{KL}\bigl(q(\mathbf{x}_{t-1}\mid\mathbf{x}_t,\mathbf{x}_0)\Vert p_\theta(\mathbf{x}_{t-1}\mid\mathbf{x}_t)\bigr)$ plus end terms. Each KL between Gaussians with equal variance is a weighted squared difference of means. Parameterising $\mathbf{\mu}_\theta=\frac1{\sqrt{\alpha_t}}\bigl(\mathbf{x}_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\mathbf{\varepsilon}_\theta(\mathbf{x}_t,t)\bigr)$ and dropping the weights (Ho et al. 2020):
 
 $$
-L_{\text{simple}}=\mathbb{E}_{t\sim\mathcal{U}\{1..T\},\ \mathbf{x}_0,\ \boldsymbol\varepsilon}\Bigl[\lVert\boldsymbol\varepsilon-\boldsymbol\varepsilon_\theta(\sqrt{\bar\alpha_t}\mathbf{x}_0+\sqrt{1-\bar\alpha_t}\boldsymbol\varepsilon,\ t)\rVert^2\Bigr].
+L_{\text{simple}}=\mathbb{E}_{t\sim\mathcal{U}\{1..T\},\ \mathbf{x}_0,\ \mathbf{\varepsilon}}\Bigl[\lVert\mathbf{\varepsilon}-\mathbf{\varepsilon}_\theta(\sqrt{\bar\alpha_t}\mathbf{x}_0+\sqrt{1-\bar\alpha_t}\mathbf{\varepsilon},\ t)\rVert^2\Bigr].
 $$
 
-Training: sample $\mathbf{x}_0$, $t$, $\boldsymbol\varepsilon$; form $\mathbf{x}_t$; regress the noise. Equivalent parameterisations: predict $\mathbf{x}_0$ or the **$v$-prediction** $v=\sqrt{\bar\alpha_t}\boldsymbol\varepsilon-\sqrt{1-\bar\alpha_t}\mathbf{x}_0$ (Salimans & Ho 2022).
+Training: sample $\mathbf{x}_0$, $t$, $\mathbf{\varepsilon}$; form $\mathbf{x}_t$; regress the noise. Equivalent parameterisations: predict $\mathbf{x}_0$ or the **$v$-prediction** $v=\sqrt{\bar\alpha_t}\mathbf{\varepsilon}-\sqrt{1-\bar\alpha_t}\mathbf{x}_0$ (Salimans & Ho 2022).
 
 ### Sampling (DDPM)
 
 Start from $\mathbf{x}_T\sim\mathcal{N}(0,I)$ and iterate for $t=T,\dots,1$:
 
 $$
-\mathbf{x}_{t-1}=\frac1{\sqrt{\alpha_t}}\Bigl(\mathbf{x}_t-\frac{1-\alpha_t}{\sqrt{1-\bar\alpha_t}}\boldsymbol\varepsilon_\theta(\mathbf{x}_t,t)\Bigr)+\sigma_t\mathbf{z},\quad\mathbf{z}\sim\mathcal{N}(0,I)\ (\mathbf{z}=0\text{ at }t=1),\ \ \sigma_t^2\in\{\beta_t,\tilde\beta_t\}.
+\mathbf{x}_{t-1}=\frac1{\sqrt{\alpha_t}}\Bigl(\mathbf{x}_t-\frac{1-\alpha_t}{\sqrt{1-\bar\alpha_t}}\mathbf{\varepsilon}_\theta(\mathbf{x}_t,t)\Bigr)+\sigma_t\mathbf{z},\quad\mathbf{z}\sim\mathcal{N}(0,I)\ (\mathbf{z}=0\text{ at }t=1),\ \ \sigma_t^2\in\{\beta_t,\tilde\beta_t\}.
 $$
 
 ### Score matching and the SDE view
 
-$\boldsymbol\varepsilon_\theta$ is a rescaled **score**: $\nabla_{\mathbf{x}_t}\ln q(\mathbf{x}_t\mid\mathbf{x}_0)=-\boldsymbol\varepsilon/\sqrt{1-\bar\alpha_t}$, so predicting noise = estimating $\nabla\ln p_t$ (denoising score matching; Vincent 2011, Module 16). In the continuous limit, forward noising is an SDE $d\mathbf{x}=f(\mathbf{x},t)dt+g(t)d\mathbf{w}$ and sampling reverses it using the score (Song et al. 2021); the same marginals are produced by a deterministic **probability-flow ODE**. **Flow matching** / rectified flows (Lipman et al. 2023) regress a velocity field along (nearly) straight paths between noise and data, giving simpler training and fewer sampling steps.
+$\mathbf{\varepsilon}_\theta$ is a rescaled **score**: $\nabla_{\mathbf{x}_t}\ln q(\mathbf{x}_t\mid\mathbf{x}_0)=-\mathbf{\varepsilon}/\sqrt{1-\bar\alpha_t}$, so predicting noise = estimating $\nabla\ln p_t$ (denoising score matching; Vincent 2011, Module 16). In the continuous limit, forward noising is an SDE $d\mathbf{x}=f(\mathbf{x},t)dt+g(t)d\mathbf{w}$ and sampling reverses it using the score (Song et al. 2021); the same marginals are produced by a deterministic **probability-flow ODE**. **Flow matching** / rectified flows (Lipman et al. 2023) regress a velocity field along (nearly) straight paths between noise and data, giving simpler training and fewer sampling steps.
 
 ### Fast sampling: DDIM
 
 **DDIM** (Song et al. 2021) defines a non-Markovian family with the same marginals; with $\sigma_t=0$ sampling is deterministic and can skip steps: 
-$\mathbf{x}_{t-1}=\sqrt{\bar\alpha_{t-1}}\,\hat{\mathbf{x}}_0+\sqrt{1-\bar\alpha_{t-1}}\,\boldsymbol\varepsilon_\theta$, with $\hat{\mathbf{x}}_0=\frac{\mathbf{x}_t-\sqrt{1-\bar\alpha_t}\boldsymbol\varepsilon_\theta}{\sqrt{\bar\alpha_t}}$, using 20–50 steps instead of 1000. Higher-order ODE solvers (DPM-Solver), distillation (progressive, consistency models) push toward 1–4 steps.
+$\mathbf{x}_{t-1}=\sqrt{\bar\alpha_{t-1}}\,\hat{\mathbf{x}}_0+\sqrt{1-\bar\alpha_{t-1}}\,\mathbf{\varepsilon}_\theta$, with $\hat{\mathbf{x}}_0=\frac{\mathbf{x}_t-\sqrt{1-\bar\alpha_t}\mathbf{\varepsilon}_\theta}{\sqrt{\bar\alpha_t}}$, using 20–50 steps instead of 1000. Higher-order ODE solvers (DPM-Solver), distillation (progressive, consistency models) push toward 1–4 steps.
 
 ### Conditioning, classifier-free guidance and latent diffusion
 
-**Classifier-free guidance** (Ho & Salimans 2022): train one network with the condition $c$ randomly dropped; at sampling use $\tilde{\boldsymbol\varepsilon}=\boldsymbol\varepsilon_\theta(\mathbf{x}_t,\varnothing)+w\bigl(\boldsymbol\varepsilon_\theta(\mathbf{x}_t,c)-\boldsymbol\varepsilon_\theta(\mathbf{x}_t,\varnothing)\bigr)$; $w>1$ trades diversity for fidelity. **Latent diffusion** (Rombach et al. 2022) runs diffusion in the compressed latent space of a pretrained autoencoder (Modules 16, 18), greatly cutting cost; text conditioning enters through cross-attention (Module 14).
+**Classifier-free guidance** (Ho & Salimans 2022): train one network with the condition $c$ randomly dropped; at sampling use $\tilde{\mathbf{\varepsilon}}=\mathbf{\varepsilon}_\theta(\mathbf{x}_t,\emptyset)+w\bigl(\mathbf{\varepsilon}_\theta(\mathbf{x}_t,c)-\mathbf{\varepsilon}_\theta(\mathbf{x}_t,\emptyset)\bigr)$; $w>1$ trades diversity for fidelity. **Latent diffusion** (Rombach et al. 2022) runs diffusion in the compressed latent space of a pretrained autoencoder (Modules 16, 18), greatly cutting cost; text conditioning enters through cross-attention (Module 14).
 
 ### Network architecture
 
@@ -162,21 +162,21 @@ def ddpm_sample(model, shape):
 <details>
 <summary><b>Q1. Derive $q(\mathbf{x}_t\mid\mathbf{x}_0)$.</b></summary>
 
-Unrolling $\mathbf{x}_t=\sqrt{\alpha_t}\mathbf{x}_{t-1}+\sqrt{1-\alpha_t}\boldsymbol\varepsilon_t$ and merging independent Gaussian noises gives mean $\sqrt{\bar\alpha_t}\mathbf{x}_0$ and variance $1-\bar\alpha_t$.
+Unrolling $\mathbf{x}_t=\sqrt{\alpha_t}\mathbf{x}_{t-1}+\sqrt{1-\alpha_t}\mathbf{\varepsilon}_t$ and merging independent Gaussian noises gives mean $\sqrt{\bar\alpha_t}\mathbf{x}_0$ and variance $1-\bar\alpha_t$.
 
 </details>
 
 <details>
 <summary><b>Q2. Why is the training objective just noise prediction?</b></summary>
 
-The ELBO's per-step KL reduces to a (weighted) squared error between true and predicted reverse means; with the mean parameterised via $\boldsymbol\varepsilon_\theta$ it becomes $\lVert\boldsymbol\varepsilon-\boldsymbol\varepsilon_\theta\rVert^2$, and dropping weights works better empirically.
+The ELBO's per-step KL reduces to a (weighted) squared error between true and predicted reverse means; with the mean parameterised via $\mathbf{\varepsilon}_\theta$ it becomes $\lVert\mathbf{\varepsilon}-\mathbf{\varepsilon}_\theta\rVert^2$, and dropping weights works better empirically.
 
 </details>
 
 <details>
 <summary><b>Q3. How is the noise predictor related to the score function?</b></summary>
 
-$\nabla_{\mathbf{x}_t}\ln q(\mathbf{x}_t\mid\mathbf{x}_0)=-\boldsymbol\varepsilon/\sqrt{1-\bar\alpha_t}$, so $\boldsymbol\varepsilon_\theta$ estimates $-\sqrt{1-\bar\alpha_t}\,\nabla\ln p_t$.
+$\nabla_{\mathbf{x}_t}\ln q(\mathbf{x}_t\mid\mathbf{x}_0)=-\mathbf{\varepsilon}/\sqrt{1-\bar\alpha_t}$, so $\mathbf{\varepsilon}_\theta$ estimates $-\sqrt{1-\bar\alpha_t}\,\nabla\ln p_t$.
 
 </details>
 
@@ -241,4 +241,4 @@ It regresses a deterministic velocity field along simple paths from noise to dat
 
 ---
 
-⬅️ [Module 19](Module-19) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 21](Module-21) ➡️
+⬅️ [Module 19](/anuxlab/deep-learning-systems/wiki/Module-19) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 21](/anuxlab/deep-learning-systems/wiki/Module-21) ➡️

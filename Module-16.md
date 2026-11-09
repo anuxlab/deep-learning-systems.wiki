@@ -1,8 +1,8 @@
 # Module 16 — Autoencoders and Representation Learning
 
-⬅️ [Module 15](Module-15) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 17](Module-17) ➡️
+⬅️ [Module 15](/anuxlab/deep-learning-systems/wiki/Module-15) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 17](/anuxlab/deep-learning-systems/wiki/Module-17) ➡️
 
-> **Level:** Intermediate · **Prerequisites:** Modules [01](Module-01), [07](Module-07), [03](Module-03) · **Time:** about 6–7 hours
+> **Level:** Intermediate · **Prerequisites:** Modules [01](/anuxlab/deep-learning-systems/wiki/Module-01), [07](/anuxlab/deep-learning-systems/wiki/Module-07), [03](/anuxlab/deep-learning-systems/wiki/Module-03) · **Time:** about 6–7 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -56,7 +56,7 @@ $$
 
 ### Denoising autoencoders
 
-Corrupt the input, $\tilde{\mathbf{x}}=\mathbf{x}+\boldsymbol\varepsilon$ (or mask pixels, drop tokens), and reconstruct the *clean* $\mathbf{x}$: $L=\lVert\mathbf{x}-g(f(\tilde{\mathbf{x}}))\rVert^2$. The identity no longer works; the model must learn the structure of the data. For small Gaussian noise $\sigma^2$, the optimal denoiser satisfies $r(\mathbf{x})-\mathbf{x}\approx\sigma^2\nabla_{\mathbf{x}}\ln p(\mathbf{x})$ (Alain & Bengio 2014; Vincent 2011), i.e. it estimates the **score** — the idea that returns in diffusion models (Module 20) and masked pretraining (BERT, MAE).
+Corrupt the input, $\tilde{\mathbf{x}}=\mathbf{x}+\mathbf{\varepsilon}$ (or mask pixels, drop tokens), and reconstruct the *clean* $\mathbf{x}$: $L=\lVert\mathbf{x}-g(f(\tilde{\mathbf{x}}))\rVert^2$. The identity no longer works; the model must learn the structure of the data. For small Gaussian noise $\sigma^2$, the optimal denoiser satisfies $r(\mathbf{x})-\mathbf{x}\approx\sigma^2\nabla_{\mathbf{x}}\ln p(\mathbf{x})$ (Alain & Bengio 2014; Vincent 2011), i.e. it estimates the **score** — the idea that returns in diffusion models (Module 20) and masked pretraining (BERT, MAE).
 
 ### Contractive autoencoders
 
@@ -179,4 +179,4 @@ Undercomplete restricts dimension ($k<d$); sparse allows $k\ge d$ but restricts 
 
 ---
 
-⬅️ [Module 15](Module-15) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 17](Module-17) ➡️
+⬅️ [Module 15](/anuxlab/deep-learning-systems/wiki/Module-15) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 17](/anuxlab/deep-learning-systems/wiki/Module-17) ➡️

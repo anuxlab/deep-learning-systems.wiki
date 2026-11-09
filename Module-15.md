@@ -1,8 +1,8 @@
 # Module 15 — Positional Encoding and Modern Attention Variants
 
-⬅️ [Module 14](Module-14) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 16](Module-16) ➡️
+⬅️ [Module 14](/anuxlab/deep-learning-systems/wiki/Module-14) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 16](/anuxlab/deep-learning-systems/wiki/Module-16) ➡️
 
-> **Level:** Advanced · **Prerequisites:** [Module 14](Module-14), [Module 01](Module-01) (rotations) · **Time:** about 7–8 hours
+> **Level:** Advanced · **Prerequisites:** [Module 14](/anuxlab/deep-learning-systems/wiki/Module-14), [Module 01](/anuxlab/deep-learning-systems/wiki/Module-01) (rotations) · **Time:** about 7–8 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -24,7 +24,7 @@ After this module you should be able to:
 
 "Dog bites man" and "man bites dog" contain the same words; only order distinguishes them. We must tell the model each token's position. Two broad ideas: **absolute** — add a position vector to the token embedding; **relative** — make the attention score depend on *distance* $i-j$ between query and key. Relative schemes usually generalise better to different sequence lengths.
 
-![Sinusoidal positional encoding and its offset-dependent similarity](images/m15_positional_encoding.png)
+![Sinusoidal positional encoding and its offset-dependent similarity](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m15_positional_encoding.png)
 
 *Figure 15.1 — Left: sinusoidal encodings (rows = positions, columns = dimensions; low dimensions oscillate fast, high dimensions slowly). Right: the dot product between positions depends only on their offset. Original figure (`figures/make_figs_2.py`).*
 
@@ -46,7 +46,7 @@ flowchart TD
 
 ### Why content-only attention lacks order
 
-Module 14 showed $\operatorname{Attn}(PX)=P\operatorname{Attn}(X)$. Without position information the output set is the same for any ordering of the inputs.
+Module 14 showed $\mathrm{Attn}(PX)=P\mathrm{Attn}(X)$. Without position information the output set is the same for any ordering of the inputs.
 
 ### Constant and one-hot positional representations
 
@@ -104,7 +104,7 @@ Models fail on lengths far beyond training because unseen rotation angles/embedd
 
 **Sinusoidal** ($d=4$, $pos=1$): $\omega_0=1$, $\omega_1=10000^{-0.5}=0.01$. $PE_1=(\sin1,\cos1,\sin0.01,\cos0.01)=(0.841,0.540,0.010,1.000)$.
 
-**RoPE, $d=2$,** $\theta=\pi/2$, $\mathbf{q}=\mathbf{k}=(1,0)$. Position $m=1$: $R_1\mathbf{q}=(0,1)$; position $n=3$: $R_3\mathbf{k}=(\cos\tfrac{3\pi}2,\sin\tfrac{3\pi}2)=(0,-1)$; score $=-1$. Shifting both by 2 (positions 3 and 5): $R_3\mathbf{q}=(0,-1)$, $R_5\mathbf{k}=(\cos\tfrac{5\pi}2,\sin\tfrac{5\pi}2)=(0,1)$; score $=-1$ — identical, since the offset is still 2.
+**RoPE, $d=2$,** $\theta=\pi/2$, $\mathbf{q}=\mathbf{k}=(1,0)$. Position $m=1$: $R_1\mathbf{q}=(0,1)$; position $n=3$: $R_3\mathbf{k}=(\cos\frac{3\pi}2,\sin\frac{3\pi}2)=(0,-1)$; score $=-1$. Shifting both by 2 (positions 3 and 5): $R_3\mathbf{q}=(0,-1)$, $R_5\mathbf{k}=(\cos\frac{5\pi}2,\sin\frac{5\pi}2)=(0,1)$; score $=-1$ — identical, since the offset is still 2.
 
 ## Implementation
 
@@ -226,4 +226,4 @@ No; models often under-use information in the middle of long inputs, so evaluate
 
 ---
 
-⬅️ [Module 14](Module-14) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 16](Module-16) ➡️
+⬅️ [Module 14](/anuxlab/deep-learning-systems/wiki/Module-14) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 16](/anuxlab/deep-learning-systems/wiki/Module-16) ➡️

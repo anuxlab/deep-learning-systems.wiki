@@ -1,8 +1,8 @@
 # Module 17 — Self-Supervised, Contrastive and Metric Learning
 
-⬅️ [Module 16](Module-16) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 18](Module-18) ➡️
+⬅️ [Module 16](/anuxlab/deep-learning-systems/wiki/Module-16) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 18](/anuxlab/deep-learning-systems/wiki/Module-18) ➡️
 
-> **Level:** Advanced · **Prerequisites:** Modules [03](Module-03), [11](Module-11), [14](Module-14), [16](Module-16) · **Time:** about 8–9 hours
+> **Level:** Advanced · **Prerequisites:** Modules [03](/anuxlab/deep-learning-systems/wiki/Module-03), [11](/anuxlab/deep-learning-systems/wiki/Module-11), [14](/anuxlab/deep-learning-systems/wiki/Module-14), [16](/anuxlab/deep-learning-systems/wiki/Module-16) · **Time:** about 8–9 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -195,4 +195,4 @@ Embed class names as text prompts ("a photo of a {class}") and pick the class wh
 
 ---
 
-⬅️ [Module 16](Module-16) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 18](Module-18) ➡️
+⬅️ [Module 16](/anuxlab/deep-learning-systems/wiki/Module-16) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 18](/anuxlab/deep-learning-systems/wiki/Module-18) ➡️

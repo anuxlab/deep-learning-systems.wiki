@@ -1,8 +1,8 @@
 # Module 09 — Weight Initialization, Normalization and Gradient Flow
 
-⬅️ [Module 08](Module-08) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 10](Module-10) ➡️
+⬅️ [Module 08](/anuxlab/deep-learning-systems/wiki/Module-08) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 10](/anuxlab/deep-learning-systems/wiki/Module-10) ➡️
 
-> **Level:** Intermediate · **Prerequisites:** Modules [05](Module-05), [07](Module-07), [08](Module-08) · **Time:** about 6–7 hours
+> **Level:** Intermediate · **Prerequisites:** Modules [05](/anuxlab/deep-learning-systems/wiki/Module-05), [07](/anuxlab/deep-learning-systems/wiki/Module-07), [08](/anuxlab/deep-learning-systems/wiki/Module-08) · **Time:** about 6–7 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -24,7 +24,7 @@ After this module you should be able to:
 
 Imagine passing a message through 50 people where each person either halves or doubles its volume: after 50 steps it is silent or deafening. Layers act the same way. Good initialisation sets each layer's gain to about 1; normalisation re-centres and re-scales activations on the fly; residual connections give the signal a "highway" that bypasses layers.
 
-![Forward signal vs depth for different initialisations](images/m09_init_signal.png)
+![Forward signal vs depth for different initialisations](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m09_init_signal.png)
 
 *Figure 9.1 — Mean squared activation in a 40-layer, width-512 ReLU network. He init ($\sqrt{2/d}$) stays at scale 1; Xavier ($\sqrt{1/d}$) halves the second moment per layer ($2^{-40}\approx10^{-12}$); a fixed std of 0.01 vanishes and 0.1 explodes. Original figure (`figures/make_figs_2.py`).*
 
@@ -45,23 +45,23 @@ All-zero (or all-equal) weights give identical neurons identical gradients, so t
 
 ### Variance analysis: Xavier, He and LeCun
 
-For $z=\sum_{i=1}^{n_{in}}w_ix_i$ with independent zero-mean $w_i,x_i$: $\operatorname{Var}(z)=n_{in}\operatorname{Var}(w)\operatorname{Var}(x)$. To keep $\operatorname{Var}(z)=\operatorname{Var}(x)$ choose $\operatorname{Var}(w)=1/n_{in}$ (LeCun). For the backward pass the analogous condition is $1/n_{out}$; **Xavier/Glorot** (2010) compromises, $\operatorname{Var}(w)=\frac2{n_{in}+n_{out}}$, assuming a roughly linear activation (tanh near 0).
+For $z=\sum_{i=1}^{n_{in}}w_ix_i$ with independent zero-mean $w_i,x_i$: $\mathrm{Var}(z)=n_{in}\mathrm{Var}(w)\mathrm{Var}(x)$. To keep $\mathrm{Var}(z)=\mathrm{Var}(x)$ choose $\mathrm{Var}(w)=1/n_{in}$ (LeCun). For the backward pass the analogous condition is $1/n_{out}$; **Xavier/Glorot** (2010) compromises, $\mathrm{Var}(w)=\frac2{n_{in}+n_{out}}$, assuming a roughly linear activation (tanh near 0).
 
-**He/Kaiming (2015) for ReLU:** if $z_{\ell-1}$ is symmetric with variance $\sigma^2$, then $\mathbb{E}[\operatorname{ReLU}(z)^2]=\tfrac12\sigma^2$, so
+**He/Kaiming (2015) for ReLU:** if $z_{\ell-1}$ is symmetric with variance $\sigma^2$, then $\mathbb{E}[\mathrm{ReLU}(z)^2]=\frac12\sigma^2$, so
 
 $$
-\operatorname{Var}(z_\ell)=n_{in}\operatorname{Var}(w)\cdot\tfrac12\operatorname{Var}(z_{\ell-1})\ \Longrightarrow\ \operatorname{Var}(w)=\frac{2}{n_{in}} .
+\mathrm{Var}(z_\ell)=n_{in}\mathrm{Var}(w)\cdot\frac12\mathrm{Var}(z_{\ell-1})\ \Longrightarrow\ \mathrm{Var}(w)=\frac{2}{n_{in}} .
 $$
 
-Per layer, the second moment is multiplied by $g=\tfrac12n_{in}\operatorname{Var}(w)$; over $L$ layers by $g^L$ — exponential unless $g=1$. With Xavier and ReLU, $g=\tfrac12$ (Figure 9.1).
+Per layer, the second moment is multiplied by $g=\frac12n_{in}\mathrm{Var}(w)$; over $L$ layers by $g^L$ — exponential unless $g=1$. With Xavier and ReLU, $g=\frac12$ (Figure 9.1).
 
 ### Forward variance and backward gradient variance
 
-The backward recursion $\boldsymbol\delta^{(\ell)}=(W^\top\boldsymbol\delta^{(\ell+1)})\odot\phi'$ has the same multiplicative structure, so gradient magnitude also scales like $g^{L-\ell}$. Initialising for the forward pass ("fan-in") or backward pass ("fan-out") are both valid; the choice rarely matters if layers are similar in width.
+The backward recursion $\mathbf{\delta}^{(\ell)}=(W^\top\mathbf{\delta}^{(\ell+1)})\odot\phi'$ has the same multiplicative structure, so gradient magnitude also scales like $g^{L-\ell}$. Initialising for the forward pass ("fan-in") or backward pass ("fan-out") are both valid; the choice rarely matters if layers are similar in width.
 
 ### Vanishing and exploding signal propagation
 
-For a linear chain the signal scales with the product of spectral norms: $\lVert W_L\cdots W_1\mathbf{x}\rVert\lesssim\prod\sigma_{\max}(W_\ell)\lVert\mathbf{x}\rVert$. Gains persistently below 1 vanish; above 1 explode. Saturating activations add a derivative factor $\le\frac14$ (sigmoid), compounding the problem.
+For a linear chain the signal scales with the product of spectral norms: $\lVert W_L\cdots W_1\mathbf{x}\rVert\le \prod\sigma_{\max}(W_\ell)\lVert\mathbf{x}\rVert$. Gains persistently below 1 vanish; above 1 explode. Saturating activations add a derivative factor $\le\frac14$ (sigmoid), compounding the problem.
 
 ### BatchNorm
 
@@ -87,7 +87,7 @@ LayerNorm normalises across the **features of one example** (Ba et al. 2016): $\
 
 ### GroupNorm, InstanceNorm and RMSNorm
 
-GroupNorm (Wu & He 2018) splits $C$ channels into $G$ groups and normalises within each; $G=1$ resembles LayerNorm, $G=C$ is InstanceNorm. **RMSNorm** (Zhang & Sennrich 2019) drops mean-centring: $y_j=\dfrac{x_j}{\sqrt{\frac1d\sum_ix_i^2+\epsilon}}\,g_j$ — cheaper and as effective in LLMs.
+GroupNorm (Wu & He 2018) splits $C$ channels into $G$ groups and normalises within each; $G=1$ resembles LayerNorm, $G=C$ is InstanceNorm. **RMSNorm** (Zhang & Sennrich 2019) drops mean-centring: $y_j=\frac{x_j}{\sqrt{\frac1d\sum_ix_i^2+\epsilon}}\,g_j$ — cheaper and as effective in LLMs.
 
 ### Train/evaluation behaviour and small-batch issues
 
@@ -156,7 +156,7 @@ nn.init.xavier_uniform_(layer.weight)                          # Glorot
 <details>
 <summary><b>Q1. Derive He initialisation.</b></summary>
 
-$\operatorname{Var}(z_\ell)=n_{in}\operatorname{Var}(w)\mathbb{E}[x^2]$ and for $x=\operatorname{ReLU}(z_{\ell-1})$ with symmetric $z_{\ell-1}$, $\mathbb{E}[x^2]=\tfrac12\operatorname{Var}(z_{\ell-1})$. Requiring $\operatorname{Var}(z_\ell)=\operatorname{Var}(z_{\ell-1})$ gives $\operatorname{Var}(w)=2/n_{in}$.
+$\mathrm{Var}(z_\ell)=n_{in}\mathrm{Var}(w)\mathbb{E}[x^2]$ and for $x=\mathrm{ReLU}(z_{\ell-1})$ with symmetric $z_{\ell-1}$, $\mathbb{E}[x^2]=\frac12\mathrm{Var}(z_{\ell-1})$. Requiring $\mathrm{Var}(z_\ell)=\mathrm{Var}(z_{\ell-1})$ gives $\mathrm{Var}(w)=2/n_{in}$.
 
 </details>
 
@@ -233,4 +233,4 @@ It omits mean subtraction (and usually the bias), rescaling only by the root-mea
 
 ---
 
-⬅️ [Module 08](Module-08) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 10](Module-10) ➡️
+⬅️ [Module 08](/anuxlab/deep-learning-systems/wiki/Module-08) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 10](/anuxlab/deep-learning-systems/wiki/Module-10) ➡️

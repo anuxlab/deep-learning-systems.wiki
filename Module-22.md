@@ -1,8 +1,8 @@
 # Module 22 — Transfer Learning, Domain Adaptation and Foundation Models
 
-⬅️ [Module 21](Module-21) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 23](Module-23) ➡️
+⬅️ [Module 21](/anuxlab/deep-learning-systems/wiki/Module-21) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 23](/anuxlab/deep-learning-systems/wiki/Module-23) ➡️
 
-> **Level:** Intermediate · **Prerequisites:** Modules [10](Module-10), [11](Module-11), [14](Module-14) · **Time:** about 6–7 hours
+> **Level:** Intermediate · **Prerequisites:** Modules [10](/anuxlab/deep-learning-systems/wiki/Module-10), [11](/anuxlab/deep-learning-systems/wiki/Module-11), [14](/anuxlab/deep-learning-systems/wiki/Module-14) · **Time:** about 6–7 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -51,7 +51,7 @@ Yosinski et al. (2014) showed early layers are general and later layers task-spe
 **Ben-David et al. bound.** For hypothesis $h\in\mathcal{H}$,
 
 $$
-\varepsilon_T(h)\ \le\ \varepsilon_S(h)+\tfrac12\,d_{\mathcal{H}\Delta\mathcal{H}}(p_S,p_T)+\lambda^\star,
+\varepsilon_T(h)\ \le\ \varepsilon_S(h)+\frac12\,d_{\mathcal{H}\Delta\mathcal{H}}(p_S,p_T)+\lambda^\star,
 $$
 
 where $\varepsilon$ is the error, $d_{\mathcal{H}\Delta\mathcal{H}}$ measures how well a classifier can *discriminate* source from target inputs, and $\lambda^\star$ is the error of the best joint hypothesis. Target error is small if source error is small, the domains look alike in feature space, and a good joint classifier exists. **DANN** (Ganin et al. 2016) learns features that are predictive for the task but *indistinguishable by a domain classifier* using a **gradient-reversal layer**: forward identity, backward $-\lambda\nabla$, a minimax like GANs (Module 19). Other approaches: MMD/CORAL matching, self-training with pseudo-labels, test-time adaptation.
@@ -154,7 +154,7 @@ Pretrained weights are already good; large updates destroy features, while the r
 <details>
 <summary><b>Q3. State the domain-adaptation bound and interpret its terms.</b></summary>
 
-$\varepsilon_T\le\varepsilon_S+\tfrac12d_{\mathcal{H}\Delta\mathcal{H}}+\lambda^\star$: source error, domain divergence (distinguishability), and the best joint error — small on all three implies good transfer.
+$\varepsilon_T\le\varepsilon_S+\frac12d_{\mathcal{H}\Delta\mathcal{H}}+\lambda^\star$: source error, domain divergence (distinguishability), and the best joint error — small on all three implies good transfer.
 
 </details>
 
@@ -211,4 +211,4 @@ Compare against a from-scratch (or randomly initialised) baseline trained with e
 
 ---
 
-⬅️ [Module 21](Module-21) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 23](Module-23) ➡️
+⬅️ [Module 21](/anuxlab/deep-learning-systems/wiki/Module-21) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 23](/anuxlab/deep-learning-systems/wiki/Module-23) ➡️

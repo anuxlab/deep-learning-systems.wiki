@@ -1,8 +1,8 @@
 # Module 11 — Convolutional Neural Networks and Advanced CNN Architectures
 
-⬅️ [Module 10](Module-10) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 12](Module-12) ➡️
+⬅️ [Module 10](/anuxlab/deep-learning-systems/wiki/Module-10) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 12](/anuxlab/deep-learning-systems/wiki/Module-12) ➡️
 
-> **Level:** Intermediate · **Prerequisites:** Modules [01](Module-01), [07](Module-07), [09](Module-09) · **Time:** about 9–10 hours
+> **Level:** Intermediate · **Prerequisites:** Modules [01](/anuxlab/deep-learning-systems/wiki/Module-01), [07](/anuxlab/deep-learning-systems/wiki/Module-07), [09](/anuxlab/deep-learning-systems/wiki/Module-09) · **Time:** about 9–10 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -23,7 +23,7 @@ After this module you should be able to:
 
 Instead of connecting every pixel to every neuron, a CNN slides a small **filter** (e.g. $3\times3$) across the image and computes the same weighted sum at each location, producing a **feature map**. Early filters detect edges and colours; deeper ones combine them into textures, parts and objects.
 
-![Edge-detecting filters applied to a synthetic image](images/m11_conv_filters.png)
+![Edge-detecting filters applied to a synthetic image](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m11_conv_filters.png)
 
 *Figure 11.1 — A synthetic image filtered with Sobel kernels: $K_x$ responds to vertical edges, $K_y$ to horizontal edges. Original figure (`figures/make_figs_2.py`).*
 
@@ -225,4 +225,4 @@ It removes huge dense layers, reduces overfitting, handles variable input size a
 
 ---
 
-⬅️ [Module 10](Module-10) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 12](Module-12) ➡️
+⬅️ [Module 10](/anuxlab/deep-learning-systems/wiki/Module-10) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 12](/anuxlab/deep-learning-systems/wiki/Module-12) ➡️

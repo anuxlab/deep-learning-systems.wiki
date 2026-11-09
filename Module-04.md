@@ -1,8 +1,8 @@
 # Module 04 — Biological Neurons, McCulloch–Pitts Neurons and Perceptrons
 
-⬅️ [Module 03](Module-03) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 05](Module-05) ➡️
+⬅️ [Module 03](/anuxlab/deep-learning-systems/wiki/Module-03) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 05](/anuxlab/deep-learning-systems/wiki/Module-05) ➡️
 
-> **Level:** Beginner · **Prerequisites:** [Module 01](Module-01) (dot product, hyperplanes) · **Time:** about 5–6 hours
+> **Level:** Beginner · **Prerequisites:** [Module 01](/anuxlab/deep-learning-systems/wiki/Module-01) (dot product, hyperplanes) · **Time:** about 5–6 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -78,7 +78,7 @@ $$
 
 Nothing changes when the prediction is correct. A false negative ($y=1,\hat y=0$) moves $\mathbf{w}$ toward $\mathbf{x}$, increasing its score; a false positive moves it away.
 
-![AND is linearly separable; XOR is not](images/m04_perceptron_xor.png)
+![AND is linearly separable; XOR is not](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m04_perceptron_xor.png)
 
 *Figure 4.1 — AND has a separating line; no single line separates XOR. Original figure (`figures/make_figs_1.py`).*
 
@@ -212,4 +212,4 @@ It never reaches zero mistakes; weights cycle indefinitely, so you need a stoppi
 
 ---
 
-⬅️ [Module 03](Module-03) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 05](Module-05) ➡️
+⬅️ [Module 03](/anuxlab/deep-learning-systems/wiki/Module-03) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 05](/anuxlab/deep-learning-systems/wiki/Module-05) ➡️

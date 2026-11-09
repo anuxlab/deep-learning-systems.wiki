@@ -1,8 +1,8 @@
 # Module 24 — Evaluation, Explainability, Robustness and Efficient Deep Learning
 
-⬅️ [Module 23](Module-23) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Question bank](Question-Bank) ➡️
+⬅️ [Module 23](/anuxlab/deep-learning-systems/wiki/Module-23) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Question bank](/anuxlab/deep-learning-systems/wiki/Question-Bank) ➡️
 
-> **Level:** Intermediate–Advanced · **Prerequisites:** Modules [03](Module-03), [10](Module-10) and familiarity with at least one architecture module · **Time:** about 9–10 hours
+> **Level:** Intermediate–Advanced · **Prerequisites:** Modules [03](/anuxlab/deep-learning-systems/wiki/Module-03), [10](/anuxlab/deep-learning-systems/wiki/Module-10) and familiarity with at least one architecture module · **Time:** about 9–10 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -55,7 +55,7 @@ $F_1$ is the harmonic mean of precision and recall (it punishes imbalance betwee
 
 Varying the decision threshold traces the **ROC curve** (TPR vs FPR); AUC is the probability a random positive outscores a random negative. Under strong class imbalance ROC can look optimistic because FPR's denominator (negatives) is huge; the **precision–recall** curve and average precision are more informative (Davis & Goadrich 2006; Saito & Rehmsmeier 2015). A random classifier has AP equal to the prevalence.
 
-![ROC, precision-recall and reliability diagram for a simulated classifier](images/m24_roc_pr_calibration.png)
+![ROC, precision-recall and reliability diagram for a simulated classifier](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m24_roc_pr_calibration.png)
 
 *Figure 24.1 — Simulated scores with 10% prevalence. Left: ROC. Middle: precision–recall; the dashed line is the no-skill baseline (prevalence). Right: reliability diagram of a deliberately over-confident probability transform lying below the diagonal. Original figure (`figures/make_figs_2.py`).*
 
@@ -68,10 +68,10 @@ Always report a trivial baseline (majority class, last-value forecast, simple li
 A model is **calibrated** if among predictions with confidence $p$, the fraction correct is $p$. Partition into $M$ confidence bins $B_m$:
 
 $$
-\mathrm{ECE}=\sum_{m=1}^{M}\frac{\lvert B_m\rvert}{n}\,\bigl\lvert\operatorname{acc}(B_m)-\operatorname{conf}(B_m)\bigr\rvert .
+\mathrm{ECE}=\sum_{m=1}^{M}\frac{\lvert B_m\rvert}{n}\,\bigl\lvert\mathrm{acc}(B_m)-\mathrm{conf}(B_m)\bigr\rvert .
 $$
 
-Modern deep nets are typically over-confident (Guo et al. 2017). **Temperature scaling** fits one scalar $T>0$ on validation data by minimising NLL of $\operatorname{softmax}(\mathbf{z}/T)$ — it does not change the argmax (accuracy) but fixes confidence. Other measures: Brier score $\frac1n\sum(p-y)^2$ (a proper scoring rule), reliability diagrams, conformal prediction for coverage guarantees.
+Modern deep nets are typically over-confident (Guo et al. 2017). **Temperature scaling** fits one scalar $T>0$ on validation data by minimising NLL of $\mathrm{softmax}(\mathbf{z}/T)$ — it does not change the argmax (accuracy) but fixes confidence. Other measures: Brier score $\frac1n\sum(p-y)^2$ (a proper scoring rule), reliability diagrams, conformal prediction for coverage guarantees.
 
 ### Interpretability and attribution
 
@@ -82,19 +82,19 @@ $$
 \mathrm{IG}_i(x)=(x_i-x_i')\int_0^1\frac{\partial F\bigl(x'+\alpha(x-x')\bigr)}{\partial x_i}\,d\alpha,\qquad\sum_i\mathrm{IG}_i=F(x)-F(x')\ \ (\text{completeness}).
 $$
 
-- **Grad-CAM** (Selvaraju et al. 2017): weight a conv layer's feature maps by the spatially averaged gradients of the class score: $L=\operatorname{ReLU}\bigl(\sum_k\alpha_kA^k\bigr)$, $\alpha_k=\frac1Z\sum_{ij}\partial y^c/\partial A^k_{ij}$.
+- **Grad-CAM** (Selvaraju et al. 2017): weight a conv layer's feature maps by the spatially averaged gradients of the class score: $L=\mathrm{ReLU}\bigl(\sum_k\alpha_kA^k\bigr)$, $\alpha_k=\frac1Z\sum_{ij}\partial y^c/\partial A^k_{ij}$.
 - **SHAP** (Lundberg & Lee 2017): Shapley values $\phi_i=\sum_{S\subseteq F\setminus\{i\}}\frac{\lvert S\rvert!(\lvert F\rvert-\lvert S\rvert-1)!}{\lvert F\rvert!}\bigl[f(S\cup\{i\})-f(S)\bigr]$.
 - **Caveat:** attribution maps can look plausible while being independent of the model (Adebayo et al. 2018 "sanity checks"); validate with randomisation tests and faithfulness metrics. Prefer interpretability claims backed by interventions.
 
 ### Adversarial robustness and distribution shift
 
-**Adversarial examples** are tiny perturbations that flip predictions (Szegedy et al. 2014). **FGSM** (Goodfellow et al. 2015): $\mathbf{x}'=\mathbf{x}+\epsilon\operatorname{sign}(\nabla_{\mathbf{x}}L(\theta,\mathbf{x},y))$ — a one-step maximisation of the linearised loss under an $\ell_\infty$ budget; **PGD** iterates with projection. **Adversarial training** solves $\min_\theta\mathbb{E}\bigl[\max_{\lVert\delta\rVert\le\epsilon}L(\theta,x+\delta,y)\bigr]$ (Madry et al. 2018): the strongest empirical defence, at higher cost and some clean-accuracy loss. **Distribution shift:** covariate, label and concept shift (Module 22); evaluate on corrupted (ImageNet-C), natural-shift and OOD sets; **OOD detection** baselines use maximum softmax probability (Hendrycks & Gimpel 2017) or energy scores. Monitor input and prediction drift in production.
+**Adversarial examples** are tiny perturbations that flip predictions (Szegedy et al. 2014). **FGSM** (Goodfellow et al. 2015): $\mathbf{x}'=\mathbf{x}+\epsilon\mathrm{sign}(\nabla_{\mathbf{x}}L(\theta,\mathbf{x},y))$ — a one-step maximisation of the linearised loss under an $\ell_\infty$ budget; **PGD** iterates with projection. **Adversarial training** solves $\min_\theta\mathbb{E}\bigl[\max_{\lVert\delta\rVert\le\epsilon}L(\theta,x+\delta,y)\bigr]$ (Madry et al. 2018): the strongest empirical defence, at higher cost and some clean-accuracy loss. **Distribution shift:** covariate, label and concept shift (Module 22); evaluate on corrupted (ImageNet-C), natural-shift and OOD sets; **OOD detection** baselines use maximum softmax probability (Hendrycks & Gimpel 2017) or energy scores. Monitor input and prediction drift in production.
 
 ### Efficiency: precision, memory and compression
 
 - **Mixed precision:** compute in fp16/bf16 with fp32 master weights; fp16 needs **loss scaling** (multiply loss by $S$ so small gradients do not underflow), bf16 has fp32's exponent range and usually does not (Micikevicius et al. 2018).
 - **Activation checkpointing:** store a subset of activations and recompute the rest (Module 02): memory $O(\sqrt L)$ for $L$ layers at the cost of one extra forward pass (Chen et al. 2016).
-- **Quantisation:** map floats to integers, $q=\operatorname{clip}\bigl(\operatorname{round}(x/s)+z\bigr)$, $\hat x=s(q-z)$; int8/int4 weights shrink memory 4–8× and speed inference; post-training quantisation vs quantisation-aware training (Jacob et al. 2018).
+- **Quantisation:** map floats to integers, $q=\mathrm{clip}\bigl(\mathrm{round}(x/s)+z\bigr)$, $\hat x=s(q-z)$; int8/int4 weights shrink memory 4–8× and speed inference; post-training quantisation vs quantisation-aware training (Jacob et al. 2018).
 - **Pruning:** remove low-magnitude weights/structures; the **lottery ticket hypothesis** (Frankle & Carbin 2019) finds sparse trainable sub-networks.
 - **Knowledge distillation** (Hinton et al. 2015): train a small *student* on the teacher's temperature-softened outputs: $L=(1-\alpha)\,\mathrm{CE}(y,\mathbf{p}_s)+\alpha\,T^2\,D_{KL}\bigl(\mathbf{p}_t^{(T)}\Vert\mathbf{p}_s^{(T)}\bigr)$; the $T^2$ factor keeps gradient magnitudes comparable.
 - Measure **latency, throughput, memory, energy** on target hardware, not just FLOPs.
@@ -114,9 +114,9 @@ Accuracy $=0.94$ (but majority-class baseline $=0.88$); precision $=0.80$; recal
 
 **ECE (two bins, 5 examples each):** bin A: mean confidence $0.9$, accuracy $0.8$ ⇒ gap $0.1$; bin B: confidence $0.6$, accuracy $0.4$ ⇒ gap $0.2$. $\mathrm{ECE}=0.5(0.1)+0.5(0.2)=0.15$ — over-confident.
 
-**Quantisation:** $s=1/127$; $x=0.3\to q=\operatorname{round}(38.1)=38\to\hat x=38/127=0.2992$, error $8\times10^{-4}$.
+**Quantisation:** $s=1/127$; $x=0.3\to q=\mathrm{round}(38.1)=38\to\hat x=38/127=0.2992$, error $8\times10^{-4}$.
 
-**FGSM:** for $\mathbf{w}=(0.5,-1)$ in a linear scorer $f=\mathbf{w}^\top\mathbf{x}$, the loss-increasing perturbation direction is $-\operatorname{sign}(\mathbf{w})\cdot y$ per coordinate; with $\epsilon=0.1$ every coordinate moves by $0.1$ and the score changes by $\epsilon\lVert\mathbf{w}\rVert_1=0.15$ — in $d$ dimensions the change grows with $d$, which is why high-dimensional inputs are fragile.
+**FGSM:** for $\mathbf{w}=(0.5,-1)$ in a linear scorer $f=\mathbf{w}^\top\mathbf{x}$, the loss-increasing perturbation direction is $-\mathrm{sign}(\mathbf{w})\cdot y$ per coordinate; with $\epsilon=0.1$ every coordinate moves by $0.1$ and the score changes by $\epsilon\lVert\mathbf{w}\rVert_1=0.15$ — in $d$ dimensions the change grows with $d$, which is why high-dimensional inputs are fragile.
 
 ## Implementation
 
@@ -213,7 +213,7 @@ It can be insensitive to the model's parameters and merely reflect image edges (
 <details>
 <summary><b>Q6. Explain FGSM and why high-dimensional inputs are vulnerable.</b></summary>
 
-FGSM steps by $\epsilon\operatorname{sign}(\nabla_xL)$. Per-coordinate changes are tiny, but their effects add across $d$ dimensions ($\epsilon\lVert\nabla\rVert_1$), changing the logit substantially.
+FGSM steps by $\epsilon\mathrm{sign}(\nabla_xL)$. Per-coordinate changes are tiny, but their effects add across $d$ dimensions ($\epsilon\lVert\nabla\rVert_1$), changing the logit substantially.
 
 </details>
 
@@ -272,4 +272,4 @@ Intended use and out-of-scope uses, training/evaluation data, metrics (including
 
 ---
 
-⬅️ [Module 23](Module-23) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Question bank](Question-Bank) ➡️
+⬅️ [Module 23](/anuxlab/deep-learning-systems/wiki/Module-23) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Question bank](/anuxlab/deep-learning-systems/wiki/Question-Bank) ➡️

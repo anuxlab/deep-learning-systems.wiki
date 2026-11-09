@@ -1,8 +1,8 @@
 # Module 12 — Recurrent Neural Networks, LSTM and GRU
 
-⬅️ [Module 11](Module-11) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 13](Module-13) ➡️
+⬅️ [Module 11](/anuxlab/deep-learning-systems/wiki/Module-11) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 13](/anuxlab/deep-learning-systems/wiki/Module-13) ➡️
 
-> **Level:** Intermediate · **Prerequisites:** Modules [02](Module-02), [07](Module-07), [08](Module-08) · **Time:** about 8–9 hours
+> **Level:** Intermediate · **Prerequisites:** Modules [02](/anuxlab/deep-learning-systems/wiki/Module-02), [07](/anuxlab/deep-learning-systems/wiki/Module-07), [08](/anuxlab/deep-learning-systems/wiki/Module-08) · **Time:** about 8–9 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -52,23 +52,23 @@ Task patterns: **many-to-one** (sentiment: use $\mathbf{h}_T$), **one-to-many** 
 
 ### Character-level language modelling and teacher forcing
 
-Predict the next character: $P(c_{t+1}\mid c_{\le t})=\operatorname{softmax}(W_{hy}\mathbf{h}_t)$, loss $\sum_t-\ln P(c_{t+1})$. In training with **teacher forcing**, the *true* previous token is fed as input; at inference the model's own samples are fed back, causing *exposure bias* (a train/test mismatch).
+Predict the next character: $P(c_{t+1}\mid c_{\le t})=\mathrm{softmax}(W_{hy}\mathbf{h}_t)$, loss $\sum_t-\ln P(c_{t+1})$. In training with **teacher forcing**, the *true* previous token is fed as input; at inference the model's own samples are fed back, causing *exposure bias* (a train/test mismatch).
 
 ### Backpropagation through time and truncation
 
 Unroll and apply the chain rule. The gradient of the loss at step $t$ with respect to an earlier state $\mathbf{h}_k$:
 
 $$
-\frac{\partial L_t}{\partial\mathbf{h}_k}=\frac{\partial L_t}{\partial\mathbf{h}_t}\prod_{i=k+1}^{t}\frac{\partial\mathbf{h}_i}{\partial\mathbf{h}_{i-1}},\qquad \frac{\partial\mathbf{h}_i}{\partial\mathbf{h}_{i-1}}=\operatorname{diag}\bigl(\phi'(\mathbf{z}_i)\bigr)W_{hh}.
+\frac{\partial L_t}{\partial\mathbf{h}_k}=\frac{\partial L_t}{\partial\mathbf{h}_t}\prod_{i=k+1}^{t}\frac{\partial\mathbf{h}_i}{\partial\mathbf{h}_{i-1}},\qquad \frac{\partial\mathbf{h}_i}{\partial\mathbf{h}_{i-1}}=\mathrm{diag}\bigl(\phi'(\mathbf{z}_i)\bigr)W_{hh}.
 $$
 
 Parameter gradients sum contributions over all time steps. **Truncated BPTT** backpropagates only $K$ steps (carrying the state forward) to bound memory/compute.
 
 ### Vanishing and exploding gradients, clipping
 
-With $\lVert\operatorname{diag}(\phi')\rVert\le\gamma$ (1 for tanh, $\tfrac14$ for sigmoid), the product is bounded by $(\gamma\sigma_{\max}(W_{hh}))^{t-k}$: exponentially small if $\gamma\sigma_{\max}<1$ (vanishing → cannot learn long dependencies) and potentially exponentially large if $\sigma_{\max}$ is large (exploding). Bengio et al. (1994) showed this is intrinsic; Pascanu et al. (2013) give the spectral analysis. **Gradient-norm clipping** fixes explosion; vanishing needs architectural changes.
+With $\lVert\mathrm{diag}(\phi')\rVert\le\gamma$ (1 for tanh, $\frac14$ for sigmoid), the product is bounded by $(\gamma\sigma_{\max}(W_{hh}))^{t-k}$: exponentially small if $\gamma\sigma_{\max}<1$ (vanishing → cannot learn long dependencies) and potentially exponentially large if $\sigma_{\max}$ is large (exploding). Bengio et al. (1994) showed this is intrinsic; Pascanu et al. (2013) give the spectral analysis. **Gradient-norm clipping** fixes explosion; vanishing needs architectural changes.
 
-![Gradient scale through a linear RNN for different spectral radii](images/m12_gradient_vanish.png)
+![Gradient scale through a linear RNN for different spectral radii](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m12_gradient_vanish.png)
 
 *Figure 12.2 — $\lVert W^t\rVert_2$ for random orthogonal $W$ scaled to spectral radius $0.9$, $1.0$, $1.1$ (log scale): exponential decay or growth within 50 steps. Original figure (`figures/make_figs_2.py`).*
 
@@ -87,7 +87,7 @@ $$
 \end{aligned}
 $$
 
-Since $\partial\mathbf{c}_t/\partial\mathbf{c}_{t-1}\approx\operatorname{diag}(\mathbf{f}_t)$ (plus indirect terms), gradients flow along the cell state multiplied only by forget gates — near 1 when the network wants to remember — avoiding repeated multiplication by $W_{hh}$ and $\phi'$. Initialising forget-gate biases to 1 helps.
+Since $\partial\mathbf{c}_t/\partial\mathbf{c}_{t-1}\approx\mathrm{diag}(\mathbf{f}_t)$ (plus indirect terms), gradients flow along the cell state multiplied only by forget gates — near 1 when the network wants to remember — avoiding repeated multiplication by $W_{hh}$ and $\phi'$. Initialising forget-gate biases to 1 helps.
 
 ### GRU and comparison with LSTM
 
@@ -156,7 +156,7 @@ Same dynamics at every step, any sequence length, far fewer parameters, and bett
 <details>
 <summary><b>Q2. Derive why gradients vanish in a vanilla RNN.</b></summary>
 
-$\partial\mathbf{h}_t/\partial\mathbf{h}_k=\prod_{i}\operatorname{diag}(\phi'_i)W_{hh}$; its norm is at most $(\gamma\sigma_{\max}(W_{hh}))^{t-k}$ which decays exponentially if $\gamma\sigma_{\max}<1$.
+$\partial\mathbf{h}_t/\partial\mathbf{h}_k=\prod_{i}\mathrm{diag}(\phi'_i)W_{hh}$; its norm is at most $(\gamma\sigma_{\max}(W_{hh}))^{t-k}$ which decays exponentially if $\gamma\sigma_{\max}<1$.
 
 </details>
 
@@ -216,4 +216,4 @@ Memory and compute are bounded, but gradients cannot capture dependencies longer
 
 ---
 
-⬅️ [Module 11](Module-11) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 13](Module-13) ➡️
+⬅️ [Module 11](/anuxlab/deep-learning-systems/wiki/Module-11) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 13](/anuxlab/deep-learning-systems/wiki/Module-13) ➡️

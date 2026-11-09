@@ -1,8 +1,8 @@
 # Module 10 — Regularization, Generalization and Learning Theory
 
-⬅️ [Module 09](Module-09) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 11](Module-11) ➡️
+⬅️ [Module 09](/anuxlab/deep-learning-systems/wiki/Module-09) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 11](/anuxlab/deep-learning-systems/wiki/Module-11) ➡️
 
-> **Level:** Intermediate · **Prerequisites:** Modules [03](Module-03), [06](Module-06), [08](Module-08) · **Time:** about 8–9 hours
+> **Level:** Intermediate · **Prerequisites:** Modules [03](/anuxlab/deep-learning-systems/wiki/Module-03), [06](/anuxlab/deep-learning-systems/wiki/Module-06), [08](/anuxlab/deep-learning-systems/wiki/Module-08) · **Time:** about 8–9 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -46,21 +46,21 @@ Gap $=R(\hat\theta)-\hat R(\hat\theta)$ (Module 06). Learning curves (error vs t
 
 ### Bias–variance trade-off
 
-For $y=f(x)+\varepsilon$, $\mathbb{E}\varepsilon=0$, $\operatorname{Var}\varepsilon=\sigma^2$, and an estimator $\hat f_{\mathcal{D}}$ trained on a random dataset $\mathcal{D}$:
+For $y=f(x)+\varepsilon$, $\mathbb{E}\varepsilon=0$, $\mathrm{Var}\varepsilon=\sigma^2$, and an estimator $\hat f_{\mathcal{D}}$ trained on a random dataset $\mathcal{D}$:
 
 $$
-\mathbb{E}_{\mathcal{D},\varepsilon}\bigl[(y-\hat f(x))^2\bigr]=\underbrace{\bigl(f(x)-\mathbb{E}_{\mathcal D}\hat f(x)\bigr)^2}_{\text{bias}^2}+\underbrace{\operatorname{Var}_{\mathcal D}\bigl(\hat f(x)\bigr)}_{\text{variance}}+\underbrace{\sigma^2}_{\text{irreducible}} .
+\mathbb{E}_{\mathcal{D},\varepsilon}\bigl[(y-\hat f(x))^2\bigr]=\underbrace{\bigl(f(x)-\mathbb{E}_{\mathcal D}\hat f(x)\bigr)^2}_{\text{bias}^2}+\underbrace{\mathrm{Var}_{\mathcal D}\bigl(\hat f(x)\bigr)}_{\text{variance}}+\underbrace{\sigma^2}_{\text{irreducible}} .
 $$
 
 *Derivation:* add and subtract $f$ and $\mathbb{E}\hat f$; cross terms vanish because $\varepsilon$ is independent of $\hat f$ with zero mean and $\mathbb{E}[\hat f-\mathbb{E}\hat f]=0$. Flexible models have low bias but high variance.
 
-![Bias-variance trade-off with polynomial fits and double descent with min-norm least squares](images/m10_bias_variance_double_descent.png)
+![Bias-variance trade-off with polynomial fits and double descent with min-norm least squares](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m10_bias_variance_double_descent.png)
 
 *Figure 10.1 — Left: polynomial regression (Legendre basis) on a noisy sine: bias² falls and variance rises with degree. Right: min-norm least squares with $p$ of $D=150$ Gaussian features and $n=40$ samples: test error peaks at the interpolation threshold $p=n$ and descends again. Original figure (`figures/make_figs_2.py`); the second model follows the min-norm setting studied by Belkin, Hsu & Xu (2019).*
 
 ### L1/L2 penalties and weight decay
 
-$L_{\text{reg}}=L+\frac\lambda2\lVert\mathbf{w}\rVert_2^2$ gives gradient $\nabla L+\lambda\mathbf{w}$, so SGD becomes **weight decay**: $\mathbf{w}\leftarrow(1-\eta\lambda)\mathbf{w}-\eta\nabla L$. For linear regression this is ridge: $\hat{\mathbf{w}}=(X^\top X+\lambda I)^{-1}X^\top\mathbf{y}$, which shrinks along small-singular-value directions by $\sigma_i^2/(\sigma_i^2+\lambda)$. **Bayesian view:** a Gaussian prior $\mathbf{w}\sim\mathcal{N}(0,\tau^2I)$ with Gaussian noise yields MAP = ridge with $\lambda=\sigma^2/\tau^2$. $L_1$ ($\lambda\lVert\mathbf{w}\rVert_1$) corresponds to a Laplace prior; its proximal step is soft-thresholding $\operatorname{sign}(w)\max(\lvert w\rvert-\eta\lambda,0)$, which produces exact zeros (sparsity).
+$L_{\text{reg}}=L+\frac\lambda2\lVert\mathbf{w}\rVert_2^2$ gives gradient $\nabla L+\lambda\mathbf{w}$, so SGD becomes **weight decay**: $\mathbf{w}\leftarrow(1-\eta\lambda)\mathbf{w}-\eta\nabla L$. For linear regression this is ridge: $\hat{\mathbf{w}}=(X^\top X+\lambda I)^{-1}X^\top\mathbf{y}$, which shrinks along small-singular-value directions by $\sigma_i^2/(\sigma_i^2+\lambda)$. **Bayesian view:** a Gaussian prior $\mathbf{w}\sim\mathcal{N}(0,\tau^2I)$ with Gaussian noise yields MAP = ridge with $\lambda=\sigma^2/\tau^2$. $L_1$ ($\lambda\lVert\mathbf{w}\rVert_1$) corresponds to a Laplace prior; its proximal step is soft-thresholding $\mathrm{sign}(w)\max(\lvert w\rvert-\eta\lambda,0)$, which produces exact zeros (sparsity).
 
 ### Dropout and stochastic regularisation
 
@@ -223,4 +223,4 @@ Capacity is not the whole story: data structure, architecture inductive biases a
 
 ---
 
-⬅️ [Module 09](Module-09) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 11](Module-11) ➡️
+⬅️ [Module 09](/anuxlab/deep-learning-systems/wiki/Module-09) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 11](/anuxlab/deep-learning-systems/wiki/Module-11) ➡️

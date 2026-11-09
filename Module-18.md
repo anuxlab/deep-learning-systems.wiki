@@ -1,8 +1,8 @@
 # Module 18 — Variational Autoencoders and Probabilistic Generative Models
 
-⬅️ [Module 17](Module-17) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 19](Module-19) ➡️
+⬅️ [Module 17](/anuxlab/deep-learning-systems/wiki/Module-17) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 19](/anuxlab/deep-learning-systems/wiki/Module-19) ➡️
 
-> **Level:** Advanced · **Prerequisites:** Modules [03](Module-03), [16](Module-16) · **Time:** about 9–10 hours
+> **Level:** Advanced · **Prerequisites:** Modules [03](/anuxlab/deep-learning-systems/wiki/Module-03), [16](/anuxlab/deep-learning-systems/wiki/Module-16) · **Time:** about 9–10 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -35,7 +35,7 @@ flowchart LR
     SG -.-> KL
 ```
 
-*Figure 18.1 — VAE computation graph. Randomness enters only through $\boldsymbol\varepsilon$, so gradients flow through $\mu$ and $\sigma$ (reparameterisation). Original diagram.*
+*Figure 18.1 — VAE computation graph. Randomness enters only through $\mathbf{\varepsilon}$, so gradients flow through $\mu$ and $\sigma$ (reparameterisation). Original diagram.*
 
 ## Core concepts and derivations
 
@@ -55,11 +55,11 @@ $$
 
 ### Reparameterisation trick
 
-Sampling $\mathbf{z}\sim\mathcal{N}(\boldsymbol\mu,\operatorname{diag}\boldsymbol\sigma^2)$ is not differentiable w.r.t. $\boldsymbol\mu,\boldsymbol\sigma$. Write $\mathbf{z}=\boldsymbol\mu+\boldsymbol\sigma\odot\boldsymbol\varepsilon$, $\boldsymbol\varepsilon\sim\mathcal{N}(0,I)$, moving randomness into a parameter-free noise source: $\nabla_\phi\mathbb{E}_{q_\phi}[f(\mathbf{z})]=\mathbb{E}_{\boldsymbol\varepsilon}[\nabla_\phi f(\boldsymbol\mu_\phi+\boldsymbol\sigma_\phi\odot\boldsymbol\varepsilon)]$. This **pathwise** estimator has much lower variance than the score-function (REINFORCE) estimator $\mathbb{E}[f\nabla\ln q]$ (Kingma & Welling 2014; Rezende et al. 2014).
+Sampling $\mathbf{z}\sim\mathcal{N}(\mathbf{\mu},\mathrm{diag}\mathbf{\sigma}^2)$ is not differentiable w.r.t. $\mathbf{\mu},\mathbf{\sigma}$. Write $\mathbf{z}=\mathbf{\mu}+\mathbf{\sigma}\odot\mathbf{\varepsilon}$, $\mathbf{\varepsilon}\sim\mathcal{N}(0,I)$, moving randomness into a parameter-free noise source: $\nabla_\phi\mathbb{E}_{q_\phi}[f(\mathbf{z})]=\mathbb{E}_{\mathbf{\varepsilon}}[\nabla_\phi f(\mathbf{\mu}_\phi+\mathbf{\sigma}_\phi\odot\mathbf{\varepsilon})]$. This **pathwise** estimator has much lower variance than the score-function (REINFORCE) estimator $\mathbb{E}[f\nabla\ln q]$ (Kingma & Welling 2014; Rezende et al. 2014).
 
 ### Gaussian KL in closed form
 
-For $q=\mathcal{N}(\boldsymbol\mu,\operatorname{diag}\boldsymbol\sigma^2)$ and $p=\mathcal{N}(0,I)$ (Module 03's formula per dimension):
+For $q=\mathcal{N}(\mathbf{\mu},\mathrm{diag}\mathbf{\sigma}^2)$ and $p=\mathcal{N}(0,I)$ (Module 03's formula per dimension):
 
 $$
 D_{KL}(q\Vert p)=\frac12\sum_{j=1}^{k}\bigl(\mu_j^2+\sigma_j^2-\ln\sigma_j^2-1\bigr).
@@ -85,7 +85,7 @@ With a powerful autoregressive decoder, the model can ignore $\mathbf{z}$: $q(\m
 
 ## Worked example
 
-1-D latent, $\mu=1$, $\sigma=0.5$: $D_{KL}=\tfrac12(1+0.25-\ln0.25-1)=\tfrac12(0.25+1.386)=0.818$ nats. Reparameterisation with $\varepsilon=0.4$: $z=1+0.5\cdot0.4=1.2$.
+1-D latent, $\mu=1$, $\sigma=0.5$: $D_{KL}=\frac12(1+0.25-\ln0.25-1)=\frac12(0.25+1.386)=0.818$ nats. Reparameterisation with $\varepsilon=0.4$: $z=1+0.5\cdot0.4=1.2$.
 
 **ELBO bookkeeping:** if the reconstruction term is $-85.0$ nats and KL $=12.3$, then $\mathcal{L}=-97.3$ and $-\mathcal{L}$ upper-bounds the negative log-likelihood ($\ln p(\mathbf{x})\ge-97.3$). Dividing by dimensionality gives bits-per-dimension.
 
@@ -127,7 +127,7 @@ Parameterise $\ln\sigma^2$ (not $\sigma$) for stability; sample new data with `m
 - Treating blur as a bug in code: it is a likelihood-model artefact.
 - Not monitoring KL per dimension (collapse) or training with KL weight 1 from step 0 with a strong decoder.
 - Using MSE as a likelihood without a variance (implicit $\beta$).
-- Sampling $\mathbf{z}$ at test-time reconstruction when you want deterministic output (use $\boldsymbol\mu$).
+- Sampling $\mathbf{z}$ at test-time reconstruction when you want deterministic output (use $\mathbf{\mu}$).
 
 ## Conceptual questions and answers
 
@@ -202,4 +202,4 @@ Pathwise (reparameterisation) differentiates through the sample and usually has 
 
 ---
 
-⬅️ [Module 17](Module-17) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 19](Module-19) ➡️
+⬅️ [Module 17](/anuxlab/deep-learning-systems/wiki/Module-17) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 19](/anuxlab/deep-learning-systems/wiki/Module-19) ➡️

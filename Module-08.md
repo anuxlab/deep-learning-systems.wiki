@@ -1,8 +1,8 @@
 # Module 08 — Deep Network Optimization and Loss Landscapes
 
-⬅️ [Module 07](Module-07) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 09](Module-09) ➡️
+⬅️ [Module 07](/anuxlab/deep-learning-systems/wiki/Module-07) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 09](/anuxlab/deep-learning-systems/wiki/Module-09) ➡️
 
-> **Level:** Intermediate–Advanced · **Prerequisites:** Modules [01](Module-01), [02](Module-02), [06](Module-06), [07](Module-07) · **Time:** about 8–10 hours
+> **Level:** Intermediate–Advanced · **Prerequisites:** Modules [01](/anuxlab/deep-learning-systems/wiki/Module-01), [02](/anuxlab/deep-learning-systems/wiki/Module-02), [06](/anuxlab/deep-learning-systems/wiki/Module-06), [07](/anuxlab/deep-learning-systems/wiki/Module-07) · **Time:** about 8–10 hours
 
 **On this page:** [Overview and learning goals](#overview-and-learning-goals) · [Beginner: the big picture](#beginner-the-big-picture) · [Core concepts and derivations](#core-concepts-and-derivations) · [Worked example](#worked-example) · [Implementation](#implementation) · [Advanced topics](#advanced-topics) · [Pitfalls and best practices](#pitfalls-and-best-practices) · [Conceptual questions and answers](#conceptual-questions-and-answers) · [Sources and further reading](#sources-and-further-reading)
 
@@ -47,9 +47,9 @@ $L$ is convex if $L(\lambda\theta+(1-\lambda)\theta')\le\lambda L(\theta)+(1-\la
 
 ### Loss contours, curvature and ill-conditioning
 
-For $L=\tfrac12\theta^\top H\theta$ with eigenvalues $\lambda_i\in[\mu,L_{\max}]$, GD is stable iff $\eta<2/L_{\max}$ and converges at rate $1-\eta\mu$ in the flattest direction, so with $\eta\approx1/L_{\max}$ it needs $\sim\kappa=L_{\max}/\mu$ iterations. The best constant step $\eta=2/(L_{\max}+\mu)$ gives contraction $\frac{\kappa-1}{\kappa+1}$.
+For $L=\frac12\theta^\top H\theta$ with eigenvalues $\lambda_i\in[\mu,L_{\max}]$, GD is stable iff $\eta<2/L_{\max}$ and converges at rate $1-\eta\mu$ in the flattest direction, so with $\eta\approx1/L_{\max}$ it needs $\sim\kappa=L_{\max}/\mu$ iterations. The best constant step $\eta=2/(L_{\max}+\mu)$ gives contraction $\frac{\kappa-1}{\kappa+1}$.
 
-![Gradient descent vs heavy-ball momentum on an ill-conditioned quadratic](images/m08_conditioning.png)
+![Gradient descent vs heavy-ball momentum on an ill-conditioned quadratic](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m08_conditioning.png)
 
 *Figure 8.1 — Quadratic with curvatures 1 and 25 ($\kappa=25$). Optimal GD contracts by $0.923$ per step and zigzags; optimal heavy-ball ($\eta=1/9,\beta=4/9$) contracts by $0.667$, needing roughly five times fewer steps for the same accuracy ($\ln0.923/\ln0.667\approx0.2$). Original figure (`figures/make_figs_1.py`).*
 
@@ -82,7 +82,7 @@ $$
 
 ### Newer optimiser families
 
-- **Lion** (Chen et al. 2023) uses only the *sign* of an interpolation of momentum and gradient, $\theta\leftarrow\theta-\eta(\operatorname{sign}(\beta_1\mathbf{m}+(1-\beta_1)\mathbf{g})+\lambda\theta)$, storing a single momentum buffer.
+- **Lion** (Chen et al. 2023) uses only the *sign* of an interpolation of momentum and gradient, $\theta\leftarrow\theta-\eta(\mathrm{sign}(\beta_1\mathbf{m}+(1-\beta_1)\mathbf{g})+\lambda\theta)$, storing a single momentum buffer.
 - **Sophia** (Liu et al. 2023) preconditions with a cheap running diagonal Hessian estimate and clips the update to control worst-case step size.
 - **Muon** (K. Jordan et al., 2024) treats matrix parameters as matrices: it orthogonalises the momentum update (via a few Newton–Schulz iterations) so all singular directions move at comparable rates.
 
@@ -90,9 +90,9 @@ These are active research; benchmark them against tuned AdamW for your setting r
 
 ### Learning-rate schedules, warm-up and cosine decay
 
-Common schedules: step decay; **cosine** $\eta_t=\eta_{\min}+\tfrac12(\eta_{\max}-\eta_{\min})\bigl(1+\cos\tfrac{\pi t}{T}\bigr)$ (Loshchilov & Hutter 2017); linear decay. **Warm-up** ramps $\eta$ from ~0 over the first steps: early on Adam's second-moment estimate is unreliable and large-batch/Transformer training is unstable at full rate.
+Common schedules: step decay; **cosine** $\eta_t=\eta_{\min}+\frac12(\eta_{\max}-\eta_{\min})\bigl(1+\cos\frac{\pi t}{T}\bigr)$ (Loshchilov & Hutter 2017); linear decay. **Warm-up** ramps $\eta$ from ~0 over the first steps: early on Adam's second-moment estimate is unreliable and large-batch/Transformer training is unstable at full rate.
 
-![Saddle surface and learning-rate schedules](images/m08_saddle_schedules.png)
+![Saddle surface and learning-rate schedules](https://raw.githubusercontent.com/wiki/anuxlab/deep-learning-systems/images/m08_saddle_schedules.png)
 
 *Figure 8.2 — Left: saddle $f=x^2-y^2$ (minimum along $x$, maximum along $y$). Right: constant, step, cosine and warm-up+cosine schedules. Original figure (`figures/make_figs_1.py`).*
 
@@ -234,4 +234,4 @@ Often in vision tasks with well-tuned schedules, where it can generalise better;
 
 ---
 
-⬅️ [Module 07](Module-07) · 🗺️ [Curriculum](Curriculum-Map) · 🏠 [Home](Home) · [Module 09](Module-09) ➡️
+⬅️ [Module 07](/anuxlab/deep-learning-systems/wiki/Module-07) · 🗺️ [Curriculum](/anuxlab/deep-learning-systems/wiki/Curriculum-Map) · 🏠 [Home](/anuxlab/deep-learning-systems/wiki/Home) · [Module 09](/anuxlab/deep-learning-systems/wiki/Module-09) ➡️
